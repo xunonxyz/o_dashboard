@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Padding Category -->
+        <record id="ylhc_dashboard_base.padding_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Padding</field>
+            <field name="code">padding</field>
+            <field name="icon">fa-expand</field>
+            <field name="color">#8e44ad</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- All Padding Classes -->
+        <record id="ylhc_dashboard_base.p_0" model="ylhc_dashboard.classes">
+            <field name="name">.p-0</field>
+            <field name="description">Remove all padding (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="p-0" style="width: 50px; height: 50px; background: #8e44ad; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.p_1" model="ylhc_dashboard.classes">
+            <field name="name">.p-1</field>
+            <field name="description">Small padding (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 5px;">
+                        <div class="p-1" style="width: 40px; height: 40px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.p_2" model="ylhc_dashboard.classes">
+            <field name="name">.p-2</field>
+            <field name="description">Medium padding (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 10px;">
+                        <div class="p-2" style="width: 30px; height: 30px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.p_3" model="ylhc_dashboard.classes">
+            <field name="name">.p-3</field>
+            <field name="description">Large padding (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 20px;">
+                        <div class="p-3" style="width: 10px; height: 10px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.p_4" model="ylhc_dashboard.classes">
+            <field name="name">.p-4</field>
+            <field name="description">Extra large padding (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 30px;">
+                        <div class="p-4" style="width: 0px; height: 0px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.p_5" model="ylhc_dashboard.classes">
+            <field name="name">.p-5</field>
+            <field name="description">Extra extra large padding (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 60px;">
+                        <div class="p-5" style="width: 0px; height: 0px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <!-- Padding Top Classes -->
+        <record id="ylhc_dashboard_base.pt_0" model="ylhc_dashboard.classes">
+            <field name="name">.pt-0</field>
+            <field name="description">Remove top padding (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad;">
+                        <div class="pt-0" style="width: 50px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pt_1" model="ylhc_dashboard.classes">
+            <field name="name">.pt-1</field>
+            <field name="description">Small top padding (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-top: 5px;">
+                        <div class="pt-1" style="width: 50px; height: 45px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pt_2" model="ylhc_dashboard.classes">
+            <field name="name">.pt-2</field>
+            <field name="description">Medium top padding (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-top: 10px;">
+                        <div class="pt-2" style="width: 50px; height: 40px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pt_3" model="ylhc_dashboard.classes">
+            <field name="name">.pt-3</field>
+            <field name="description">Large top padding (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-top: 20px;">
+                        <div class="pt-3" style="width: 50px; height: 30px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pt_4" model="ylhc_dashboard.classes">
+            <field name="name">.pt-4</field>
+            <field name="description">Extra large top padding (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-top: 30px;">
+                        <div class="pt-4" style="width: 50px; height: 20px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pt_5" model="ylhc_dashboard.classes">
+            <field name="name">.pt-5</field>
+            <field name="description">Extra extra large top padding (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-top: 60px;">
+                        <div class="pt-5" style="width: 50px; height: 0px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <!-- Padding Bottom Classes -->
+        <record id="ylhc_dashboard_base.pb_0" model="ylhc_dashboard.classes">
+            <field name="name">.pb-0</field>
+            <field name="description">Remove bottom padding (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad;">
+                        <div class="pb-0" style="width: 50px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pb_1" model="ylhc_dashboard.classes">
+            <field name="name">.pb-1</field>
+            <field name="description">Small bottom padding (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-bottom: 5px;">
+                        <div class="pb-1" style="width: 50px; height: 45px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pb_2" model="ylhc_dashboard.classes">
+            <field name="name">.pb-2</field>
+            <field name="description">Medium bottom padding (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-bottom: 10px;">
+                        <div class="pb-2" style="width: 50px; height: 40px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pb_3" model="ylhc_dashboard.classes">
+            <field name="name">.pb-3</field>
+            <field name="description">Large bottom padding (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-bottom: 20px;">
+                        <div class="pb-3" style="width: 50px; height: 30px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pb_4" model="ylhc_dashboard.classes">
+            <field name="name">.pb-4</field>
+            <field name="description">Extra large bottom padding (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-bottom: 30px;">
+                        <div class="pb-4" style="width: 50px; height: 20px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pb_5" model="ylhc_dashboard.classes">
+            <field name="name">.pb-5</field>
+            <field name="description">Extra extra large bottom padding (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-bottom: 60px;">
+                        <div class="pb-5" style="width: 50px; height: 0px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <!-- Padding Left Classes (Start) -->
+        <record id="ylhc_dashboard_base.ps_0" model="ylhc_dashboard.classes">
+            <field name="name">.ps-0</field>
+            <field name="description">Remove left padding (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad;">
+                        <div class="ps-0" style="width: 50px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ps_1" model="ylhc_dashboard.classes">
+            <field name="name">.ps-1</field>
+            <field name="description">Small left padding (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-left: 5px;">
+                        <div class="ps-1" style="width: 45px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ps_2" model="ylhc_dashboard.classes">
+            <field name="name">.ps-2</field>
+            <field name="description">Medium left padding (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-left: 10px;">
+                        <div class="ps-2" style="width: 40px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ps_3" model="ylhc_dashboard.classes">
+            <field name="name">.ps-3</field>
+            <field name="description">Large left padding (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-left: 20px;">
+                        <div class="ps-3" style="width: 30px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ps_4" model="ylhc_dashboard.classes">
+            <field name="name">.ps-4</field>
+            <field name="description">Extra large left padding (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-left: 30px;">
+                        <div class="ps-4" style="width: 20px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ps_5" model="ylhc_dashboard.classes">
+            <field name="name">.ps-5</field>
+            <field name="description">Extra extra large left padding (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-left: 60px;">
+                        <div class="ps-5" style="width: 0px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <!-- Padding Right Classes (End) -->
+        <record id="ylhc_dashboard_base.pe_0" model="ylhc_dashboard.classes">
+            <field name="name">.pe-0</field>
+            <field name="description">Remove right padding (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad;">
+                        <div class="pe-0" style="width: 50px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pe_1" model="ylhc_dashboard.classes">
+            <field name="name">.pe-1</field>
+            <field name="description">Small right padding (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-right: 5px;">
+                        <div class="pe-1" style="width: 45px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pe_2" model="ylhc_dashboard.classes">
+            <field name="name">.pe-2</field>
+            <field name="description">Medium right padding (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-right: 10px;">
+                        <div class="pe-2" style="width: 40px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pe_3" model="ylhc_dashboard.classes">
+            <field name="name">.pe-3</field>
+            <field name="description">Large right padding (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-right: 20px;">
+                        <div class="pe-3" style="width: 30px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pe_4" model="ylhc_dashboard.classes">
+            <field name="name">.pe-4</field>
+            <field name="description">Extra large right padding (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-right: 30px;">
+                        <div class="pe-4" style="width: 20px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.pe_5" model="ylhc_dashboard.classes">
+            <field name="name">.pe-5</field>
+            <field name="description">Extra extra large right padding (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding-right: 60px;">
+                        <div class="pe-5" style="width: 0px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <!-- Horizontal Padding Classes (Left + Right) -->
+        <record id="ylhc_dashboard_base.px_0" model="ylhc_dashboard.classes">
+            <field name="name">.px-0</field>
+            <field name="description">Remove horizontal padding (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad;">
+                        <div class="px-0" style="width: 50px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.px_1" model="ylhc_dashboard.classes">
+            <field name="name">.px-1</field>
+            <field name="description">Small horizontal padding (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 0 5px;">
+                        <div class="px-1" style="width: 40px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.px_2" model="ylhc_dashboard.classes">
+            <field name="name">.px-2</field>
+            <field name="description">Medium horizontal padding (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 0 10px;">
+                        <div class="px-2" style="width: 30px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.px_3" model="ylhc_dashboard.classes">
+            <field name="name">.px-3</field>
+            <field name="description">Large horizontal padding (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 0 20px;">
+                        <div class="px-3" style="width: 10px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.px_4" model="ylhc_dashboard.classes">
+            <field name="name">.px-4</field>
+            <field name="description">Extra large horizontal padding (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 0 30px;">
+                        <div class="px-4" style="width: 0px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.px_5" model="ylhc_dashboard.classes">
+            <field name="name">.px-5</field>
+            <field name="description">Extra extra large horizontal padding (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 0 60px;">
+                        <div class="px-5" style="width: 0px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <!-- Vertical Padding Classes (Top + Bottom) -->
+        <record id="ylhc_dashboard_base.py_0" model="ylhc_dashboard.classes">
+            <field name="name">.py-0</field>
+            <field name="description">Remove vertical padding (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad;">
+                        <div class="py-0" style="width: 50px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.py_1" model="ylhc_dashboard.classes">
+            <field name="name">.py-1</field>
+            <field name="description">Small vertical padding (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 5px 0;">
+                        <div class="py-1" style="width: 50px; height: 40px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.py_2" model="ylhc_dashboard.classes">
+            <field name="name">.py-2</field>
+            <field name="description">Medium vertical padding (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 10px 0;">
+                        <div class="py-2" style="width: 50px; height: 30px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.py_3" model="ylhc_dashboard.classes">
+            <field name="name">.py-3</field>
+            <field name="description">Large vertical padding (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 20px 0;">
+                        <div class="py-3" style="width: 50px; height: 10px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.py_4" model="ylhc_dashboard.classes">
+            <field name="name">.py-4</field>
+            <field name="description">Extra large vertical padding (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 30px 0;">
+                        <div class="py-4" style="width: 50px; height: 0px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.py_5" model="ylhc_dashboard.classes">
+            <field name="name">.py-5</field>
+            <field name="description">Extra extra large vertical padding (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 60px 0;">
+                        <div class="py-5" style="width: 50px; height: 0px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <!-- Common utility padding classes -->
+        <record id="ylhc_dashboard_base.padding_none" model="ylhc_dashboard.classes">
+            <field name="name">padding-none</field>
+            <field name="description">Remove all padding (utility class)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad;">
+                        <div class="padding-none" style="width: 50px; height: 50px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.padding_small" model="ylhc_dashboard.classes">
+            <field name="name">padding-small</field>
+            <field name="description">Small padding for components (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 10px;">
+                        <div class="padding-small" style="width: 30px; height: 30px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.padding_medium" model="ylhc_dashboard.classes">
+            <field name="name">padding-medium</field>
+            <field name="description">Medium padding for components (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 20px;">
+                        <div class="padding-medium" style="width: 10px; height: 10px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.padding_large" model="ylhc_dashboard.classes">
+            <field name="name">padding-large</field>
+            <field name="description">Large padding for components (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #8e44ad; padding: 30px;">
+                        <div class="padding-large" style="width: 0px; height: 0px; background: #fff; border: 1px solid #000;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.padding_class_category"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 17 - BorderBox1 Style -->
+        <record id="svg_background_border_17" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 17</field>
+            <field name="sequence">170</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" 
+     style="${reverse ? 'transform: rotate(180deg);' : ''}">
+    <defs>
+        <!-- 复杂边框发光效果 -->
+        <filter id="complex-sci-fi-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="${glowIntensity}" result="coloredBlur"/>
+            <feFlood flood-color="${colors[0]}" flood-opacity="${glowOpacity}" result="glowColor"/>
+            <feComposite in="glowColor" in2="coloredBlur" operator="in" result="softGlow"/>
+            <feMerge>
+                <feMergeNode in="softGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- 角落装饰发光 -->
+        <filter id="corner-decoration-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="${cornerGlowIntensity}" result="blur"/>
+            <feFlood flood-color="${colors[1]}" flood-opacity="${cornerGlowOpacity}" result="cornerGlow"/>
+            <feComposite in="cornerGlow" in2="blur" operator="in" result="glowedCorner"/>
+            <feMerge>
+                <feMergeNode in="glowedCorner"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- 动画脉冲效果 -->
+        <filter id="pulse-effect" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="${pulseIntensity}" result="pulseBlur"/>
+            <feFlood flood-color="${colors[0]}" flood-opacity="${pulseOpacity}" result="pulseColor"/>
+            <feComposite in="pulseColor" in2="pulseBlur" operator="in" result="pulsedEffect"/>
+            <feMerge>
+                <feMergeNode in="pulsedEffect"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- 复杂的主背景多边形 -->
+    <polygon 
+        fill="${backgroundColor}" 
+        points="${bgInset},${bgTopOffset} ${bgInset},${height - bgTopOffset} ${bgInset + 3},${height - bgTopOffset + 3} ${bgInset + 3},${height - bgBottomCorner} ${bgInset + bgCornerSize},${height - bgBottomInset} ${bgInset + bgCornerSize + 14},${height - bgBottomInset} ${bgInset + bgCornerSize + 17},${height - bgBottomInset + 3} ${bgInset + bgLongSegment},${height - bgBottomInset + 3} ${bgInset + bgLongSegment + 2},${height - bgBottomInset + 5} ${bgInset + bgLongSegment + 8},${height - bgBottomInset + 5} ${bgInset + bgLongSegment + 12},${height - bgBottomInset + 1} ${width - bgInset - bgLongSegment - 12},${height - bgBottomInset + 1} ${width - bgInset - bgLongSegment - 8},${height - bgBottomInset + 5} ${width - bgInset - bgLongSegment - 2},${height - bgBottomInset + 5} ${width - bgInset - bgLongSegment},${height - bgBottomInset + 3} ${width - bgInset - bgCornerSize - 17},${height - bgBottomInset + 3} ${width - bgInset - bgCornerSize - 14},${height - bgBottomInset} ${width - bgInset - bgCornerSize},${height - bgBottomInset} ${width - bgInset - 3},${height - bgBottomCorner} ${width - bgInset - 3},${height - bgTopOffset + 3} ${width - bgInset},${height - bgTopOffset} ${width - bgInset},${bgTopOffset} ${width - bgInset - 3},${bgTopOffset - 2} ${width - bgInset - 3},${bgBottomCorner} ${width - bgInset - bgCornerSize},${bgBottomInset} ${width - bgInset - bgCornerSize - 14},${bgBottomInset} ${width - bgInset - bgCornerSize - 17},${bgBottomInset - 3} ${width - bgInset - bgLongSegment},${bgBottomInset - 3} ${width - bgInset - bgLongSegment - 2},${bgBottomInset - 5} ${width - bgInset - bgLongSegment - 8},${bgBottomInset - 5} ${width - bgInset - bgLongSegment - 12},${bgBottomInset - 1} ${bgInset + bgLongSegment + 12},${bgBottomInset - 1} ${bgInset + bgLongSegment + 8},${bgBottomInset - 5} ${bgInset + bgLongSegment + 2},${bgBottomInset - 5} ${bgInset + bgLongSegment},${bgBottomInset - 3} ${bgInset + bgCornerSize + 17},${bgBottomInset - 3} ${bgInset + bgCornerSize + 14},${bgBottomInset} ${bgInset + bgCornerSize},${bgBottomInset} ${bgInset + 3},${bgBottomCorner} ${bgInset + 3},${bgTopOffset - 2}"
+        filter="url(#complex-sci-fi-glow)"
+        opacity="${bgOpacity}"
+    >
+        <animate attributeName="opacity" values="${bgOpacity};${bgOpacity * bgFadeScale};${bgOpacity}" dur="${bgAnimDur}s" repeatCount="indefinite"/>
+    </polygon>
+
+    <!-- 左上角装饰 -->
+    <g transform="translate(0, 0)">
+        <!-- 主装饰多边形 -->
+        <polygon
+            fill="${colors[0]}"
+            points="${cornerDecoInset},${cornerDecoHeight} ${cornerDecoInset},${cornerDecoTopStart} ${cornerDecoInset + 6},${cornerDecoTopStart - 6} ${cornerDecoInset + 12},${cornerDecoTopStart - 6} ${cornerDecoInset + 18},${cornerDecoTopStart - 12} ${cornerDecoInset + 21},${cornerDecoTopStart - 12} ${cornerDecoInset + 24},${cornerDecoTopStart - 9} ${cornerDecoInset + 30},${cornerDecoTopStart - 9} ${cornerDecoInset + 33},${cornerDecoTopStart - 12} ${cornerDecoInset + cornerDecoWidth},${cornerDecoTopStart - 12} ${cornerDecoInset + cornerDecoWidth - 3},${cornerDecoTopStart - 9} ${cornerDecoInset + cornerDecoWidth - 9},${cornerDecoTopStart - 9} ${cornerDecoInset + cornerDecoWidth - 11.8},${cornerDecoTopStart - 11} ${cornerDecoInset + cornerDecoMainEnd},${cornerDecoTopStart - 11} ${cornerDecoInset + cornerDecoSecondEnd},${cornerDecoTopStart - 7.8} ${cornerDecoInset + 18},${cornerDecoTopStart - 7.8} ${cornerDecoInset + 6},${cornerDecoMidPoint} ${cornerDecoInset + 3},${cornerDecoMidPoint + 3} ${cornerDecoInset + 3},${cornerDecoBottomStart} ${cornerDecoInset + cornerDecoBottomInset},${cornerDecoBottomEnd}"
+            filter="url(#corner-decoration-glow)"
+            opacity="${cornerMainOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[0]};${colors[1]};${colors[0]}"
+                dur="${cornerMainAnimDur}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+        
+        <!-- 顶部小装饰 -->
+        <polygon
+            fill="${colors[1]}"
+            points="${cornerDecoInset + 21 + cornerSmallOffset},${cornerDecoTopStart - 12 + cornerSmallOffset} ${cornerDecoInset + 32.4},${cornerDecoTopStart - 12 + cornerSmallOffset} ${cornerDecoInset + 29.4},${cornerDecoTopStart - 9 + cornerSmallOffset} ${cornerDecoInset + 24.6},${cornerDecoTopStart - 9 + cornerSmallOffset}"
+            filter="url(#pulse-effect)"
+            opacity="${cornerSmallOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[1]};${colors[0]};${colors[1]}"
+                dur="${cornerSmallAnimDur}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+        
+        <!-- 侧边动画装饰 -->
+        <polygon
+            fill="${colors[0]}"
+            points="${cornerDecoInset + 3},${cornerDecoBottomStart} ${cornerDecoInset + 3},${cornerDecoHeight} ${cornerDecoInset + cornerDecoBottomInset - 0.8},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset - 0.8},${cornerDecoHeight + 9} ${cornerDecoInset + cornerDecoBottomInset + 0.6},${cornerDecoHeight + 12} ${cornerDecoInset + cornerDecoBottomInset + 0.6},${cornerDecoExtension} ${cornerDecoInset + cornerDecoBottomInset + 1.2},${cornerDecoExtension} ${cornerDecoInset + cornerDecoBottomInset + 1.2},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset + 2.4},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset + 2.4},${cornerDecoBottomStart}"
+            filter="url(#pulse-effect)"
+            opacity="${cornerSideOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[0]};${colors[1]};transparent"
+                dur="${cornerSideAnimDur}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+    </g>
+
+    <!-- 右上角装饰 -->
+    <g transform="translate(${width}, 0) scale(-1, 1)">
+        <!-- 主装饰多边形 -->
+        <polygon
+            fill="${colors[0]}"
+            points="${cornerDecoInset},${cornerDecoHeight} ${cornerDecoInset},${cornerDecoTopStart} ${cornerDecoInset + 6},${cornerDecoTopStart - 6} ${cornerDecoInset + 12},${cornerDecoTopStart - 6} ${cornerDecoInset + 18},${cornerDecoTopStart - 12} ${cornerDecoInset + 21},${cornerDecoTopStart - 12} ${cornerDecoInset + 24},${cornerDecoTopStart - 9} ${cornerDecoInset + 30},${cornerDecoTopStart - 9} ${cornerDecoInset + 33},${cornerDecoTopStart - 12} ${cornerDecoInset + cornerDecoWidth},${cornerDecoTopStart - 12} ${cornerDecoInset + cornerDecoWidth - 3},${cornerDecoTopStart - 9} ${cornerDecoInset + cornerDecoWidth - 9},${cornerDecoTopStart - 9} ${cornerDecoInset + cornerDecoWidth - 11.8},${cornerDecoTopStart - 11} ${cornerDecoInset + cornerDecoMainEnd},${cornerDecoTopStart - 11} ${cornerDecoInset + cornerDecoSecondEnd},${cornerDecoTopStart - 7.8} ${cornerDecoInset + 18},${cornerDecoTopStart - 7.8} ${cornerDecoInset + 6},${cornerDecoMidPoint} ${cornerDecoInset + 3},${cornerDecoMidPoint + 3} ${cornerDecoInset + 3},${cornerDecoBottomStart} ${cornerDecoInset + cornerDecoBottomInset},${cornerDecoBottomEnd}"
+            filter="url(#corner-decoration-glow)"
+            opacity="${cornerMainOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[0]};${colors[1]};${colors[0]}"
+                dur="${cornerMainAnimDur}s"
+                begin="${cornerAnimDelay}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+        
+        <polygon
+            fill="${colors[1]}"
+            points="${cornerDecoInset + 21 + cornerSmallOffset},${cornerDecoTopStart - 12 + cornerSmallOffset} ${cornerDecoInset + 32.4},${cornerDecoTopStart - 12 + cornerSmallOffset} ${cornerDecoInset + 29.4},${cornerDecoTopStart - 9 + cornerSmallOffset} ${cornerDecoInset + 24.6},${cornerDecoTopStart - 9 + cornerSmallOffset}"
+            filter="url(#pulse-effect)"
+            opacity="${cornerSmallOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[1]};${colors[0]};${colors[1]}"
+                dur="${cornerSmallAnimDur}s"
+                begin="${cornerAnimDelay}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+        
+        <polygon
+            fill="${colors[0]}"
+            points="${cornerDecoInset + 3},${cornerDecoBottomStart} ${cornerDecoInset + 3},${cornerDecoHeight} ${cornerDecoInset + cornerDecoBottomInset - 0.8},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset - 0.8},${cornerDecoHeight + 9} ${cornerDecoInset + cornerDecoBottomInset + 0.6},${cornerDecoHeight + 12} ${cornerDecoInset + cornerDecoBottomInset + 0.6},${cornerDecoExtension} ${cornerDecoInset + cornerDecoBottomInset + 1.2},${cornerDecoExtension} ${cornerDecoInset + cornerDecoBottomInset + 1.2},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset + 2.4},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset + 2.4},${cornerDecoBottomStart}"
+            filter="url(#pulse-effect)"
+            opacity="${cornerSideOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[0]};${colors[1]};transparent"
+                dur="${cornerSideAnimDur}s"
+                begin="${cornerAnimDelay}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+    </g>
+
+    <!-- 左下角装饰 -->
+    <g transform="translate(0, ${height}) scale(1, -1)">
+        <!-- 主装饰多边形 -->
+        <polygon
+            fill="${colors[0]}"
+            points="${cornerDecoInset},${cornerDecoHeight} ${cornerDecoInset},${cornerDecoTopStart} ${cornerDecoInset + 6},${cornerDecoTopStart - 6} ${cornerDecoInset + 12},${cornerDecoTopStart - 6} ${cornerDecoInset + 18},${cornerDecoTopStart - 12} ${cornerDecoInset + 21},${cornerDecoTopStart - 12} ${cornerDecoInset + 24},${cornerDecoTopStart - 9} ${cornerDecoInset + 30},${cornerDecoTopStart - 9} ${cornerDecoInset + 33},${cornerDecoTopStart - 12} ${cornerDecoInset + cornerDecoWidth},${cornerDecoTopStart - 12} ${cornerDecoInset + cornerDecoWidth - 3},${cornerDecoTopStart - 9} ${cornerDecoInset + cornerDecoWidth - 9},${cornerDecoTopStart - 9} ${cornerDecoInset + cornerDecoWidth - 11.8},${cornerDecoTopStart - 11} ${cornerDecoInset + cornerDecoMainEnd},${cornerDecoTopStart - 11} ${cornerDecoInset + cornerDecoSecondEnd},${cornerDecoTopStart - 7.8} ${cornerDecoInset + 18},${cornerDecoTopStart - 7.8} ${cornerDecoInset + 6},${cornerDecoMidPoint} ${cornerDecoInset + 3},${cornerDecoMidPoint + 3} ${cornerDecoInset + 3},${cornerDecoBottomStart} ${cornerDecoInset + cornerDecoBottomInset},${cornerDecoBottomEnd}"
+            filter="url(#corner-decoration-glow)"
+            opacity="${cornerMainOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[0]};${colors[1]};${colors[0]}"
+                dur="${cornerMainAnimDur}s"
+                begin="${cornerAnimDelay * 2}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+        
+        <polygon
+            fill="${colors[1]}"
+            points="${cornerDecoInset + 21 + cornerSmallOffset},${cornerDecoTopStart - 12 + cornerSmallOffset} ${cornerDecoInset + 32.4},${cornerDecoTopStart - 12 + cornerSmallOffset} ${cornerDecoInset + 29.4},${cornerDecoTopStart - 9 + cornerSmallOffset} ${cornerDecoInset + 24.6},${cornerDecoTopStart - 9 + cornerSmallOffset}"
+            filter="url(#pulse-effect)"
+            opacity="${cornerSmallOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[1]};${colors[0]};${colors[1]}"
+                dur="${cornerSmallAnimDur}s"
+                begin="${cornerAnimDelay * 2}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+        
+        <polygon
+            fill="${colors[0]}"
+            points="${cornerDecoInset + 3},${cornerDecoBottomStart} ${cornerDecoInset + 3},${cornerDecoHeight} ${cornerDecoInset + cornerDecoBottomInset - 0.8},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset - 0.8},${cornerDecoHeight + 9} ${cornerDecoInset + cornerDecoBottomInset + 0.6},${cornerDecoHeight + 12} ${cornerDecoInset + cornerDecoBottomInset + 0.6},${cornerDecoExtension} ${cornerDecoInset + cornerDecoBottomInset + 1.2},${cornerDecoExtension} ${cornerDecoInset + cornerDecoBottomInset + 1.2},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset + 2.4},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset + 2.4},${cornerDecoBottomStart}"
+            filter="url(#pulse-effect)"
+            opacity="${cornerSideOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[0]};${colors[1]};transparent"
+                dur="${cornerSideAnimDur}s"
+                begin="${cornerAnimDelay * 2}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+    </g>
+
+    <!-- 右下角装饰 -->
+    <g transform="translate(${width}, ${height}) scale(-1, -1)">
+        <!-- 主装饰多边形 -->
+        <polygon
+            fill="${colors[0]}"
+            points="${cornerDecoInset},${cornerDecoHeight} ${cornerDecoInset},${cornerDecoTopStart} ${cornerDecoInset + 6},${cornerDecoTopStart - 6} ${cornerDecoInset + 12},${cornerDecoTopStart - 6} ${cornerDecoInset + 18},${cornerDecoTopStart - 12} ${cornerDecoInset + 21},${cornerDecoTopStart - 12} ${cornerDecoInset + 24},${cornerDecoTopStart - 9} ${cornerDecoInset + 30},${cornerDecoTopStart - 9} ${cornerDecoInset + 33},${cornerDecoTopStart - 12} ${cornerDecoInset + cornerDecoWidth},${cornerDecoTopStart - 12} ${cornerDecoInset + cornerDecoWidth - 3},${cornerDecoTopStart - 9} ${cornerDecoInset + cornerDecoWidth - 9},${cornerDecoTopStart - 9} ${cornerDecoInset + cornerDecoWidth - 11.8},${cornerDecoTopStart - 11} ${cornerDecoInset + cornerDecoMainEnd},${cornerDecoTopStart - 11} ${cornerDecoInset + cornerDecoSecondEnd},${cornerDecoTopStart - 7.8} ${cornerDecoInset + 18},${cornerDecoTopStart - 7.8} ${cornerDecoInset + 6},${cornerDecoMidPoint} ${cornerDecoInset + 3},${cornerDecoMidPoint + 3} ${cornerDecoInset + 3},${cornerDecoBottomStart} ${cornerDecoInset + cornerDecoBottomInset},${cornerDecoBottomEnd}"
+            filter="url(#corner-decoration-glow)"
+            opacity="${cornerMainOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[0]};${colors[1]};${colors[0]}"
+                dur="${cornerMainAnimDur}s"
+                begin="${cornerAnimDelay * 3}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+        
+        <polygon
+            fill="${colors[1]}"
+            points="${cornerDecoInset + 21 + cornerSmallOffset},${cornerDecoTopStart - 12 + cornerSmallOffset} ${cornerDecoInset + 32.4},${cornerDecoTopStart - 12 + cornerSmallOffset} ${cornerDecoInset + 29.4},${cornerDecoTopStart - 9 + cornerSmallOffset} ${cornerDecoInset + 24.6},${cornerDecoTopStart - 9 + cornerSmallOffset}"
+            filter="url(#pulse-effect)"
+            opacity="${cornerSmallOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[1]};${colors[0]};${colors[1]}"
+                dur="${cornerSmallAnimDur}s"
+                begin="${cornerAnimDelay * 3}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+        
+        <polygon
+            fill="${colors[0]}"
+            points="${cornerDecoInset + 3},${cornerDecoBottomStart} ${cornerDecoInset + 3},${cornerDecoHeight} ${cornerDecoInset + cornerDecoBottomInset - 0.8},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset - 0.8},${cornerDecoHeight + 9} ${cornerDecoInset + cornerDecoBottomInset + 0.6},${cornerDecoHeight + 12} ${cornerDecoInset + cornerDecoBottomInset + 0.6},${cornerDecoExtension} ${cornerDecoInset + cornerDecoBottomInset + 1.2},${cornerDecoExtension} ${cornerDecoInset + cornerDecoBottomInset + 1.2},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset + 2.4},${cornerDecoHeight + 3} ${cornerDecoInset + cornerDecoBottomInset + 2.4},${cornerDecoBottomStart}"
+            filter="url(#pulse-effect)"
+            opacity="${cornerSideOpacity}"
+        >
+            <animate
+                attributeName="fill"
+                values="${colors[0]};${colors[1]};transparent"
+                dur="${cornerSideAnimDur}s"
+                begin="${cornerAnimDelay * 3}s"
+                repeatCount="indefinite"
+            />
+        </polygon>
+    </g>
+</svg>
+]]>
+</field>
+            <field name="description">BorderBox1 style with complex sci-fi polygonal borders and animated corner decorations</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 500,
+      "minimum": 400,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 300,
+      "minimum": 200,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for borders and decorations",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["#4fd2dd", "#235fa7"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the complex background polygon",
+      "format": "color",
+      "default": "transparent"
+    },
+    "reverse": {
+      "type": "boolean",
+      "title": "Reverse Direction",
+      "description": "Whether to rotate the border 180 degrees",
+      "default": false
+    },
+    "bgInset": {
+      "type": "integer",
+      "title": "Background Inset",
+      "description": "Inset distance for background polygon",
+      "default": 10,
+      "minimum": 5,
+      "maximum": 20
+    },
+    "bgTopOffset": {
+      "type": "integer",
+      "title": "Background Top Offset",
+      "description": "Top offset for background polygon",
+      "default": 27,
+      "minimum": 20,
+      "maximum": 40
+    },
+    "bgBottomCorner": {
+      "type": "integer",
+      "title": "Background Bottom Corner",
+      "description": "Bottom corner offset",
+      "default": 21,
+      "minimum": 15,
+      "maximum": 30
+    },
+    "bgCornerSize": {
+      "type": "integer",
+      "title": "Background Corner Size",
+      "description": "Size of corner cuts",
+      "default": 14,
+      "minimum": 10,
+      "maximum": 25
+    },
+    "bgBottomInset": {
+      "type": "integer",
+      "title": "Background Bottom Inset",
+      "description": "Bottom inset for polygon",
+      "default": 11,
+      "minimum": 8,
+      "maximum": 18
+    },
+    "bgLongSegment": {
+      "type": "integer",
+      "title": "Background Long Segment",
+      "description": "Length of long segments",
+      "default": 49,
+      "minimum": 35,
+      "maximum": 70
+    },
+    "bgOpacity": {
+      "type": "number",
+      "title": "Background Opacity",
+      "description": "Opacity of background polygon",
+      "default": 0.2,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "bgFadeScale": {
+      "type": "number",
+      "title": "Background Fade Scale",
+      "description": "Fade scale for background animation",
+      "default": 0.6,
+      "minimum": 0.3,
+      "maximum": 1
+    },
+    "bgAnimDur": {
+      "type": "number",
+      "title": "Background Animation Duration",
+      "description": "Duration of background animation in seconds",
+      "default": 8,
+      "minimum": 4,
+      "maximum": 15
+    },
+    "cornerDecoInset": {
+      "type": "integer",
+      "title": "Corner Decoration Inset",
+      "description": "Inset for corner decorations",
+      "default": 6,
+      "minimum": 3,
+      "maximum": 12
+    },
+    "cornerDecoHeight": {
+      "type": "integer",
+      "title": "Corner Decoration Height",
+      "description": "Height of corner decoration",
+      "default": 66,
+      "minimum": 50,
+      "maximum": 90
+    },
+    "cornerDecoTopStart": {
+      "type": "integer",
+      "title": "Corner Decoration Top Start",
+      "description": "Top start position",
+      "default": 18,
+      "minimum": 12,
+      "maximum": 25
+    },
+    "cornerDecoWidth": {
+      "type": "integer",
+      "title": "Corner Decoration Width",
+      "description": "Width of corner decoration",
+      "default": 84,
+      "minimum": 60,
+      "maximum": 120
+    },
+    "cornerDecoMainEnd": {
+      "type": "number",
+      "title": "Corner Decoration Main End",
+      "description": "Main decoration end position",
+      "default": 40.8,
+      "minimum": 30,
+      "maximum": 55
+    },
+    "cornerDecoSecondEnd": {
+      "type": "number",
+      "title": "Corner Decoration Second End",
+      "description": "Second decoration end position",
+      "default": 37.8,
+      "minimum": 28,
+      "maximum": 50
+    },
+    "cornerDecoMidPoint": {
+      "type": "integer",
+      "title": "Corner Decoration Mid Point",
+      "description": "Mid point of decoration",
+      "default": 27,
+      "minimum": 20,
+      "maximum": 35
+    },
+    "cornerDecoBottomStart": {
+      "type": "integer",
+      "title": "Corner Decoration Bottom Start",
+      "description": "Bottom start position",
+      "default": 51,
+      "minimum": 40,
+      "maximum": 70
+    },
+    "cornerDecoBottomInset": {
+      "type": "number",
+      "title": "Corner Decoration Bottom Inset",
+      "description": "Bottom inset for side decoration",
+      "default": 7.8,
+      "minimum": 5,
+      "maximum": 12
+    },
+    "cornerDecoBottomEnd": {
+      "type": "integer",
+      "title": "Corner Decoration Bottom End",
+      "description": "Bottom end position",
+      "default": 63,
+      "minimum": 50,
+      "maximum": 80
+    },
+    "cornerDecoExtension": {
+      "type": "integer",
+      "title": "Corner Decoration Extension",
+      "description": "Extension length",
+      "default": 110,
+      "minimum": 90,
+      "maximum": 140
+    },
+    "cornerSmallOffset": {
+      "type": "number",
+      "title": "Corner Small Decoration Offset",
+      "description": "Offset for small decoration",
+      "default": 0.6,
+      "minimum": 0,
+      "maximum": 2
+    },
+    "cornerMainOpacity": {
+      "type": "number",
+      "title": "Corner Main Opacity",
+      "description": "Opacity of main corner decoration",
+      "default": 0.9,
+      "minimum": 0.5,
+      "maximum": 1
+    },
+    "cornerSmallOpacity": {
+      "type": "number",
+      "title": "Corner Small Opacity",
+      "description": "Opacity of small corner decoration",
+      "default": 0.8,
+      "minimum": 0.4,
+      "maximum": 1
+    },
+    "cornerSideOpacity": {
+      "type": "number",
+      "title": "Corner Side Opacity",
+      "description": "Opacity of side corner decoration",
+      "default": 0.7,
+      "minimum": 0.3,
+      "maximum": 1
+    },
+    "cornerMainAnimDur": {
+      "type": "number",
+      "title": "Corner Main Animation Duration",
+      "description": "Duration of main corner animation in seconds",
+      "default": 0.5,
+      "minimum": 0.3,
+      "maximum": 2
+    },
+    "cornerSmallAnimDur": {
+      "type": "number",
+      "title": "Corner Small Animation Duration",
+      "description": "Duration of small corner animation in seconds",
+      "default": 0.5,
+      "minimum": 0.3,
+      "maximum": 2
+    },
+    "cornerSideAnimDur": {
+      "type": "number",
+      "title": "Corner Side Animation Duration",
+      "description": "Duration of side corner animation in seconds",
+      "default": 1,
+      "minimum": 0.5,
+      "maximum": 3
+    },
+    "cornerAnimDelay": {
+      "type": "number",
+      "title": "Corner Animation Delay",
+      "description": "Animation delay between corners in seconds",
+      "default": 0.125,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "glowIntensity": {
+      "type": "number",
+      "title": "Glow Intensity",
+      "description": "Intensity of main glow effect",
+      "default": 1.5,
+      "minimum": 0.5,
+      "maximum": 3
+    },
+    "glowOpacity": {
+      "type": "number",
+      "title": "Glow Opacity",
+      "description": "Opacity of main glow effect",
+      "default": 0.3,
+      "minimum": 0.1,
+      "maximum": 0.7
+    },
+    "cornerGlowIntensity": {
+      "type": "number",
+      "title": "Corner Glow Intensity",
+      "description": "Intensity of corner glow effect",
+      "default": 1,
+      "minimum": 0.3,
+      "maximum": 2
+    },
+    "cornerGlowOpacity": {
+      "type": "number",
+      "title": "Corner Glow Opacity",
+      "description": "Opacity of corner glow effect",
+      "default": 0.4,
+      "minimum": 0.1,
+      "maximum": 0.8
+    },
+    "pulseIntensity": {
+      "type": "number",
+      "title": "Pulse Intensity",
+      "description": "Intensity of pulse effect",
+      "default": 0.8,
+      "minimum": 0.3,
+      "maximum": 2
+    },
+    "pulseOpacity": {
+      "type": "number",
+      "title": "Pulse Opacity",
+      "description": "Opacity of pulse effect",
+      "default": 0.5,
+      "minimum": 0.2,
+      "maximum": 0.8
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "reverse", "bgInset", "bgTopOffset", "bgBottomCorner", "bgCornerSize", "bgBottomInset", "bgLongSegment", "bgOpacity", "bgFadeScale", "bgAnimDur", "cornerDecoInset", "cornerDecoHeight", "cornerDecoTopStart", "cornerDecoWidth", "cornerDecoMainEnd", "cornerDecoSecondEnd", "cornerDecoMidPoint", "cornerDecoBottomStart", "cornerDecoBottomInset", "cornerDecoBottomEnd", "cornerDecoExtension", "cornerSmallOffset", "cornerMainOpacity", "cornerSmallOpacity", "cornerSideOpacity", "cornerMainAnimDur", "cornerSmallAnimDur", "cornerSideAnimDur", "cornerAnimDelay", "glowIntensity", "glowOpacity", "cornerGlowIntensity", "cornerGlowOpacity", "pulseIntensity", "pulseOpacity"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 500,
+  "height": 300,
+  "colors": ["#4fd2dd", "#235fa7"],
+  "backgroundColor": "transparent",
+  "reverse": false,
+  "bgInset": 10,
+  "bgTopOffset": 27,
+  "bgBottomCorner": 21,
+  "bgCornerSize": 14,
+  "bgBottomInset": 11,
+  "bgLongSegment": 49,
+  "bgOpacity": 0.2,
+  "bgFadeScale": 0.6,
+  "bgAnimDur": 8,
+  "cornerDecoInset": 6,
+  "cornerDecoHeight": 66,
+  "cornerDecoTopStart": 18,
+  "cornerDecoWidth": 84,
+  "cornerDecoMainEnd": 40.8,
+  "cornerDecoSecondEnd": 37.8,
+  "cornerDecoMidPoint": 27,
+  "cornerDecoBottomStart": 51,
+  "cornerDecoBottomInset": 7.8,
+  "cornerDecoBottomEnd": 63,
+  "cornerDecoExtension": 110,
+  "cornerSmallOffset": 0.6,
+  "cornerMainOpacity": 0.9,
+  "cornerSmallOpacity": 0.8,
+  "cornerSideOpacity": 0.7,
+  "cornerMainAnimDur": 0.5,
+  "cornerSmallAnimDur": 0.5,
+  "cornerSideAnimDur": 1,
+  "cornerAnimDelay": 0.125,
+  "glowIntensity": 1.5,
+  "glowOpacity": 0.3,
+  "cornerGlowIntensity": 1,
+  "cornerGlowOpacity": 0.4,
+  "pulseIntensity": 0.8,
+  "pulseOpacity": 0.5
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

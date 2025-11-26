@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="ylhc_dashboard.layout" t-inherit="web.Layout" t-inherit-mode="extension">
+        <xpath expr="//t[@t-slot='default']" position="after">
+            <t t-if="dropzonePanel">
+                <t t-component="getDropzoneComponent()" />
+            </t>
+        </xpath>
+    </t>
+
+</templates>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Kanban View -->
+        <record id="ylhc_target_type_kanban_view" model="ir.ui.view">
+            <field name="name">ylhc.target.type.kanban</field>
+            <field name="model">ylhc_dashboard.target_type</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="preview"/>
+                    <field name="description"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <field name="description"/>
+                                </div>
+                                <div class="o_kanban_record_bottom" t-if="record.preview.raw_value">
+                                    <div class="oe_kanban_bottom_left">
+                                        <div class="o_kanban_preview">
+                                            <field name="preview" widget="html"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- 动作 -->
+        <record id="ylhc_target_type_action" model="ir.actions.act_window">
+            <field name="name">Type Conversion</field>
+            <field name="res_model">ylhc_dashboard.target_type</field>
+            <field name="view_mode">kanban</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create Type Conversion
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

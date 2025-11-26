@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 12 - BorderBox5 Style -->
+        <record id="svg_background_border_12" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 12</field>
+            <field name="sequence">120</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" 
+     style="${reverse ? 'transform: rotate(180deg);' : ''}">
+    <defs>
+        <!-- 斜切边框发光效果 -->
+        <filter id="beveled-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+            <feFlood flood-color="${colors[1]}" flood-opacity="0.4" result="glowColor"/>
+            <feComposite in="glowColor" in2="coloredBlur" operator="in" result="softGlow"/>
+            <feMerge>
+                <feMergeNode in="softGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- 装饰线条脉冲效果 -->
+        <filter id="line-pulse" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="1" result="blur"/>
+            <feFlood flood-color="${colors[0]}" flood-opacity="0.6" result="pulseColor"/>
+            <feComposite in="pulseColor" in2="blur" operator="in" result="pulsedGlow"/>
+            <feMerge>
+                <feMergeNode in="pulsedGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- 不规则背景区域 -->
+    <polygon 
+        fill="${backgroundColor}" 
+        points="10,${topMargin} ${width - cutWidth1},${topMargin} ${width - cutWidth1},${height - bottomCutHeight} ${width - bottomCutWidth},${height - bottomMargin} 10,${height - bottomMargin}"
+        filter="url(#beveled-glow)"
+        opacity="0.8"
+    >
+        <animate attributeName="opacity" values="0.8;0.6;0.8" dur="6s" repeatCount="indefinite"/>
+    </polygon>
+
+    <!-- 第一层边框线条（较粗边框） -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        stroke-linejoin="round"
+        points="8,5 ${width - 5},5 ${width - 5},${height - outerCutHeight}
+                ${width - outerCutWidth},${height - 5} 8,${height - 5} 8,5"
+        opacity="0.7"
+    >
+        <animate attributeName="opacity" values="0.7;0.4;0.7" dur="4s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 第二层边框线条（内层边框） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="1"
+        fill="none"
+        stroke-linejoin="round"
+        points="3,5 ${width - innerMargin},5 ${width - innerMargin},${height - innerCutHeight}
+                ${width - innerCutWidth},${height - 5} 3,${height - 5} 3,5"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="4s" begin="2s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 顶部装饰线条1（粗线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="5"
+        fill="none"
+        stroke-linecap="round"
+        points="${topLineStart},${topLine1Y} ${width - topLineEnd},${topLine1Y}"
+        filter="url(#line-pulse)"
+        opacity="0.8"
+    >
+        <animate attributeName="stroke-width" values="5;7;5" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.5;0.8" dur="3s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 顶部装饰线条2（中线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="2"
+        fill="none"
+        stroke-linecap="round"
+        points="15,${topLine2Y} ${width - topLineEnd},${topLine2Y}"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.3;0.6" dur="3s" begin="1s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 底部装饰线条1（中线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="2"
+        fill="none"
+        stroke-linecap="round"
+        points="15,${height - bottomLine1Y} ${width - bottomLineEnd},${height - bottomLine1Y}"
+        opacity="0.5"
+    >
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 底部装饰线条2（粗线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="5"
+        fill="none"
+        stroke-linecap="round"
+        points="15,${height - bottomLine2Y} ${width - bottomLineEnd},${height - bottomLine2Y}"
+        filter="url(#line-pulse)"
+        opacity="0.7"
+    >
+        <animate attributeName="stroke-width" values="5;7;5" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.4;0.7" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 额外的装饰元素 -->
+    <!-- 左上角小装饰 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="8,8 12,8 12,12"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 右下角斜切装饰线 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${width - outerCutWidth + 5},${height - 5} ${width - 5},${height - outerCutHeight + 5}"
+        opacity="0.5"
+    >
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="5s" begin="2.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 顶部边缘装饰点 -->
+    <circle cx="${width * 0.25}" cy="5" r="1" fill="${colors[1]}" opacity="0.7">
+        <animate attributeName="r" values="1;2;1" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.3;0.7" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width * 0.75}" cy="5" r="1" fill="${colors[1]}" opacity="0.5">
+        <animate attributeName="r" values="1;2;1" dur="4s" begin="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="4s" begin="2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 左侧边缘装饰 -->
+    <line x1="8" y1="${height * 0.3}" x2="8" y2="${height * 0.3 + 20}" stroke="${colors[1]}" stroke-width="2" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="6s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="8" y1="${height * 0.7}" x2="8" y2="${height * 0.7 + 15}" stroke="${colors[1]}" stroke-width="2" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.3;0.6" dur="6s" begin="3s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- 底部边缘装饰点 -->
+    <circle cx="${width * 0.2}" cy="${height - 5}" r="1" fill="${colors[0]}" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.2;0.6" dur="7s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width * 0.4}" cy="${height - 5}" r="1" fill="${colors[0]}" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="7s" begin="3.5s" repeatCount="indefinite"/>
+    </circle>
+</svg>
+]]>
+</field>
+            <field name="description">BorderBox5 style with irregular beveled borders, multi-layer lines and animated decorative elements</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 400,
+      "minimum": 200,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 200,
+      "minimum": 150,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for borders and decorations",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["rgba(255, 255, 255, 0.35)", "rgba(255, 255, 255, 0.20)"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the irregular background polygon",
+      "format": "color",
+      "default": "transparent"
+    },
+    "reverse": {
+      "type": "boolean",
+      "title": "Reverse Direction",
+      "description": "Whether to rotate the border 180 degrees",
+      "default": false
+    },
+    "topMargin": {
+      "type": "integer",
+      "title": "Top Margin",
+      "description": "Top margin for background polygon",
+      "default": 22,
+      "minimum": 15,
+      "maximum": 40
+    },
+    "bottomMargin": {
+      "type": "integer",
+      "title": "Bottom Margin", 
+      "description": "Bottom margin for background polygon",
+      "default": 24,
+      "minimum": 15,
+      "maximum": 40
+    },
+    "cutWidth1": {
+      "type": "integer",
+      "title": "Top Right Cut Width",
+      "description": "Width of the top right cut",
+      "default": 22,
+      "minimum": 15,
+      "maximum": 50
+    },
+    "bottomCutHeight": {
+      "type": "integer",
+      "title": "Bottom Cut Height",
+      "description": "Height of the bottom cut",
+      "default": 86,
+      "minimum": 60,
+      "maximum": 120
+    },
+    "bottomCutWidth": {
+      "type": "integer",
+      "title": "Bottom Cut Width", 
+      "description": "Width of the bottom cut",
+      "default": 84,
+      "minimum": 60,
+      "maximum": 120
+    },
+    "outerCutHeight": {
+      "type": "integer",
+      "title": "Outer Border Cut Height",
+      "description": "Height of outer border bottom cut",
+      "default": 100,
+      "minimum": 80,
+      "maximum": 140
+    },
+    "outerCutWidth": {
+      "type": "integer",
+      "title": "Outer Border Cut Width",
+      "description": "Width of outer border bottom cut", 
+      "default": 100,
+      "minimum": 80,
+      "maximum": 140
+    },
+    "innerMargin": {
+      "type": "integer",
+      "title": "Inner Border Margin",
+      "description": "Right margin for inner border",
+      "default": 20,
+      "minimum": 15,
+      "maximum": 35
+    },
+    "innerCutHeight": {
+      "type": "integer",
+      "title": "Inner Border Cut Height",
+      "description": "Height of inner border bottom cut",
+      "default": 60,
+      "minimum": 40,
+      "maximum": 80
+    },
+    "innerCutWidth": {
+      "type": "integer",
+      "title": "Inner Border Cut Width",
+      "description": "Width of inner border bottom cut",
+      "default": 74,
+      "minimum": 50,
+      "maximum": 100
+    },
+    "topLineStart": {
+      "type": "integer",
+      "title": "Top Line Start",
+      "description": "Start position of top decoration line",
+      "default": 50,
+      "minimum": 30,
+      "maximum": 80
+    },
+    "topLineEnd": {
+      "type": "integer",
+      "title": "Top Line End",
+      "description": "End offset of top decoration line from right",
+      "default": 35,
+      "minimum": 20,
+      "maximum": 60
+    },
+    "topLine1Y": {
+      "type": "integer",
+      "title": "Top Line 1 Y Position",
+      "description": "Y position of first top decoration line",
+      "default": 13,
+      "minimum": 10,
+      "maximum": 25
+    },
+    "topLine2Y": {
+      "type": "integer",
+      "title": "Top Line 2 Y Position", 
+      "description": "Y position of second top decoration line",
+      "default": 20,
+      "minimum": 15,
+      "maximum": 30
+    },
+    "bottomLineEnd": {
+      "type": "integer",
+      "title": "Bottom Line End",
+      "description": "End offset of bottom decoration line from right",
+      "default": 110,
+      "minimum": 80,
+      "maximum": 150
+    },
+    "bottomLine1Y": {
+      "type": "integer",
+      "title": "Bottom Line 1 Y Position",
+      "description": "Y offset of first bottom decoration line from bottom",
+      "default": 20,
+      "minimum": 15,
+      "maximum": 30
+    },
+    "bottomLine2Y": {
+      "type": "integer",
+      "title": "Bottom Line 2 Y Position",
+      "description": "Y offset of second bottom decoration line from bottom", 
+      "default": 13,
+      "minimum": 10,
+      "maximum": 25
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "reverse", "topMargin", "bottomMargin", "cutWidth1", "bottomCutHeight", "bottomCutWidth", "outerCutHeight", "outerCutWidth", "innerMargin", "innerCutHeight", "innerCutWidth", "topLineStart", "topLineEnd", "topLine1Y", "topLine2Y", "bottomLineEnd", "bottomLine1Y", "bottomLine2Y"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 400,
+  "height": 200,
+  "colors": ["rgba(255, 255, 255, 0.35)", "rgba(255, 255, 255, 0.20)"],
+  "backgroundColor": "transparent",
+  "reverse": false,
+  "topMargin": 22,
+  "bottomMargin": 24,
+  "cutWidth1": 22,
+  "bottomCutHeight": 86,
+  "bottomCutWidth": 84,
+  "outerCutHeight": 100,
+  "outerCutWidth": 100,
+  "innerMargin": 20,
+  "innerCutHeight": 60,
+  "innerCutWidth": 74,
+  "topLineStart": 50,
+  "topLineEnd": 35,
+  "topLine1Y": 13,
+  "topLine2Y": 20,  
+  "bottomLineEnd": 110,
+  "bottomLine1Y": 20,
+  "bottomLine2Y": 13
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

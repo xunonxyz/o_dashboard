@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 9 - Multi-Light BorderBox8 Style -->
+        <record id="svg_background_border_9" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 9</field>
+            <field name="sequence">90</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- 边框路径定义 -->
+        <path
+            id="borderPath"
+            d="M 4, 4 L ${width - 4}, 4 L ${width - 4}, ${height - 4} L 4, ${height - 4} L 4, 4"
+            fill="transparent"
+        />
+        
+        <!-- 主光点渐变 -->
+        <radialGradient id="primaryLightGradient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="50%" stop-color="${colors[1]}" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="${colors[1]}" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- 次级光点渐变 -->
+        <radialGradient id="secondaryLightGradient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="${colors[1]}" stop-opacity="0.8"/>
+            <stop offset="70%" stop-color="${colors[0]}" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="${colors[0]}" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- 主光点遮罩 -->
+        <mask id="primaryLightMask">
+            <circle cx="0" cy="0" r="100" fill="url(#primaryLightGradient)">
+                <animateMotion
+                    dur="${dur}s"
+                    path="M 4, 4 L ${width - 4}, 4 L ${width - 4}, ${height - 4} L 4, ${height - 4} L 4, 4"
+                    rotate="auto"
+                    repeatCount="indefinite"
+                />
+            </circle>
+        </mask>
+
+        <!-- 第二光点遮罩 -->
+        <mask id="secondaryLightMask">
+            <circle cx="0" cy="0" r="80" fill="url(#secondaryLightGradient)">
+                <animateMotion
+                    dur="${dur * 1.2}s"
+                    path="M 4, 4 L ${width - 4}, 4 L ${width - 4}, ${height - 4} L 4, ${height - 4} L 4, 4"
+                    rotate="auto"
+                    begin="${dur * 0.3}s"
+                    repeatCount="indefinite"
+                />
+            </circle>
+        </mask>
+
+        <!-- 第三光点遮罩 -->
+        <mask id="tertiaryLightMask">
+            <circle cx="0" cy="0" r="60" fill="url(#secondaryLightGradient)">
+                <animateMotion
+                    dur="${dur * 0.8}s"
+                    path="M 4, 4 L 4, ${height - 4} L ${width - 4}, ${height - 4} L ${width - 4}, 4 L 4, 4"
+                    rotate="auto"
+                    begin="${dur * 0.6}s"
+                    repeatCount="indefinite"
+                />
+            </circle>
+        </mask>
+
+        <!-- 发光滤镜 -->
+        <filter id="glowFilter" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+            <feMerge> 
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- 背景区域 -->
+    <rect 
+        x="8" y="8" 
+        width="${width - 16}" height="${height - 16}" 
+        fill="${backgroundColor}" 
+        stroke="none"
+        rx="2" ry="2"
+    />
+
+    <!-- 基础边框 -->
+    <use
+        stroke="${colors[0]}"
+        stroke-width="1"
+        href="#borderPath"
+        opacity="0.5"
+    />
+
+    <!-- 内边框 -->
+    <rect 
+        x="6" y="6" 
+        width="${width - 12}" height="${height - 12}" 
+        fill="none"
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        opacity="0.3"
+        rx="1" ry="1"
+    />
+
+    <!-- 主光点边框 -->
+    <use
+        stroke="${colors[1]}"
+        stroke-width="4"
+        href="#borderPath"
+        mask="url(#primaryLightMask)"
+        filter="url(#glowFilter)"
+    >
+        <animate
+            attributeName="stroke-width"
+            values="4;6;4"
+            dur="${dur}s"
+            repeatCount="indefinite"
+        />
+    </use>
+
+    <!-- 第二光点边框 -->
+    <use
+        stroke="${colors[1]}"
+        stroke-width="3"
+        href="#borderPath"
+        mask="url(#secondaryLightMask)"
+        opacity="0.8"
+    >
+        <animate
+            attributeName="opacity"
+            values="0.8;0.5;0.8"
+            dur="${dur * 1.2}s"
+            repeatCount="indefinite"
+        />
+    </use>
+
+    <!-- 第三光点边框（反向） -->
+    <use
+        stroke="${colors[0]}"
+        stroke-width="2"
+        href="#borderPath"
+        mask="url(#tertiaryLightMask)"
+        opacity="0.6"
+    >
+        <animate
+            attributeName="opacity"
+            values="0.6;0.9;0.6"
+            dur="${dur * 0.8}s"
+            repeatCount="indefinite"
+        />
+    </use>
+
+    <!-- 角落指示器 -->
+    <circle cx="4" cy="4" r="3" fill="${colors[1]}" opacity="0.7">
+        <animate attributeName="r" values="3;5;3" dur="${dur * 2}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.3;0.7" dur="${dur * 2}s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width - 4}" cy="4" r="3" fill="${colors[1]}" opacity="0.5">
+        <animate attributeName="r" values="3;5;3" dur="${dur * 2}s" begin="${dur * 0.5}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="${dur * 2}s" begin="${dur * 0.5}s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width - 4}" cy="${height - 4}" r="3" fill="${colors[1]}" opacity="0.7">
+        <animate attributeName="r" values="3;5;3" dur="${dur * 2}s" begin="${dur}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.3;0.7" dur="${dur * 2}s" begin="${dur}s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="4" cy="${height - 4}" r="3" fill="${colors[1]}" opacity="0.5">
+        <animate attributeName="r" values="3;5;3" dur="${dur * 2}s" begin="${dur * 1.5}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="${dur * 2}s" begin="${dur * 1.5}s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 边缘脉冲线 -->
+    <line x1="15" y1="4" x2="35" y2="4" stroke="${colors[1]}" stroke-width="2" opacity="0.6">
+        <animate attributeName="stroke-width" values="2;4;2" dur="${dur}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0.2;0.6" dur="${dur}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 35}" y1="4" x2="${width - 15}" y2="4" stroke="${colors[1]}" stroke-width="2" opacity="0.4">
+        <animate attributeName="stroke-width" values="2;4;2" dur="${dur}s" begin="${dur * 0.25}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="${dur}s" begin="${dur * 0.25}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="4" y1="15" x2="4" y2="35" stroke="${colors[1]}" stroke-width="2" opacity="0.5">
+        <animate attributeName="stroke-width" values="2;4;2" dur="${dur}s" begin="${dur * 0.5}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0.1;0.5" dur="${dur}s" begin="${dur * 0.5}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 4}" y1="15" x2="${width - 4}" y2="35" stroke="${colors[1]}" stroke-width="2" opacity="0.3">
+        <animate attributeName="stroke-width" values="2;4;2" dur="${dur}s" begin="${dur * 0.75}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;0.7;0.3" dur="${dur}s" begin="${dur * 0.75}s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- 底部脉冲线 -->
+    <line x1="15" y1="${height - 4}" x2="35" y2="${height - 4}" stroke="${colors[1]}" stroke-width="2" opacity="0.4">
+        <animate attributeName="stroke-width" values="2;4;2" dur="${dur}s" begin="${dur * 0.5}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="${dur}s" begin="${dur * 0.5}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 35}" y1="${height - 4}" x2="${width - 15}" y2="${height - 4}" stroke="${colors[1]}" stroke-width="2" opacity="0.6">
+        <animate attributeName="stroke-width" values="2;4;2" dur="${dur}s" begin="${dur * 0.75}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0.2;0.6" dur="${dur}s" begin="${dur * 0.75}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="4" y1="${height - 35}" x2="4" y2="${height - 15}" stroke="${colors[1]}" stroke-width="2" opacity="0.3">
+        <animate attributeName="stroke-width" values="2;4;2" dur="${dur}s" begin="${dur * 0.25}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;0.7;0.3" dur="${dur}s" begin="${dur * 0.25}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 4}" y1="${height - 35}" x2="${width - 4}" y2="${height - 15}" stroke="${colors[1]}" stroke-width="2" opacity="0.5">
+        <animate attributeName="stroke-width" values="2;4;2" dur="${dur}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0.1;0.5" dur="${dur}s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- 活动状态指示器 -->
+    <circle cx="${width * 0.5}" cy="8" r="2" fill="${colors[0]}" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;0.3;0.8" dur="${dur * 0.5}s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width * 0.5}" cy="${height - 8}" r="2" fill="${colors[0]}" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="${dur * 0.5}s" begin="${dur * 0.25}s" repeatCount="indefinite"/>
+    </circle>
+</svg>
+]]>
+</field>
+            <field name="description">Multi-light BorderBox8 style with three animated light spots moving at different speeds and directions</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 400,
+      "minimum": 150,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 250,
+      "minimum": 150,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for border and multi-light effects",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["#667eea", "#764ba2"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the background",
+      "format": "color",
+      "default": "rgba(0, 0, 0, 0.05)"
+    },
+    "dur": {
+      "type": "number",
+      "title": "Base Animation Duration",
+      "description": "Base animation duration in seconds (other lights will have different speeds)",
+      "default": 6,
+      "minimum": 2,
+      "maximum": 12
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "dur"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 400,
+  "height": 250,
+  "colors": ["#667eea", "#764ba2"],
+  "backgroundColor": "rgba(0, 0, 0, 0.05)",
+  "dur": 6
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

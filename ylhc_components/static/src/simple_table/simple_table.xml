@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ylhc_components.SimpleTable" owl="1">
+        <div class="ylhc-simple-table-container">
+            <t t-if="!columns || !paginatedData || paginatedData.length === 0">
+                <div class="ylhc-no-data">
+                    <span>暂无数据</span>
+                </div>
+            </t>
+            <t t-else="">
+                <table class="ylhc-simple-table">
+                    <thead>
+                        <tr>
+                            <th t-foreach="columns" t-as="column" t-key="column.field">
+                                <t t-esc="column.label"/>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="paginatedData" t-as="row" t-key="row_index">
+                            <td t-foreach="columns" t-as="column" t-key="column.field">
+                                <t t-esc="row[column.field]"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="ylhc-pagination" t-if="totalPages > 1">
+                    <button class="page-button"
+                        t-on-click="onPreviousPage"
+                        t-att-disabled="state.currentPage === 1">
+                        Previous
+                    </button>
+
+                    <t t-foreach="pages" t-as="page" t-key="page_index">
+                        <t t-if="!page.isEllipsis">
+                            <button class="page-button"
+                                t-att-class="{ active: state.currentPage === page.number }"
+                                t-on-click="() => this.onPageChange(page.number)">
+                                <t t-esc="page.number"/>
+                            </button>
+                        </t>
+                        <t t-else="">
+                            <span class="page-button ellipsis">...</span>
+                        </t>
+                    </t>
+
+                    <button class="page-button"
+                        t-on-click="onNextPage"
+                        t-att-disabled="state.currentPage === totalPages">
+                        Next
+                    </button>
+
+                    <div class="page-select-container">
+                        <span>Go to page:</span>
+                        <input type="number" 
+                            class="page-select" 
+                            t-att-value="state.currentPage"
+                            t-att-min="1"
+                            t-att-max="totalPages"
+                            t-on-change="onPageSelectChange"
+                        />
+                        <span>of <t t-esc="totalPages"/></span>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates> 

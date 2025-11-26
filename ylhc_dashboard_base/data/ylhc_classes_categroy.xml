@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Card Category -->
+        <record id="ylhc_dashboard_base.card_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Card</field>
+            <field name="code">card</field>
+            <field name="icon">fa-credit-card</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Animation Category -->
+        <record id="ylhc_dashboard_base.animation_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Animation</field>
+            <field name="code">animation</field>
+            <field name="icon">fa-film</field>
+            <field name="color">#e67e22</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- Text Category -->
+        <record id="ylhc_dashboard_base.text_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Text</field>
+            <field name="code">text</field>
+            <field name="icon">fa-font</field>
+            <field name="color">#9b59b6</field>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- Border Category -->
+        <record id="ylhc_dashboard_base.border_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Border</field>
+            <field name="code">border</field>
+            <field name="icon">fa-square-o</field>
+            <field name="color">#1abc9c</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <!-- Effect Category -->
+        <record id="ylhc_dashboard_base.effect_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Effect</field>
+            <field name="code">effect</field>
+            <field name="icon">fa-magic</field>
+            <field name="color">#e74c3c</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <!-- Other Category -->
+        <record id="ylhc_dashboard_base.other_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Other</field>
+            <field name="code">other</field>
+            <field name="icon">fa-ellipsis-h</field>
+            <field name="color">#7f8c8d</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- invoice -->
+        <record id="ylhc_dashboard_base.invoice_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Invoice</field>
+            <field name="code">invoice</field>
+            <field name="icon">fa-file-text-o</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">70</field>
+        </record>
+
+        <!-- flex -->
+        <record id="ylhc_dashboard_base.flex_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Flex</field>
+            <field name="code">flex</field>
+            <field name="icon">fa-columns</field>
+            <field name="color">#e67e22</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <!-- margin -->
+        <record id="ylhc_dashboard_base.margin_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Margin</field>
+            <field name="code">margin</field>
+            <field name="icon">fa-arrows-alt</field>
+            <field name="color">#16a085</field>
+            <field name="sequence">90</field>
+        </record>
+
+        <!-- padding -->
+        <record id="ylhc_dashboard_base.padding_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Padding</field>
+            <field name="code">padding</field>
+            <field name="icon">fa-expand</field>
+            <field name="color">#8e44ad</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- container -->
+        <record id="ylhc_dashboard_base.container_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Container</field>
+            <field name="code">container</field>
+            <field name="icon">fa-square</field>
+            <field name="color">#2c3e50</field>
+            <field name="sequence">110</field>
+        </record>
+
+        <!-- button -->
+        <record id="ylhc_dashboard_base.button_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Button</field>
+            <field name="code">button</field>
+            <field name="icon">fa-hand-pointer-o</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">120</field>
+        </record>
+
+        <!-- text style -->
+        <record id="ylhc_dashboard_base.text_style_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Text Style</field>
+            <field name="code">text_style</field>
+            <field name="icon">fa-font</field>
+            <field name="color">#9b59b6</field>
+            <field name="sequence">130</field>
+        </record>
+
+        <!-- advanced text -->
+        <record id="ylhc_dashboard_base.advanced_text_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Advanced Text</field>
+            <field name="code">advanced_text</field>
+            <field name="icon">fa-magic</field>
+            <field name="color">#e74c3c</field>
+            <field name="sequence">140</field>
+        </record>
+
+        <!-- shadow -->
+        <record id="ylhc_dashboard_base.shadow_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Shadow</field>
+            <field name="code">shadow</field>
+            <field name="icon">fa-square-o</field>
+            <field name="color">#34495e</field>
+            <field name="sequence">150</field>
+        </record>
+
+    </data>
+</odoo> 

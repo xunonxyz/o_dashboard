@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Flex Layout Classes Configuration
+    
+    This file defines flex layout classes for the YLHC Dashboard system,
+    integrating Bootstrap flex utilities with preview capabilities.
+    
+    Each flex class includes:
+    - name: Bootstrap CSS class name
+    - description: Human-readable description of the layout behavior
+    - code: CSS classes to apply for the flex layout
+    - preview_code: HTML preview code with inline styles
+    - category_id: Reference to the Flex category
+    
+    Based on Bootstrap 5 Flexbox utilities and follows project flex layout standards.
+    
+    Author: YLHC Dashboard Team
+    Version: 1.0
+    Last Updated: 2025
+-->
+<odoo>
+    <data>
+
+        <!-- ====================================== -->
+        <!-- Flex Layout Category Definition        -->
+        <!-- ====================================== -->
+        
+        <record id="ylhc_dashboard_base.flex_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Flex Layout</field>
+            <field name="code">flex</field>
+            <field name="icon">fa-arrows</field>
+            <field name="color">#2980b9</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Flex Container Classes                 -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.flex_container" model="ylhc_dashboard.classes">
+            <field name="name">d-flex</field>
+            <field name="description">Bootstrap flex container class</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex" 
+                     style="border: 2px solid #2980b9; padding: 10px; 
+                            background: #ecf0f1; border-radius: 8px;">
+                    <div style="background: #3498db; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Item 1</div>
+                    <div style="background: #3498db; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Item 2</div>
+                    <div style="background: #3498db; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Item 3</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.flex_column" model="ylhc_dashboard.classes">
+            <field name="name">flex-column</field>
+            <field name="description">Vertical flex layout</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex flex-column" 
+                     style="border: 2px solid #2980b9; padding: 10px; 
+                            background: #ecf0f1; border-radius: 8px; height: 150px;">
+                    <div style="background: #9b59b6; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Top</div>
+                    <div style="background: #9b59b6; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Middle</div>
+                    <div style="background: #9b59b6; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Bottom</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.flex_row" model="ylhc_dashboard.classes">
+            <field name="name">flex-row</field>
+            <field name="description">Horizontal flex layout</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex flex-row" 
+                     style="border: 2px solid #27ae60; padding: 10px; 
+                            background: #d5f4e6; border-radius: 8px;">
+                    <div style="background: #27ae60; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Left</div>
+                    <div style="background: #27ae60; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Right</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.flex_wrap" model="ylhc_dashboard.classes">
+            <field name="name">flex-wrap</field>
+            <field name="description">Allow flex items to wrap</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex flex-wrap" 
+                     style="border: 2px solid #f39c12; padding: 10px; 
+                            background: #fef9e7; border-radius: 8px; width: 150px;">
+                    <div style="background: #f39c12; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">1</div>
+                    <div style="background: #f39c12; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">2</div>
+                    <div style="background: #f39c12; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">3</div>
+                    <div style="background: #f39c12; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">4</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.flex_nowrap" model="ylhc_dashboard.classes">
+            <field name="name">flex-nowrap</field>
+            <field name="description">Prevent flex items from wrapping</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex flex-nowrap" 
+                     style="border: 2px solid #95a5a6; padding: 10px; 
+                            background: #f8f9fa; border-radius: 8px; width: 150px;">
+                    <div style="background: #95a5a6; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">No</div>
+                    <div style="background: #95a5a6; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Wrap</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Justify Content Classes               -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.justify_start" model="ylhc_dashboard.classes">
+            <field name="name">justify-content-start</field>
+            <field name="description">Align items to the start of the main axis</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex justify-content-start" 
+                     style="border: 2px solid #e74c3c; padding: 10px; 
+                            background: #fadbd8; border-radius: 8px;">
+                    <div style="background: #e74c3c; color: white; padding: 8px; 
+                               border-radius: 4px;">Start</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.justify_center" model="ylhc_dashboard.classes">
+            <field name="name">justify-content-center</field>
+            <field name="description">Center items along the main axis</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex justify-content-center" 
+                     style="border: 2px solid #e74c3c; padding: 10px; 
+                            background: #fadbd8; border-radius: 8px;">
+                    <div style="background: #e74c3c; color: white; padding: 8px; 
+                               border-radius: 4px;">Center</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.justify_end" model="ylhc_dashboard.classes">
+            <field name="name">justify-content-end</field>
+            <field name="description">Align items to the end of the main axis</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex justify-content-end" 
+                     style="border: 2px solid #e74c3c; padding: 10px; 
+                            background: #fadbd8; border-radius: 8px;">
+                    <div style="background: #e74c3c; color: white; padding: 8px; 
+                               border-radius: 4px;">End</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.justify_between" model="ylhc_dashboard.classes">
+            <field name="name">justify-content-between</field>
+            <field name="description">Distribute items evenly with equal spacing between</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex justify-content-between" 
+                     style="border: 2px solid #8e44ad; padding: 10px; 
+                            background: #f4ecf7; border-radius: 8px;">
+                    <div style="background: #8e44ad; color: white; padding: 8px; 
+                               border-radius: 4px;">Start</div>
+                    <div style="background: #8e44ad; color: white; padding: 8px; 
+                               border-radius: 4px;">End</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.justify_around" model="ylhc_dashboard.classes">
+            <field name="name">justify-content-around</field>
+            <field name="description">Distribute items evenly with equal spacing around</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex justify-content-around" 
+                     style="border: 2px solid #8e44ad; padding: 10px; 
+                            background: #f4ecf7; border-radius: 8px;">
+                    <div style="background: #8e44ad; color: white; padding: 8px; 
+                               border-radius: 4px;">A</div>
+                    <div style="background: #8e44ad; color: white; padding: 8px; 
+                               border-radius: 4px;">B</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.justify_evenly" model="ylhc_dashboard.classes">
+            <field name="name">justify-content-evenly</field>
+            <field name="description">Distribute items evenly with equal spacing everywhere</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex justify-content-evenly" 
+                     style="border: 2px solid #8e44ad; padding: 10px; 
+                            background: #f4ecf7; border-radius: 8px;">
+                    <div style="background: #8e44ad; color: white; padding: 8px; 
+                               border-radius: 4px;">A</div>
+                    <div style="background: #8e44ad; color: white; padding: 8px; 
+                               border-radius: 4px;">B</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Align Items Classes                   -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.align_start" model="ylhc_dashboard.classes">
+            <field name="name">align-items-start</field>
+            <field name="description">Align items to the start of the cross axis</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex align-items-start" 
+                     style="border: 2px solid #16a085; padding: 10px; 
+                            background: #d1f2eb; border-radius: 8px; height: 100px;">
+                    <div style="background: #16a085; color: white; padding: 8px; 
+                               border-radius: 4px;">Top</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.align_center" model="ylhc_dashboard.classes">
+            <field name="name">align-items-center</field>
+            <field name="description">Center items along the cross axis</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex align-items-center" 
+                     style="border: 2px solid #16a085; padding: 10px; 
+                            background: #d1f2eb; border-radius: 8px; height: 100px;">
+                    <div style="background: #16a085; color: white; padding: 8px; 
+                               border-radius: 4px;">Center</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.align_end" model="ylhc_dashboard.classes">
+            <field name="name">align-items-end</field>
+            <field name="description">Align items to the end of the cross axis</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex align-items-end" 
+                     style="border: 2px solid #16a085; padding: 10px; 
+                            background: #d1f2eb; border-radius: 8px; height: 100px;">
+                    <div style="background: #16a085; color: white; padding: 8px; 
+                               border-radius: 4px;">Bottom</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.align_stretch" model="ylhc_dashboard.classes">
+            <field name="name">align-items-stretch</field>
+            <field name="description">Stretch items to fill the cross axis</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex align-items-stretch" 
+                     style="border: 2px solid #16a085; padding: 10px; 
+                            background: #d1f2eb; border-radius: 8px; height: 100px;">
+                    <div style="background: #16a085; color: white; padding: 8px; 
+                               border-radius: 4px; display: flex; align-items: center;">Stretch</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.align_baseline" model="ylhc_dashboard.classes">
+            <field name="name">align-items-baseline</field>
+            <field name="description">Align items along their baseline</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex align-items-baseline" 
+                     style="border: 2px solid #16a085; padding: 10px; 
+                            background: #d1f2eb; border-radius: 8px;">
+                    <div style="background: #16a085; color: white; padding: 8px; 
+                               border-radius: 4px; font-size: 12px;">Small</div>
+                    <div style="background: #16a085; color: white; padding: 8px; 
+                               border-radius: 4px; font-size: 16px;">Large</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Flex Item Classes                     -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.flex_1" model="ylhc_dashboard.classes">
+            <field name="name">flex-fill</field>
+            <field name="description">Fill available space</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex" 
+                     style="border: 2px solid #f1c40f; padding: 10px; 
+                            background: #fef9e7; border-radius: 8px;">
+                    <div style="background: #95a5a6; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Fixed</div>
+                    <div class="flex-fill" 
+                         style="background: #f1c40f; color: black; padding: 8px; 
+                                margin: 2px; border-radius: 4px;">Fill</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.flex_2" model="ylhc_dashboard.classes">
+            <field name="name">flex-grow-1</field>
+            <field name="description">Allow element to grow</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex" 
+                     style="border: 2px solid #f1c40f; padding: 10px; 
+                            background: #fef9e7; border-radius: 8px;">
+                    <div style="background: #95a5a6; color: white; padding: 8px; 
+                               margin: 2px; border-radius: 4px;">Fixed</div>
+                    <div class="flex-grow-1" 
+                         style="background: #f1c40f; color: black; padding: 8px; 
+                                margin: 2px; border-radius: 4px;">Grow</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Gap Classes                           -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.gap_small" model="ylhc_dashboard.classes">
+            <field name="name">gap-1</field>
+            <field name="description">Small gap spacing (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex gap-1" 
+                     style="border: 2px solid #34495e; padding: 10px; 
+                            background: #ecf0f1; border-radius: 8px;">
+                    <div style="background: #34495e; color: white; padding: 8px; 
+                               border-radius: 4px;">A</div>
+                    <div style="background: #34495e; color: white; padding: 8px; 
+                               border-radius: 4px;">B</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.gap_medium" model="ylhc_dashboard.classes">
+            <field name="name">gap-2</field>
+            <field name="description">Medium gap spacing (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex gap-2" 
+                     style="border: 2px solid #34495e; padding: 10px; 
+                            background: #ecf0f1; border-radius: 8px;">
+                    <div style="background: #34495e; color: white; padding: 8px; 
+                               border-radius: 4px;">A</div>
+                    <div style="background: #34495e; color: white; padding: 8px; 
+                               border-radius: 4px;">B</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.gap_large" model="ylhc_dashboard.classes">
+            <field name="name">gap-3</field>
+            <field name="description">Large gap spacing (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex gap-3" 
+                     style="border: 2px solid #34495e; padding: 10px; 
+                            background: #ecf0f1; border-radius: 8px;">
+                    <div style="background: #34495e; color: white; padding: 8px; 
+                               border-radius: 4px;">A</div>
+                    <div style="background: #34495e; color: white; padding: 8px; 
+                               border-radius: 4px;">B</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Combination Classes                   -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.d_flex_center_both" model="ylhc_dashboard.classes">
+            <field name="name">d-flex justify-content-center align-items-center</field>
+            <field name="description">Flex layout with both horizontal and vertical centering</field>
+            <field name="preview_code"><![CDATA[
+                <div class="d-flex justify-content-center align-items-center" 
+                     style="border: 2px solid #c0392b; padding: 10px; 
+                            background: #fadbd8; border-radius: 8px; height: 100px;">
+                    <div style="background: #c0392b; color: white; padding: 8px; 
+                               border-radius: 4px;">Perfect Center</div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.flex_class_category"/>
+        </record>
+
+    </data>
+</odoo>

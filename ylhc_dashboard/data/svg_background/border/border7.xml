@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 8 - Enhanced BorderBox8 Style -->
+        <record id="svg_background_border_8" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 8</field>
+            <field name="sequence">80</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- 主路径定义 -->
+        <path
+            id="mainBorderPath"
+            d="M 3, 3 L ${width - 3}, 3 L ${width - 3}, ${height - 3} L 3, ${height - 3} L 3, 3"
+            fill="transparent"
+        />
+        
+        <!-- 内层路径定义 -->
+        <path
+            id="innerBorderPath"
+            d="M 8, 8 L ${width - 8}, 8 L ${width - 8}, ${height - 8} L 8, ${height - 8} L 8, 8"
+            fill="transparent"
+        />
+        
+        <!-- 光点渐变 -->
+        <radialGradient id="lightSpotGradient" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+            <stop offset="70%" stop-color="${colors[1]}" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="${colors[1]}" stop-opacity="0"/>
+        </radialGradient>
+
+        <!-- 主光点遮罩 -->
+        <mask id="mainLightMask">
+            <circle cx="0" cy="0" r="120" fill="url(#lightSpotGradient)">
+                <animateMotion
+                    dur="${dur}s"
+                    path="M 3, 3 L ${width - 3}, 3 L ${width - 3}, ${height - 3} L 3, ${height - 3} L 3, 3"
+                    rotate="auto"
+                    repeatCount="indefinite"
+                />
+            </circle>
+        </mask>
+
+        <!-- 内层光点遮罩 -->
+        <mask id="innerLightMask">
+            <circle cx="0" cy="0" r="80" fill="url(#lightSpotGradient)">
+                <animateMotion
+                    dur="${dur * 1.5}s"
+                    path="M 8, 8 L 8, ${height - 8} L ${width - 8}, ${height - 8} L ${width - 8}, 8 L 8, 8"
+                    rotate="auto"
+                    repeatCount="indefinite"
+                />
+            </circle>
+        </mask>
+
+        <!-- 脉冲效果滤镜 -->
+        <filter id="pulseFilter" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+            <feMerge> 
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- 角落装饰渐变 -->
+        <linearGradient id="cornerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${colors[0]}" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="${colors[1]}" stop-opacity="0.3"/>
+        </linearGradient>
+    </defs>
+
+    <!-- 背景区域 -->
+    <rect 
+        x="6" y="6" 
+        width="${width - 12}" height="${height - 12}" 
+        fill="${backgroundColor}" 
+        stroke="none"
+    />
+
+    <!-- 主边框基础线 -->
+    <use
+        stroke="${colors[0]}"
+        stroke-width="2"
+        href="#mainBorderPath"
+        opacity="0.6"
+    />
+
+    <!-- 内边框基础线 -->
+    <use
+        stroke="${colors[0]}"
+        stroke-width="1"
+        href="#innerBorderPath"
+        opacity="0.4"
+    />
+
+    <!-- 主动画光点边框 -->
+    <use
+        stroke="${colors[1]}"
+        stroke-width="4"
+        href="#mainBorderPath"
+        mask="url(#mainLightMask)"
+        filter="url(#pulseFilter)"
+    >
+        <animate
+            attributeName="stroke-width"
+            values="4;6;4"
+            dur="${dur}s"
+            repeatCount="indefinite"
+        />
+    </use>
+
+    <!-- 内层动画光点边框 -->
+    <use
+        stroke="${colors[1]}"
+        stroke-width="2"
+        href="#innerBorderPath"
+        mask="url(#innerLightMask)"
+        opacity="0.7"
+    >
+        <animate
+            attributeName="opacity"
+            values="0.7;1;0.7"
+            dur="${dur * 1.5}s"
+            repeatCount="indefinite"
+        />
+    </use>
+
+    <!-- 角落装饰方块 -->
+    <rect x="3" y="3" width="15" height="15" fill="url(#cornerGradient)" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;0.4;0.8" dur="${dur * 2}s" repeatCount="indefinite"/>
+    </rect>
+    
+    <rect x="${width - 18}" y="3" width="15" height="15" fill="url(#cornerGradient)" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="${dur * 2}s" begin="${dur * 0.5}s" repeatCount="indefinite"/>
+    </rect>
+    
+    <rect x="${width - 18}" y="${height - 18}" width="15" height="15" fill="url(#cornerGradient)" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;0.4;0.8" dur="${dur * 2}s" begin="${dur}s" repeatCount="indefinite"/>
+    </rect>
+    
+    <rect x="3" y="${height - 18}" width="15" height="15" fill="url(#cornerGradient)" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="${dur * 2}s" begin="${dur * 1.5}s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- 边缘装饰线条 -->
+    <line x1="20" y1="3" x2="40" y2="3" stroke="${colors[1]}" stroke-width="3" opacity="0.7">
+        <animate attributeName="opacity" values="0.7;0.3;0.7" dur="${dur}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 40}" y1="3" x2="${width - 20}" y2="3" stroke="${colors[1]}" stroke-width="3" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="${dur}s" begin="${dur * 0.25}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="3" y1="20" x2="3" y2="40" stroke="${colors[1]}" stroke-width="3" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.2;0.6" dur="${dur}s" begin="${dur * 0.5}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 3}" y1="20" x2="${width - 3}" y2="40" stroke="${colors[1]}" stroke-width="3" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="${dur}s" begin="${dur * 0.75}s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- 底部装饰线条 -->
+    <line x1="20" y1="${height - 3}" x2="40" y2="${height - 3}" stroke="${colors[1]}" stroke-width="3" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="${dur}s" begin="${dur * 0.5}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 40}" y1="${height - 3}" x2="${width - 20}" y2="${height - 3}" stroke="${colors[1]}" stroke-width="3" opacity="0.7">
+        <animate attributeName="opacity" values="0.7;0.3;0.7" dur="${dur}s" begin="${dur * 0.75}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="3" y1="${height - 40}" x2="3" y2="${height - 20}" stroke="${colors[1]}" stroke-width="3" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="${dur}s" begin="${dur * 0.25}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 3}" y1="${height - 40}" x2="${width - 3}" y2="${height - 20}" stroke="${colors[1]}" stroke-width="3" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.2;0.6" dur="${dur}s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- 中心交叉装饰 -->
+    <line x1="${width * 0.5 - 10}" y1="${height * 0.5}" x2="${width * 0.5 + 10}" y2="${height * 0.5}" stroke="${colors[1]}" stroke-width="2" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="${dur * 2}s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width * 0.5}" y1="${height * 0.5 - 10}" x2="${width * 0.5}" y2="${height * 0.5 + 10}" stroke="${colors[1]}" stroke-width="2" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="${dur * 2}s" begin="${dur}s" repeatCount="indefinite"/>
+    </line>
+</svg>
+]]>
+</field>
+            <field name="description">Enhanced BorderBox8 style with dual-layer animated light spots, corner decorations and pulsing effects</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 350,
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 220,
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for border and light effects",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["#00b894", "#fdcb6e"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the background",
+      "format": "color",
+      "default": "rgba(0, 0, 0, 0.1)"
+    },
+    "dur": {
+      "type": "number",
+      "title": "Animation Duration",
+      "description": "Base animation duration in seconds",
+      "default": 4,
+      "minimum": 1,
+      "maximum": 10
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "dur"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 350,
+  "height": 220,
+  "colors": ["#00b894", "#fdcb6e"],
+  "backgroundColor": "rgba(0, 0, 0, 0.1)",
+  "dur": 4
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

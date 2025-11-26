@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Resource Server Configuration View -->
+        <record id="ylhc_res_config_settings_view" model="ir.ui.view">
+            <field name="name">ylhc.resource.config.settings.view</field>
+            <field name="model">res.config.settings</field>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <app string="Ylhc Dashboard" name="ylhc_dashboard_settings">
+                        <block title="Resource Server Configuration" name="ylhc_resource_server_config" icon="fa-dashboard">
+                            <setting string="Resource Server URL" help="Configure the resource server URL address">
+                                <field name="ylhc_resource_server_url" placeholder="https://api.example.com"/>
+                            </setting>
+                            <setting string="Account" help="Account for accessing the resource server">
+                                <field name="ylhc_resource_account" placeholder="your_account"/>
+                            </setting>
+
+                            <setting string="Database" help="Database name for the resource server">
+                                <field name="ylhc_resource_database" placeholder="database_name"/>
+                            </setting>
+                            
+                            <setting string="API Key" help="API key for accessing the resource server">
+                                <field name="ylhc_resource_api_key" placeholder="your_api_key" password="True"/>
+                            </setting>
+                            <setting>
+                                <button name="test_connection" string="Test Connection" type="object" class="btn-primary"/>
+                            </setting>
+                        </block>
+                    </app>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Configuration Menu Item -->
+        <record id="ylhc_resource_config_action" model="ir.actions.act_window">
+            <field name="name">Ylhc Dashboard Configuration</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{'module': 'ylhc_dashboard_settings'}</field>
+        </record>
+
+        <!-- Add to Settings Menu -->
+        <menuitem 
+            id="ylhc_resource_config_menu"
+            name="Configuration"
+            parent="base.menu_administration"
+            action="ylhc_resource_config_action"
+            sequence="100"/>
+            
+    </data>
+</odoo> 

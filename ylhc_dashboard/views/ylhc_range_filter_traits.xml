@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.range_filter_traits_list">
+            <field name="name">Mana Range Filter Traits list </field>
+            <field name="model">ylhc_dashboard.range_filter_traits</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="type" string="type"/>
+                    <field name="target_ids" widget="many2many_tags"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.range_filter_traits_form">
+            <field name="name">Mana Range Filter Traits form </field>
+            <field name="model">ylhc_dashboard.range_filter_traits</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+
+                        <!-- config id -->
+                        <field name="id" invisible="1"/>
+                        <field name="config_id" invisible="1"/>
+
+                        <group>
+                            <group string="Basic Information">
+                                <field name="type" />
+                            </group>
+                            <group string="Target Settings" invisible="type == 'global'">
+                                <field name="target_ids" widget="many2many_tags"/>
+                            </group>
+                        </group>
+                        
+                    </sheet>
+
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record model="ir.ui.view" id="ylhc_dashboard.range_filter_traits_search">
+            <field name="name">Mana Range Filter Traits search</field>
+            <field name="model">ylhc_dashboard.range_filter_traits</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="type"/>
+                    <field name="target_ids"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Type" name="group_by_type" context="{'group_by': 'type'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ylhc_dashboard.range_filter_traits_act_window">
+            <field name="name">Mana Range Filter Traits</field>
+            <field name="res_model">ylhc_dashboard.range_filter_traits</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="ylhc_dashboard.range_filter_traits_search"/>
+        </record>
+        
+    </data>
+</odoo>

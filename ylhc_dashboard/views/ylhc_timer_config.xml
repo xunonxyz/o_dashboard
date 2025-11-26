@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    
+        <record model="ir.ui.view" id="ylhc_dashboard.timer_config_list">
+            <field name="name">Dashboard Timer Config</field>
+            <field name="model">ylhc_dashboard.timer_config</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="interval" />
+                    <field name="target_ids" />
+                    <field name="repeat" />
+                    <field name="name" />
+                    <field name="remark" />
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.timer_config_form">
+            <field name="name">Mana Dashboard Timer Config form </field>
+            <field name="model">ylhc_dashboard.timer_config</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+
+                        <field name="id" invisible="1"/>
+                        <field name="config_id" force_save="1" invisible="1"/>
+                        <field name="dashboard_id" invisible="1"/>
+
+                        <group>
+                            <field name="name" />
+                            <field name="interval" />
+                            <field name="target_ids" 
+                                widget="many2many_tags" 
+                                domain="[('dashboard_id','=',dashboard_id)]"
+                                options="{'no_create': True, 'no_create_edit': True, 'no_quick_create': True}" />
+                            <field name="message" />
+                            <field name="repeat" />
+                            <field name="remark" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ylhc_dashboard.timer_config_act_window">
+            <field name="name">Mana Dashboard Timer Config</field>
+            <field name="res_model">ylhc_dashboard.timer_config</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

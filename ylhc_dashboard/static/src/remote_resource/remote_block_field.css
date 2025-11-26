@@ -1,0 +1,110 @@
+.o_field_remote_block_field .o_remote_block_selector {
+  position: relative;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_no_selection {
+  background-color: #f8f9fa;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_no_selection:hover {
+  border-color: #0d6efd;
+  background-color: #e7f3ff;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_no_selection:hover .fa-cube {
+  color: #0d6efd !important;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_no_selection.o_readonly {
+  cursor: default;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_no_selection.o_readonly:hover {
+  border-color: #dee2e6;
+  background-color: #f8f9fa;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_no_selection.o_readonly:hover .fa-cube {
+  color: #6c757d !important;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_has_selection {
+  background-color: #fff;
+  cursor: pointer;
+  position: relative;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_has_selection.o_readonly {
+  cursor: default;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_has_selection.o_readonly:hover {
+  border-color: #dee2e6;
+  box-shadow: none;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_has_selection .o_field_actions {
+  margin-top: 0.5rem;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_has_selection .o_field_actions .btn {
+  border: none;
+  padding: 0.375rem 0.5rem;
+  margin-right: 0.5rem;
+}
+.o_field_remote_block_field .o_remote_block_selector .o_has_selection .o_field_actions .btn:hover {
+  transform: translateY(-1px);
+}
+.o_field_remote_block_field .o_remote_block_selector.o_readonly .o_has_selection {
+  background-color: #f8f9fa;
+}
+.o_field_remote_block_field .o_remote_block_selector.o_readonly .o_has_selection .o_field_actions {
+  display: none;
+}
+.o_field_remote_block_field .fa-spinner {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 768px) {
+  .o_field_remote_block_field .o_remote_block_selector .o_has_selection .o_field_actions {
+    opacity: 1;
+    visibility: visible;
+    position: static;
+    margin-top: 0.75rem;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+  .o_field_remote_block_field .o_remote_block_selector .o_has_selection .o_field_actions .btn {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .o_field_remote_block_field .o_remote_block_selector .o_no_selection {
+    background-color: #212529;
+    border-color: #495057;
+    color: #adb5bd;
+  }
+  .o_field_remote_block_field .o_remote_block_selector .o_no_selection:hover {
+    background-color: #1a1e21;
+    border-color: #0d6efd;
+  }
+  .o_field_remote_block_field .o_remote_block_selector .o_has_selection {
+    background-color: #212529;
+    border-color: #495057;
+  }
+  .o_field_remote_block_field .o_remote_block_selector .o_has_selection:hover {
+    background-color: #1a1e21;
+  }
+  .o_field_remote_block_field .o_remote_block_selector .o_has_selection .o_resource_name {
+    color: #f8f9fa;
+  }
+  .o_field_remote_block_field .o_remote_block_selector .o_has_selection .o_resource_description {
+    color: #adb5bd;
+  }
+  .o_field_remote_block_field .o_remote_block_selector .o_has_selection .o_field_actions {
+    background: rgba(33, 37, 41, 0.95);
+  }
+  .o_field_remote_block_field .o_remote_block_selector.o_readonly .o_has_selection {
+    background-color: #343a40;
+  }
+}/*# sourceMappingURL=remote_block_field.css.map */

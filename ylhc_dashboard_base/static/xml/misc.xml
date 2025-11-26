@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="ylhc_dashboard_base.template_preview">
+        <img width="120" class="template_preview" t-attf-src="/web/image/{{props.record.resModel}}/{{props.record.resId}}/{{props.name}}" />
+    </t>
+
+    <t t-name="ylhc_dashboard_base.dashboard_template_preview">
+        <img width="120" class="dashboard_template_preview" t-att-src="props.record.data.preview_url" />
+    </t>
+
+    <t t-name="ylhc_dashboard_base.assets_prevew_image">
+        <div class="assets_row">
+            <img height="100" class="template_preview assets_prevew_image" t-attf-src="/web/image/{{props.record.resModel}}/{{props.record.resId}}/{{props.name}}" />
+        </div>
+    </t>
+
+    <t t-name="ylhc_dashboard_base.class_prevew">
+        <div class="class_prevew"> 
+            <t t-if="props.record.data.preview_html" t-out="doMarkup(props.record.data.preview_html)" />
+        </div>
+    </t>
+
+    <t t-name="ylhc_dashboard_base.preview_html">
+        <div class="preview_html"> 
+            <t t-if="props.record.data.preview_html" t-out="doMarkup(props.record.data.preview_html)" />
+        </div>
+    </t>
+
+    <t t-name="ylhc_dashboard_base.preview_svg">
+        <div class="preview_svg"> 
+            <t t-if="props.record.data.preview_svg" t-out="doMarkup(props.record.data.preview_svg)" />
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- date filter -->
+    <t t-name="ylhc_dashboard.date_filter">
+        <div class="date_filter">
+            <select class="date_filter">
+                <option t-foreach="filters" t-as="filter" t-key="filter" t-att-value="filter">
+                    <t t-esc="filter" />
+                </option>
+            </select>
+        </div>
+    </t>
+
+    <!-- add to dashboard  -->
+    <t t-name="ylhc_dashboard.send_to_dashboard">
+        <li class="o_menu_item o_send_to_board d-flex align-items-center justify-content-center" role="menuitem">
+            <button type="button" class="btn btn-primary" t-on-click="_sendToBoard" style="margin: 5px">
+                <t t-esc="env._t('Send To dashboard')" />
+            </button>
+        </li>
+    </t>
+
+    <!-- template preview -->
+    <t t-name="ylhc_dashboard.template_preview">
+        <img width="200" class="template_preview" t-attf-src="/web/image/ylhc_dashboard.template/{{record.data.id}}/preview" />
+    </t>
+
+    <t t-name="ylhc_dashboard.simple_template_preview">
+        <img width="180" class="form_trait_preview" t-attf-src="/web/image/ylhc_dashboard.template/{{record.data.id}}/preview" />
+    </t>
+
+    <!-- operations -->
+    <t t-name="ylhc_dashboard.dashboard_operations">
+        <div class="operations">
+            <button type="object" name="edit_dashboard" class="btn btn-primary">Edit Board</button>
+            <button type="object" name="view_dashboard" class="btn btn-info">View Board</button>
+            <button type="object" name="bind_menu_wizard" class="btn btn-success">Bind Menu</button>
+            <button type="action" name="%(ylhc_dashboard.export_dashboard_act_url)d" class="btn btn-warning">Export</button>
+        </div>
+    </t>
+
+    <!-- template preview -->
+    <t t-name="ylhc_dashboard.assets_prevew_image">
+        <div class="assets_row">
+            <img height="100" class="template_preview assets_prevew_image" t-attf-src="/web/image/{{props.record.resModel}}/{{props.record.resId}}/{{props.name}}" />
+        </div>
+    </t>
+
+    <!-- preview_svg -->
+    <t t-name="ylhc_dashboard.preview_svg">
+        <div class="preview_svg">
+            <t t-out="doMarkup(record.data[props.options.name])" />
+        </div>
+    </t>
+
+    <t t-name="ylhc_dashboard.preview_svg_params_template">
+        <div class="preview_svg">
+            <t t-out="doMarkup(external.formatSvgTemlate(record))" />
+        </div>
+    </t>
+
+    <!-- svg_kanban_preview_template -->
+    <t t-name="ylhc_dashboard.svg_kanban_preview_template">
+        <div class="preview_svg">
+            <t t-out="doMarkup(external.formatSvgTemlate(record, 330, 200))" />
+        </div>
+    </t>
+
+
+</templates>

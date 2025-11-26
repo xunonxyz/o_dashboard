@@ -1,0 +1,857 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 13 - BorderBox4 Style -->
+        <record id="svg_background_border_13" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 13</field>
+            <field name="sequence">130</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" 
+     style="${reverse ? 'transform: rotate(180deg);' : ''}">
+    <defs>
+        <!-- 复杂边框发光效果 -->
+        <filter id="complex-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+            <feFlood flood-color="${colors[0]}" flood-opacity="0.3" result="glowColor"/>
+            <feComposite in="glowColor" in2="coloredBlur" operator="in" result="softGlow"/>
+            <feMerge>
+                <feMergeNode in="softGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- 装饰线条增强效果 -->
+        <filter id="line-enhance" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="1" result="blur"/>
+            <feFlood flood-color="${colors[1]}" flood-opacity="0.5" result="enhanceColor"/>
+            <feComposite in="enhanceColor" in2="blur" operator="in" result="enhancedGlow"/>
+            <feMerge>
+                <feMergeNode in="enhancedGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- 复杂的不规则背景区域 -->
+    <polygon 
+        fill="${backgroundColor}" 
+        points="${width - bgRightMargin},${bgTopMargin} ${bgLeftCut},${bgTopMargin} ${bgLeftCut - bgCutWidth},${bgTopCutHeight} 
+                ${bgLeftEdge},${bgTopCutHeight} ${bgLeftEdge - bgLeftIndent},${bgLeftCorner} ${bgLeftEdge - bgLeftIndent + 4},${bgLeftCorner + 3}
+                ${bgLeftEdge - bgBottomIndent},${bgBottomStart} ${bgLeftEdge - bgBottomIndent},${height - bgBottomMargin} 
+                ${bgBottomLeftCorner},${height - bgBottomCutHeight} ${width - bgRightMargin},${height - bgBottomCutHeight}"
+        filter="url(#complex-glow)"
+        opacity="0.7"
+    >
+        <animate attributeName="opacity" values="0.7;0.5;0.7" dur="8s" repeatCount="indefinite"/>
+    </polygon>
+
+    <!-- 主边框线条 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        stroke-linejoin="round"
+        points="${mainBorderEnd},${height - 5} ${mainBorderLeftEnd},${height - 5} ${mainBorderLeftIndent},${height - mainBorderBottomCut}
+                ${mainBorderLeftIndent},${mainBorderTopStart} ${mainBorderLeftEnd},${mainBorderTopCut} ${mainBorderTopEnd},${mainBorderTopCut} 
+                ${mainBorderTopEnd + mainBorderTopSlant},${mainBorderTopSlant} ${width - mainBorderRightMargin},${mainBorderTopSlant}"
+        opacity="0.8"
+    >
+        <animate attributeName="opacity" values="0.8;0.5;0.8" dur="5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 副边框线条 -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="1"
+        fill="none"
+        stroke-linejoin="round"
+        points="${subBorderEnd},${height - 1} ${subBorderLeftEnd},${height - 1} ${subBorderLeftIndent},${height - subBorderBottomCut}
+                ${subBorderLeftIndent},${height - subBorderLength}"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="5s" begin="2.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 左侧装饰线条1（粗线） -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="3"
+        stroke-linecap="round"
+        fill="none"
+        points="${leftLine1X},${height - leftLine1Start} ${leftLine1X},${height - leftLine1End}"
+        filter="url(#line-enhance)"
+        opacity="0.9"
+    >
+        <animate attributeName="stroke-width" values="3;5;3" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.9;0.6;0.9" dur="4s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 左侧装饰线条2（粗线） -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="3"
+        stroke-linecap="round"
+        fill="none"
+        points="${leftLine2StartX},${leftLine2StartY} ${leftLine2MidX},${leftLine2MidY} ${leftLine2MidX},${leftLine2EndY}"
+        filter="url(#line-enhance)"
+        opacity="0.8"
+    >
+        <animate attributeName="stroke-width" values="3;5;3" dur="4s" begin="1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.5;0.8" dur="4s" begin="1s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 左侧装饰线条3（细线） -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${leftLine3X},${leftLine3Start} ${leftLine3X},${leftLine3End}"
+        opacity="0.7"
+    >
+        <animate attributeName="opacity" values="0.7;0.4;0.7" dur="6s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 左侧装饰线条4（细线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="1"
+        fill="none"
+        points="${leftLine4X},${leftLine4Start} ${leftLine4X},${leftLine4End}"
+        opacity="0.5"
+    >
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="6s" begin="3s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 顶部装饰线条1（细线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="1"
+        fill="none"
+        points="${topLine1Start},${topLine1Y} ${topLine1End},${topLine1Y} ${topLine1End + topLine1Slant},${topLine1Y + topLine1SlanSlope} ${topLine1FinalEnd},${topLine1Y + topLine1SlanSlope}"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.3;0.6" dur="7s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 顶部装饰线条2（粗线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="3"
+        stroke-linecap="round"
+        fill="none"
+        points="${topLine2StartX},${topLine2StartY} ${topLine2EndX},${topLine2EndY}"
+        filter="url(#line-enhance)"
+        opacity="0.8"
+    >
+        <animate attributeName="stroke-width" values="3;5;3" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.5;0.8" dur="3s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 右侧装饰线条1（粗虚线） -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-dasharray="${rightLine1DashLength} ${rightLine1GapLength}"
+        fill="none"
+        points="${rightLine1Start},${rightLine1Y} ${width - rightLine1EndMargin},${rightLine1Y}"
+        opacity="0.7"
+    >
+        <animate attributeName="stroke-width" values="3;5;3" dur="4s" begin="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.4;0.7" dur="4s" begin="2s" repeatCount="indefinite"/>
+        <animateTransform
+            attributeName="transform"
+            attributeType="XML"
+            type="translate"
+            values="0,0; 10,0; 0,0"
+            dur="8s"
+            repeatCount="indefinite"
+        />
+    </polyline>
+
+    <!-- 右侧装饰线条2（细虚线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="1"
+        stroke-dasharray="${rightLine2DashLength} ${rightLine2GapLength}"
+        fill="none"
+        points="${rightLine2Start},${rightLine2Y} ${width - rightLine2EndMargin},${rightLine2Y}"
+        opacity="0.5"
+    >
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="6s" begin="1s" repeatCount="indefinite"/>
+        <animateTransform
+            attributeName="transform"
+            attributeType="XML"
+            type="translate"
+            values="0,0; -8,0; 0,0"
+            dur="10s"
+            repeatCount="indefinite"
+        />
+    </polyline>
+
+    <!-- 额外的装饰元素 -->
+    <!-- 左上角小装饰 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${leftCornerDecoX},${leftCornerDecoY} ${leftCornerDecoX + 6},${leftCornerDecoY} ${leftCornerDecoX + 6},${leftCornerDecoY + 6}"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 角落装饰点 -->
+    <circle cx="${width * 0.2}" cy="${height * 0.15}" r="1.5" fill="${colors[1]}" opacity="0.7">
+        <animate attributeName="r" values="1.5;2.5;1.5" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;0.3;0.7" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width * 0.8}" cy="${height * 0.2}" r="1.5" fill="${colors[0]}" opacity="0.5">
+        <animate attributeName="r" values="1.5;2.5;1.5" dur="4s" begin="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.5;0.9;0.5" dur="4s" begin="2s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 底部边缘装饰 -->
+    <line x1="${width * 0.1}" y1="${height - 3}" x2="${width * 0.3}" y2="${height - 3}" stroke="${colors[1]}" stroke-width="2" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="8s" repeatCount="indefinite"/>
+    </line>
+</svg>
+]]>
+</field>
+            <field name="description">BorderBox4 style with complex irregular borders, multiple decorative lines and animated effects</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 500,
+      "minimum": 400,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 200,
+      "minimum": 150,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for borders and decorations",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["red", "rgba(0,0,255,0.8)"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the complex background polygon",
+      "format": "color",
+      "default": "transparent"
+    },
+    "reverse": {
+      "type": "boolean",
+      "title": "Reverse Direction",
+      "description": "Whether to rotate the border 180 degrees",
+      "default": false
+    },
+    "bgRightMargin": {
+      "type": "integer",
+      "title": "Background Right Margin",
+      "description": "Right margin for background polygon",
+      "default": 15,
+      "minimum": 10,
+      "maximum": 30
+    },
+    "bgTopMargin": {
+      "type": "integer",
+      "title": "Background Top Margin",
+      "description": "Top margin for background polygon",
+      "default": 22,
+      "minimum": 15,
+      "maximum": 35
+    },
+    "bgLeftCut": {
+      "type": "integer",
+      "title": "Background Left Cut",
+      "description": "Left cut position for background",
+      "default": 170,
+      "minimum": 120,
+      "maximum": 220
+    },
+    "bgCutWidth": {
+      "type": "integer",
+      "title": "Background Cut Width",
+      "description": "Width of the background cut",
+      "default": 20,
+      "minimum": 10,
+      "maximum": 30
+    },
+    "bgTopCutHeight": {
+      "type": "integer",
+      "title": "Background Top Cut Height",
+      "description": "Height of the top cut",
+      "default": 7,
+      "minimum": 5,
+      "maximum": 15
+    },
+    "bgLeftEdge": {
+      "type": "integer",
+      "title": "Background Left Edge",
+      "description": "Left edge position",
+      "default": 40,
+      "minimum": 25,
+      "maximum": 60
+    },
+    "bgLeftIndent": {
+      "type": "integer",
+      "title": "Background Left Indent",
+      "description": "Left indent amount",
+      "default": 12,
+      "minimum": 8,
+      "maximum": 20
+    },
+    "bgLeftCorner": {
+      "type": "integer",
+      "title": "Background Left Corner",
+      "description": "Left corner Y position",
+      "default": 21,
+      "minimum": 15,
+      "maximum": 30
+    },
+    "bgBottomIndent": {
+      "type": "integer",
+      "title": "Background Bottom Indent",
+      "description": "Bottom indent amount",
+      "default": 24,
+      "minimum": 15,
+      "maximum": 35
+    },
+    "bgBottomStart": {
+      "type": "integer",
+      "title": "Background Bottom Start",
+      "description": "Bottom section start Y",
+      "default": 42,
+      "minimum": 30,
+      "maximum": 60
+    },
+    "bgBottomMargin": {
+      "type": "integer",
+      "title": "Background Bottom Margin",
+      "description": "Bottom margin",
+      "default": 32,
+      "minimum": 20,
+      "maximum": 50
+    },
+    "bgBottomLeftCorner": {
+      "type": "integer",
+      "title": "Background Bottom Left Corner",
+      "description": "Bottom left corner X position",
+      "default": 41,
+      "minimum": 25,
+      "maximum": 60
+    },
+    "bgBottomCutHeight": {
+      "type": "integer",
+      "title": "Background Bottom Cut Height",
+      "description": "Height of bottom cut",
+      "default": 7,
+      "minimum": 5,
+      "maximum": 15
+    },
+    "mainBorderEnd": {
+      "type": "integer",
+      "title": "Main Border End",
+      "description": "End position of main border",
+      "default": 145,
+      "minimum": 100,
+      "maximum": 200
+    },
+    "mainBorderLeftEnd": {
+      "type": "integer",
+      "title": "Main Border Left End",
+      "description": "Left end of main border",
+      "default": 40,
+      "minimum": 25,
+      "maximum": 60
+    },
+    "mainBorderLeftIndent": {
+      "type": "integer",
+      "title": "Main Border Left Indent",
+      "description": "Left indent of main border",
+      "default": 10,
+      "minimum": 5,
+      "maximum": 20
+    },
+    "mainBorderBottomCut": {
+      "type": "integer",
+      "title": "Main Border Bottom Cut",
+      "description": "Bottom cut height",
+      "default": 35,
+      "minimum": 25,
+      "maximum": 50
+    },
+    "mainBorderTopStart": {
+      "type": "integer",
+      "title": "Main Border Top Start",
+      "description": "Top start Y position",
+      "default": 40,
+      "minimum": 25,
+      "maximum": 60
+    },
+    "mainBorderTopCut": {
+      "type": "integer",
+      "title": "Main Border Top Cut",
+      "description": "Top cut Y position",
+      "default": 5,
+      "minimum": 3,
+      "maximum": 10
+    },
+    "mainBorderTopEnd": {
+      "type": "integer",
+      "title": "Main Border Top End",
+      "description": "Top end X position",
+      "default": 150,
+      "minimum": 120,
+      "maximum": 180
+    },
+    "mainBorderTopSlant": {
+      "type": "integer",
+      "title": "Main Border Top Slant",
+      "description": "Top slant amount",
+      "default": 20,
+      "minimum": 10,
+      "maximum": 30
+    },
+    "mainBorderRightMargin": {
+      "type": "integer",
+      "title": "Main Border Right Margin",
+      "description": "Right margin",
+      "default": 15,
+      "minimum": 10,
+      "maximum": 25
+    },
+    "subBorderEnd": {
+      "type": "integer",
+      "title": "Sub Border End",
+      "description": "End position of sub border",
+      "default": 245,
+      "minimum": 200,
+      "maximum": 300
+    },
+    "subBorderLeftEnd": {
+      "type": "integer",
+      "title": "Sub Border Left End",
+      "description": "Left end of sub border",
+      "default": 36,
+      "minimum": 25,
+      "maximum": 50
+    },
+    "subBorderLeftIndent": {
+      "type": "integer",
+      "title": "Sub Border Left Indent",
+      "description": "Left indent of sub border",
+      "default": 14,
+      "minimum": 8,
+      "maximum": 25
+    },
+    "subBorderBottomCut": {
+      "type": "integer",
+      "title": "Sub Border Bottom Cut",
+      "description": "Bottom cut height",
+      "default": 23,
+      "minimum": 15,
+      "maximum": 35
+    },
+    "subBorderLength": {
+      "type": "integer",
+      "title": "Sub Border Length",
+      "description": "Length of sub border",
+      "default": 100,
+      "minimum": 80,
+      "maximum": 140
+    },
+    "leftLine1X": {
+      "type": "integer",
+      "title": "Left Line 1 X Position",
+      "description": "X position of left decoration line 1",
+      "default": 7,
+      "minimum": 3,
+      "maximum": 15
+    },
+    "leftLine1Start": {
+      "type": "integer",
+      "title": "Left Line 1 Start",
+      "description": "Start offset from bottom",
+      "default": 40,
+      "minimum": 25,
+      "maximum": 60
+    },
+    "leftLine1End": {
+      "type": "integer",
+      "title": "Left Line 1 End",
+      "description": "End offset from bottom",
+      "default": 75,
+      "minimum": 50,
+      "maximum": 100
+    },
+    "leftLine2StartX": {
+      "type": "integer",
+      "title": "Left Line 2 Start X",
+      "description": "Start X of left line 2",
+      "default": 28,
+      "minimum": 20,
+      "maximum": 40
+    },
+    "leftLine2StartY": {
+      "type": "integer",
+      "title": "Left Line 2 Start Y",
+      "description": "Start Y of left line 2",
+      "default": 24,
+      "minimum": 15,
+      "maximum": 35
+    },
+    "leftLine2MidX": {
+      "type": "integer",
+      "title": "Left Line 2 Mid X",
+      "description": "Mid X of left line 2",
+      "default": 13,
+      "minimum": 8,
+      "maximum": 20
+    },
+    "leftLine2MidY": {
+      "type": "integer",
+      "title": "Left Line 2 Mid Y",
+      "description": "Mid Y of left line 2",
+      "default": 41,
+      "minimum": 30,
+      "maximum": 55
+    },
+    "leftLine2EndY": {
+      "type": "integer",
+      "title": "Left Line 2 End Y",
+      "description": "End Y of left line 2",
+      "default": 64,
+      "minimum": 50,
+      "maximum": 80
+    },
+    "leftLine3X": {
+      "type": "integer",
+      "title": "Left Line 3 X Position",
+      "description": "X position of left line 3",
+      "default": 5,
+      "minimum": 2,
+      "maximum": 10
+    },
+    "leftLine3Start": {
+      "type": "integer",
+      "title": "Left Line 3 Start",
+      "description": "Start Y of left line 3",
+      "default": 45,
+      "minimum": 30,
+      "maximum": 60
+    },
+    "leftLine3End": {
+      "type": "integer",
+      "title": "Left Line 3 End",
+      "description": "End Y of left line 3",
+      "default": 140,
+      "minimum": 100,
+      "maximum": 180
+    },
+    "leftLine4X": {
+      "type": "integer",
+      "title": "Left Line 4 X Position",
+      "description": "X position of left line 4",
+      "default": 14,
+      "minimum": 8,
+      "maximum": 22
+    },
+    "leftLine4Start": {
+      "type": "integer",
+      "title": "Left Line 4 Start",
+      "description": "Start Y of left line 4",
+      "default": 75,
+      "minimum": 50,
+      "maximum": 100
+    },
+    "leftLine4End": {
+      "type": "integer",
+      "title": "Left Line 4 End",
+      "description": "End Y of left line 4",
+      "default": 180,
+      "minimum": 150,
+      "maximum": 220
+    },
+    "topLine1Start": {
+      "type": "integer",
+      "title": "Top Line 1 Start",
+      "description": "Start X of top line 1",
+      "default": 55,
+      "minimum": 40,
+      "maximum": 80
+    },
+    "topLine1Y": {
+      "type": "integer",
+      "title": "Top Line 1 Y Position",
+      "description": "Y position of top line 1",
+      "default": 11,
+      "minimum": 5,
+      "maximum": 20
+    },
+    "topLine1End": {
+      "type": "integer",
+      "title": "Top Line 1 End",
+      "description": "End X of top line 1",
+      "default": 147,
+      "minimum": 120,
+      "maximum": 180
+    },
+    "topLine1Slant": {
+      "type": "integer",
+      "title": "Top Line 1 Slant",
+      "description": "Slant amount",
+      "default": 20,
+      "minimum": 10,
+      "maximum": 30
+    },
+    "topLine1SlanSlope": {
+      "type": "integer",
+      "title": "Top Line 1 Slant Slope",
+      "description": "Slant slope",
+      "default": 15,
+      "minimum": 8,
+      "maximum": 25
+    },
+    "topLine1FinalEnd": {
+      "type": "integer",
+      "title": "Top Line 1 Final End",
+      "description": "Final end X position",
+      "default": 250,
+      "minimum": 200,
+      "maximum": 300
+    },
+    "topLine2StartX": {
+      "type": "integer",
+      "title": "Top Line 2 Start X",
+      "description": "Start X of top line 2",
+      "default": 158,
+      "minimum": 130,
+      "maximum": 180
+    },
+    "topLine2StartY": {
+      "type": "integer",
+      "title": "Top Line 2 Start Y",
+      "description": "Start Y of top line 2",
+      "default": 5,
+      "minimum": 3,
+      "maximum": 10
+    },
+    "topLine2EndX": {
+      "type": "integer",
+      "title": "Top Line 2 End X",
+      "description": "End X of top line 2",
+      "default": 173,
+      "minimum": 150,
+      "maximum": 200
+    },
+    "topLine2EndY": {
+      "type": "integer",
+      "title": "Top Line 2 End Y",
+      "description": "End Y of top line 2",
+      "default": 16,
+      "minimum": 10,
+      "maximum": 25
+    },
+    "rightLine1Start": {
+      "type": "integer",
+      "title": "Right Line 1 Start",
+      "description": "Start X of right line 1",
+      "default": 200,
+      "minimum": 150,
+      "maximum": 250
+    },
+    "rightLine1Y": {
+      "type": "integer",
+      "title": "Right Line 1 Y Position",
+      "description": "Y position of right line 1",
+      "default": 17,
+      "minimum": 10,
+      "maximum": 25
+    },
+    "rightLine1EndMargin": {
+      "type": "integer",
+      "title": "Right Line 1 End Margin",
+      "description": "End margin from right",
+      "default": 10,
+      "minimum": 5,
+      "maximum": 20
+    },
+    "rightLine1DashLength": {
+      "type": "integer",
+      "title": "Right Line 1 Dash Length",
+      "description": "Dash length for line 1",
+      "default": 100,
+      "minimum": 60,
+      "maximum": 150
+    },
+    "rightLine1GapLength": {
+      "type": "integer",
+      "title": "Right Line 1 Gap Length",
+      "description": "Gap length for line 1",
+      "default": 250,
+      "minimum": 200,
+      "maximum": 350
+    },
+    "rightLine2Start": {
+      "type": "integer",
+      "title": "Right Line 2 Start",
+      "description": "Start X of right line 2",
+      "default": 385,
+      "minimum": 300,
+      "maximum": 450
+    },
+    "rightLine2Y": {
+      "type": "integer",
+      "title": "Right Line 2 Y Position",
+      "description": "Y position of right line 2",
+      "default": 17,
+      "minimum": 10,
+      "maximum": 25
+    },
+    "rightLine2EndMargin": {
+      "type": "integer",
+      "title": "Right Line 2 End Margin",
+      "description": "End margin from right",
+      "default": 10,
+      "minimum": 5,
+      "maximum": 20
+    },
+    "rightLine2DashLength": {
+      "type": "integer",
+      "title": "Right Line 2 Dash Length",
+      "description": "Dash length for line 2",
+      "default": 80,
+      "minimum": 50,
+      "maximum": 120
+    },
+    "rightLine2GapLength": {
+      "type": "integer",
+      "title": "Right Line 2 Gap Length",
+      "description": "Gap length for line 2",
+      "default": 270,
+      "minimum": 200,
+      "maximum": 350
+    },
+    "leftCornerDecoX": {
+      "type": "integer",
+      "title": "Left Corner Decoration X",
+      "description": "X position of left corner decoration",
+      "default": 8,
+      "minimum": 5,
+      "maximum": 15
+    },
+    "leftCornerDecoY": {
+      "type": "integer",
+      "title": "Left Corner Decoration Y",
+      "description": "Y position of left corner decoration",
+      "default": 8,
+      "minimum": 5,
+      "maximum": 15
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "reverse", "bgRightMargin", "bgTopMargin", "bgLeftCut", "bgCutWidth", "bgTopCutHeight", "bgLeftEdge", "bgLeftIndent", "bgLeftCorner", "bgBottomIndent", "bgBottomStart", "bgBottomMargin", "bgBottomLeftCorner", "bgBottomCutHeight", "mainBorderEnd", "mainBorderLeftEnd", "mainBorderLeftIndent", "mainBorderBottomCut", "mainBorderTopStart", "mainBorderTopCut", "mainBorderTopEnd", "mainBorderTopSlant", "mainBorderRightMargin", "subBorderEnd", "subBorderLeftEnd", "subBorderLeftIndent", "subBorderBottomCut", "subBorderLength", "leftLine1X", "leftLine1Start", "leftLine1End", "leftLine2StartX", "leftLine2StartY", "leftLine2MidX", "leftLine2MidY", "leftLine2EndY", "leftLine3X", "leftLine3Start", "leftLine3End", "leftLine4X", "leftLine4Start", "leftLine4End", "topLine1Start", "topLine1Y", "topLine1End", "topLine1Slant", "topLine1SlanSlope", "topLine1FinalEnd", "topLine2StartX", "topLine2StartY", "topLine2EndX", "topLine2EndY", "rightLine1Start", "rightLine1Y", "rightLine1EndMargin", "rightLine1DashLength", "rightLine1GapLength", "rightLine2Start", "rightLine2Y", "rightLine2EndMargin", "rightLine2DashLength", "rightLine2GapLength", "leftCornerDecoX", "leftCornerDecoY"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 500,
+  "height": 200,
+  "colors": ["red", "rgba(0,0,255,0.8)"],
+  "backgroundColor": "transparent",
+  "reverse": false,
+  "bgRightMargin": 15,
+  "bgTopMargin": 22,
+  "bgLeftCut": 170,
+  "bgCutWidth": 20,
+  "bgTopCutHeight": 7,
+  "bgLeftEdge": 40,
+  "bgLeftIndent": 12,
+  "bgLeftCorner": 21,
+  "bgBottomIndent": 24,
+  "bgBottomStart": 42,
+  "bgBottomMargin": 32,
+  "bgBottomLeftCorner": 41,
+  "bgBottomCutHeight": 7,
+  "mainBorderEnd": 145,
+  "mainBorderLeftEnd": 40,
+  "mainBorderLeftIndent": 10,
+  "mainBorderBottomCut": 35,
+  "mainBorderTopStart": 40,
+  "mainBorderTopCut": 5,
+  "mainBorderTopEnd": 150,
+  "mainBorderTopSlant": 20,
+  "mainBorderRightMargin": 15,
+  "subBorderEnd": 245,
+  "subBorderLeftEnd": 36,
+  "subBorderLeftIndent": 14,
+  "subBorderBottomCut": 23,
+  "subBorderLength": 100,
+  "leftLine1X": 7,
+  "leftLine1Start": 40,
+  "leftLine1End": 75,
+  "leftLine2StartX": 28,
+  "leftLine2StartY": 24,
+  "leftLine2MidX": 13,
+  "leftLine2MidY": 41,
+  "leftLine2EndY": 64,
+  "leftLine3X": 5,
+  "leftLine3Start": 45,
+  "leftLine3End": 140,
+  "leftLine4X": 14,
+  "leftLine4Start": 75,
+  "leftLine4End": 180,
+  "topLine1Start": 55,
+  "topLine1Y": 11,
+  "topLine1End": 147,
+  "topLine1Slant": 20,
+  "topLine1SlanSlope": 15,
+  "topLine1FinalEnd": 250,
+  "topLine2StartX": 158,
+  "topLine2StartY": 5,
+  "topLine2EndX": 173,
+  "topLine2EndY": 16,
+  "rightLine1Start": 200,
+  "rightLine1Y": 17,
+  "rightLine1EndMargin": 10,
+  "rightLine1DashLength": 100,
+  "rightLine1GapLength": 250,
+  "rightLine2Start": 385,
+  "rightLine2Y": 17,
+  "rightLine2EndMargin": 10,
+  "rightLine2DashLength": 80,
+  "rightLine2GapLength": 270,
+  "leftCornerDecoX": 8,
+  "leftCornerDecoY": 8
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

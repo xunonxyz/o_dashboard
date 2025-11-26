@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="ylhc_dashboard_base.series_type_line" model="ylhc_dashboard.series_type">
+            <field name="name">line</field>
+            <field name="code">line</field>
+        </record>
+
+        <record id="ylhc_dashboard_base.series_type_bar" model="ylhc_dashboard.series_type">
+            <field name="name">bar</field>
+            <field name="code">bar</field>
+        </record>
+
+    </data>
+</odoo>

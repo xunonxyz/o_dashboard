@@ -1,0 +1,914 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.config">
+            <field name="name">Config</field>
+            <field name="model">ylhc_dashboard.config</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+
+                        <div class="row ylhc-chart-config">
+                            <!-- 6 col -->
+                            <div class="col-sm-6">
+
+                                <group>
+                                    <!-- config_name -->
+                                    <field name="config_name" required="1"/>
+
+                                    <field name="category_id" invisible="1" />
+
+                                    <field name="block_id" string="Template" 
+                                        options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" 
+                                        context="{'search_default_sub_type_name': 'background', 'view_mode': 'kanban', 'modal_style': 'max-width: 90%', 'show_search_panel': True, 'expand': 1}"
+                                        domain="[('category_id', 'child_of', category_id)]" 
+                                        widget="preview_many2one" />
+
+                                    <!-- use exists data source -->
+                                    <field name="use_external_data_source" widget="boolean_toggle"/>
+
+                                    <!-- data_source_mode -->
+                                    <field name="data_source_mode" invisible="1"/>
+
+                                    <!-- data_source_id -->
+                                    <field name="data_source_id" invisible="1" force_save="1" />
+
+                                    <!-- multi_data_source -->
+                                    <field name="multi_data_source" widget="boolean_toggle" />
+
+                                    <field name="related_data_source_ids" invisible="1" />
+
+                                    <field name="external_data_source_id" 
+                                        options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" 
+                                        domain="['|', ('share', '=', True), ('id', 'in', related_data_source_ids)]"
+                                        invisible="use_external_data_source == False or multi_data_source == True"/>
+
+                                    <field name="external_data_source_ids" 
+                                        options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" 
+                                        widget="many2many_tags"
+                                        domain="['|', ('share', '=', True), ('id', 'in', related_data_source_ids)]"
+                                        invisible="use_external_data_source == False or multi_data_source == False" />
+                                        
+                                    <field name="data_source_type_id" 
+                                        options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" 
+                                        invisible="multi_data_source != False"/>
+
+                                    <field name="data_source_type_name" invisible="1"/>
+
+                                    <!-- model  -->
+                                    <field name="model_id" 
+                                        required="multi_data_source and (data_source_type_name == 'model' or data_source_type_name == 'method')" 
+                                        options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" 
+                                        invisible="multi_data_source == True or data_source_type_name not in ['model', 'method']"
+                                        readonly="use_external_data_source"
+                                    />
+
+                                    <!-- fetch_previous_data -->
+                                    <field name="fetch_previous_data" widget="boolean_toggle" invisible="multi_data_source == True"/>
+
+                                    <!-- result_type -->
+                                    <field name="result_type_domain_ids" invisible="1"/>
+                                    <field name="result_type_id" rqequired="1" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" invisible="multi_data_source == True"/>
+
+                                    <!-- depend config ids -->
+                                    <field name="depend_config_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True, 'no_open': True }" style="max-height:300px; overflow: auto"/>
+
+                                    <!-- preview background color -->
+                                    <field name="preview_background_color" string="Preview Background" widget="color" style="margin:5px" />
+
+                                    <field name="template_id" invisible="1"/>
+
+                                    <!-- query button -->
+                                    <div class="d-flex justify-content-end">
+                                        <button name="ylhc_dashboard.do_query" special="save_and_notify" string="Query" type="object" class="btn btn-primary my-2" invisible="data_source_type_name == 'none' or multi_data_source == True or result_type_name == 'Custom'"/>
+                                        <button name="ylhc_dashboard.update_preview" special="save_and_notify" string="Preview" type="object" class="btn btn-secondary ms-1 my-2" />
+                                    </div>
+                                </group>
+
+                            </div>
+
+                            <div class="col-sm-6 d-flex flex-column">
+                                <div class="d-flex flex-column align-items-center justify-content-center config_card flex-fill">
+                                    <widget name="preview_widget" class="ylhc_preview_widget"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <field name="has_group_by" invisible="1"/> 
+                        <field name="has_time_field" invisible="1"/>
+                        <field name="dashboard_id" invisible="1"/>
+                        <field name="result_type_domain_ids" invisible="1"/>
+                        <field name="result_type_name" invisible="1"/>
+                        <field name="data_source_type_domain_ids" invisible="1"/>
+                        <field name="model_name" invisible="1"/>
+                        <field name="supported_series_type_ids" invisible="1"/>
+
+                        <!-- need_category -->
+                        <field name="need_category" invisible="1"/>
+                        <!-- need measure -->
+                        <field name="need_measure" invisible="1"/>
+                        <!-- need column aggregate -->
+                        <field name="need_column_aggregation" invisible="1"/>
+
+                        <!-- notebook -->
+                        <div class="card config_card p-2 my-3">
+                            <h3 class="card-title">Config</h3>
+                            <notebook>
+                                <!-- page group by -->
+                                <page string="Group By" invisible="data_source_type_name != 'model' or multi_data_source==True">
+                                    <field name="group_by_info_ids" readonly="use_external_data_source == True"  required="data_source_type_name == 'model'" nolabel="1">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="field_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" required="1" domain="[('model_id', '=', parent.model_id), ('store', '=', True)]" />
+                                            <field name="field_name" />
+                                            <field name="granularity" invisible="show_granularity == False"/>
+                                            <field name="full_name" column_invisible="1"/>
+                                            <field name="field_type" column_invisible="1"/>
+                                            <field name="field_description" column_invisible="1"/>
+                                            <field name="show_granularity" column_invisible="1"/>
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <page string="Fields" invisible="data_source_type_name != 'model' or multi_data_source == True">
+                                    <!-- fields -->
+                                    <field name="model_field_ids" 
+                                        readonly="use_external_data_source == True" 
+                                        required="data_source_type_name != 'model'" 
+                                        invisible="model_name == False" nolabel="1">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="field_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"  required="1" domain="[('model_id', '=', parent.model_id), ('store', '=', True)]" />
+                                            <field name="field_name" />
+                                            <field name="aggregation" column_invisible="parent.has_group_by == False"  options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                                            <field name="aggregation_domain_ids" invisible="1"/>
+                                            <field name="full_name" column_invisible="1"/> 
+                                            <field name="show_time" column_invisible="1"/>
+                                            <field name="field_type" column_invisible="1"/>
+                                            <field name="field_description" column_invisible="1"/>
+                                            <field name="show_compare_with_last_period" column_invisible="1"/>
+
+                                            <field name="datetime_range" invisible="show_time == False" column_invisible="parent.has_time_field == False" options="{'no_open': True, 'no_create_edit': True, 'no_create': True, 'no_quick_create': True}"/>
+
+                                            <!-- relative to -->
+                                            <field name="relative_to" invisible="show_time == False" column_invisible="parent.has_time_field == False"/>
+                                            <field name="start_time" invisible="show_time == False" column_invisible="parent.has_time_field == False"/>
+                                            <field name="end_time" invisible="show_time == False" column_invisible="parent.has_time_field == False"/>
+
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <field name="drill_up_config_id" invisible="1"/>
+
+                                <!-- drill down -->
+                                <page string="Drill Down" invisible="data_source_type_name != 'model' or drill_up_config_id == False or drill_up_config_id == True">
+
+                                    <group>
+                                        <field name="drill_field_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" />
+                                        <field name="drill_operator"/>
+                                        <field name="drill_domain"/>
+                                    </group>
+
+                                </page>
+
+                                <!-- data_source_ids -->
+                                <page string="Data Source" invisible="multi_data_source == False or use_external_data_source == True">
+                                    <field name="data_source_ids" string="Data Sources" 
+                                        context="{'size': 'max-width-90', 'multi_data_source': True, 'modal_style': 'max-width: 90%', 'form_view_ref': 'ylhc_dashboard.data_source_edit_form'}" 
+                                        nolabel="1">
+                                        <list>
+                                            <field name="sequence" widget="handle" />
+                                            <field name="name" />
+                                            <field name="data_source_type_name" />
+                                        </list>                          
+                                    </field>
+                                </page>
+
+                                <!-- sql -->
+                                <page string="Sql" invisible="data_source_type_name != 'sql' or multi_data_source == True">
+                                    <group>
+                                        <field name="use_external_data_source" string="Use External DB" widget="boolean_toggle" />
+                                        <field name="database_connection_id" string="Database Connection" invisible="not use_external_data_source" />
+                                        <field name="sql" required="data_source_type_name == 'sql'" readonly="use_external_data_source == True" widget="ace" options="{'mode': 'python'}" />
+                                    </group>
+                                </page>
+
+                                <!-- code -->
+                                <page string="Code" invisible="data_source_type_name != 'code' or multi_data_source == True">
+                                    <field name="python_code" readonly="use_external_data_source == True" required="data_source_type_name=='code'" widget="ace" options="{'mode': 'python'}"/>
+                                </page>
+
+                                <!-- parameter -->
+                                <page string="Parameters">
+                                    <field name="parameter_ids" readonly="use_external_data_source == True">
+                                        <list editable="bottom">
+                                            <field name="name" />
+                                            <field name="type" />
+                                            <field name="default_value" readonly="type in ('datetime_range', 'date_range')" />
+                                            <field name="default_start" readonly="type not in ('date_range', 'date_range')" />
+                                            <field name="default_end" readonly="type not in ('date_range', 'date_range')" />
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <!-- method -->
+                                <page string="Method" invisible="data_source_type_name != 'method' or multi_data_source == True">
+                                    <h3>Please Enter The Method Name</h3>
+                                    <group>
+                                        <field name="method" required="data_source_type_name == 'method'" readonly="use_external_data_source == True" />
+                                    </group>
+                                </page>
+
+                                <!-- json -->
+                                <page string="Json" invisible="data_source_type_name != 'json' or multi_data_source == True">
+                                    <group>
+                                        <field name="json_data_format" required="data_source_type_name == 'json'" readonly="use_external_data_source == True" />
+                                        <field name="json_data" required="data_source_type_name=='json'" widget="ace" nolabel="1" readonly="use_external_data_source == True" options="{'mode': 'javascript'}"/>
+                                    </group>
+                                </page>
+
+                                <!-- HTTP Request Configuration -->
+                                <page string="HTTP Configuration" invisible="data_source_type_name != 'http'">
+                                    <group>
+                                        <group>
+                                            <field name="http_url" placeholder="https://api.example.com/data" readonly="use_external_data_source == True" />
+                                            <field name="http_method" readonly="use_external_data_source == True"/>
+                                            <field name="http_timeout" readonly="use_external_data_source == True"/>
+                                            <field name="http_response_type" readonly="use_external_data_source == True"/>
+                                            <field name="http_response_path" placeholder="data.items"
+                                                invisible="http_response_type != 'json'" readonly="use_external_data_source == True"/>
+                                        </group>
+                                        <group>
+                                            <field name="http_auth_type" readonly="use_external_data_source == True"/>
+                                            <field name="http_auth_username" 
+                                                invisible="http_auth_type != 'basic'"
+                                                password="True"
+                                                readonly="use_external_data_source == True"
+                                            />
+                                            <field name="http_auth_password" 
+                                                invisible="http_auth_type != 'basic'"
+                                                readonly="use_external_data_source == True"
+                                                password="True"/>
+                                            <field name="http_auth_token" 
+                                                invisible="http_auth_type not in ['bearer', 'api_key']"
+                                                readonly="use_external_data_source == True"
+                                                password="True"/>
+                                            <field name="http_auth_header_name" 
+                                                readonly="use_external_data_source == True"
+                                                invisible="http_auth_type not in ['api_key', 'custom']"/>
+                                            <field name="http_auth_header_value" 
+                                                invisible="http_auth_type != 'custom'"
+                                                readonly="use_external_data_source == True"
+                                                password="True"/>
+                                        </group>
+                                    </group>
+                                    <group string="Request Headers">
+                                        <field name="http_headers" widget="ace" 
+                                            options="{'mode': 'javascript'}"
+                                            readonly="use_external_data_source == True"
+                                            placeholder='{"Content-Type": "application/json"}'
+                                            nolabel="1"/>
+                                    </group>
+                                    <group string="Request Parameters">
+                                        <field name="http_params" widget="ace" 
+                                            readonly="use_external_data_source == True"
+                                            options="{'mode': 'javascript'}"
+                                            placeholder='{"page": 1, "limit": 100}'
+                                            nolabel="1"/>
+                                    </group>
+                                    <group string="Request Body" invisible="http_method == 'GET'">
+                                        <field name="http_body" widget="ace" 
+                                            readonly="use_external_data_source == True"
+                                            options="{'mode': 'javascript'}"
+                                            placeholder='{"query": "search term"}'
+                                            nolabel="1"/>
+                                    </group>
+                                    <div class="alert alert-info" role="alert">
+                                        <strong>Authentication Types:</strong>
+                                        <ul>
+                                            <li><strong>None:</strong> No authentication required</li>
+                                            <li><strong>Basic Auth:</strong> Username and password</li>
+                                            <li><strong>Bearer Token:</strong> JWT or OAuth token</li>
+                                            <li><strong>API Key:</strong> API key in header (default: Authorization)</li>
+                                            <li><strong>Custom Header:</strong> Custom header name and value</li>
+                                        </ul>
+                                    </div>
+                                </page>
+
+                                <!-- ordery by -->
+                                <page string="Order By" invisible="data_source_type_name != 'model' or multi_data_source == True">
+                                    <!-- order by info -->
+                                    <group invisible="data_source_type_name != 'model' or model_id == False">
+                                        <field name="order_by_info_ids" required="data_source_type_name == 'model'" nolabel="1" readonly="use_external_data_source == True">
+                                            <list editable="bottom">
+                                                <field name="sequence" widget="handle"/>
+                                                <field name="field_id" required="1" options="{'no_create': True, 'no_create_edit': True, 'no_open': True, 'equal_parent': 'model_id', 'domain_field_name': 'model_id'}"  domain="[('model_id', '=', parent.model_id)]" />
+                                                <field name="field_name" />
+                                                <field name="order_type"/>
+                                                <field name="full_name" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </group>
+                                </page>
+
+                                <!-- Other -->
+                                <page string="Domain&amp;Context" invisible="data_source_type_name != 'model' or  multi_data_source == True">
+                            
+                                    <group>
+                                        <!-- domain  -->
+                                        <field name="domain" widget="domain" options="{'model': 'model_name'}" 
+                                            invisible="data_source_type_name != 'model'" readonly="use_external_data_source == True"/>
+
+                                        <!-- context -->
+                                        <field name="context" invisible="data_source_type_name != 'model'" readonly="use_external_data_source == True"/>
+
+                                        <!-- limit -->
+                                        <field name="limit" invisible="data_source_type_name != 'model'" readonly="use_external_data_source == True"/>
+                                    </group>
+
+                                </page>
+
+                                <field name="has_scripts" invisible="1"/>
+                                <page string="Scripts" invisible="has_scripts == False" >
+                                    <div class="d-flex">
+                                        <div style="min-width: 200px" invisible="scripts_params_schema == False or scripts_params_schema == '{}'"> 
+                                            <field name="scripts_params_schema" invisible="1" />
+                                            <field name="scripts_params" string="scripts params" widget="json_editor" options="{'schema_field': 'scripts_params_schema'}" />
+                                        </div>
+                                        <div class="script-container ms-1 flex-fill"> 
+                                            <field name="scripts" string="scripts" widget="ace" options="{'mode': 'javascript'}" />
+                                        </div>
+                                    </div>
+                                </page>
+
+                                <!-- events -->
+                                <field name="has_events" invisible="1"/>
+                                <page string="Events" invisible="has_events == False and events_json_schema != False">
+                                    <field name="events_json_schema" invisible="1" />
+                                    <field name="events_json" widget="json_editor" options="{'schema_field': 'events_json_schema'}" style="width: 100%" />
+                                </page>
+
+                                <!-- template -->
+                                <field name="has_template" invisible="1"/>
+                                <page string="Template" invisible="has_template == False">
+                                    <div class="d-flex">
+                                        <div invisible="template_params_schema == False or template_params_schema == '{}'"> 
+                                            <field name="template_params_schema" invisible="1" />
+                                            <field name="template_params" string="template params" widget="json_editor" options="{'height': 400, 'schema_field': 'template_params_schema'}" />
+                                        </div>
+                                        <div class="script-container ms-1 flex-fill"> 
+                                            <field name="template" widget="ace" options="{'mode': 'xml'}"/>
+                                        </div>
+                                    </div>
+                                </page>
+
+                                <!-- demo template -->
+                                <field name="has_demo_template" />
+                                <page string="Demo Template" invisible="has_demo_template == False">
+                                    <field name="demo_template" widget="ace" options="{'mode': 'xml'}"/>
+                                </page>
+
+                                <!-- styles -->
+                                <field name="has_styles" invisible="1"/>
+                                <page string="Styles" invisible="has_styles==False">
+                                    <div class="d-flex">
+                                        <div style="min-width: 200px" invisible="styles_params_schema == False or styles_params_schema == '{}'"> 
+                                            <field name="styles_params_schema" invisible="1" />
+                                            <field name="styles_params" string="styles params" widget="json_editor" options="{'height': 300, 'schema_field': 'styles_params_schema'}" />
+                                        </div>
+                                        <div class="script-container ms-1 flex-fill"> 
+                                            <field name="styles" string="styles" widget="ace" options="{'mode': 'scss'}" />
+                                        </div>
+                                    </div>
+                                </page>
+
+                                <!-- link to config -->
+                                <page string="Link To Config" invisible="multi_data_source==True">
+
+                                    <group>
+                                        <!-- link_to_config_id -->
+                                        <field name="link_to_config_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+
+                                        <!-- link_action_field_id -->
+                                        <field name="link_action_field_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True }"/>
+
+                                        <!-- link_action_operator -->
+                                        <field name="link_action_operator" />
+
+                                        <!-- link_action_domain -->
+                                        <field name="link_action_domain" />
+                                    </group>
+
+                                </page>
+                            
+                            </notebook>
+                        </div>
+
+                        <div class="card config_card p-2" invisible="result_type_name=='Custom' or multi_data_source == True">
+                            
+                            <!-- fake_field -->
+                            <field name="fake_field" widget="fake_field" class="d-none" />
+                            <notebook invisible="multi_data_source == True">
+                                <!-- raw fields -->
+                                <page string="Result Fields">
+
+                                    <!-- data_source_field_ids -->
+                                    <field name="data_source_field_ids">
+                                        <list create="0" delete="0" editable="bottom" limit="10">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="field_name" readonly="1" force_save="1" />
+                                            <field name="alias" />
+                                            <field name="field_type" />
+                                            <field name="category" widget="mutex_toggle" readonly="field_name in ['__domain', '__count']" column_invisible="parent.need_category == False" options="{'auto_save': false}" />
+                                            <field name="measure" widget="boolean_toggle" readonly="field_name == '__domain'" column_invisible="parent.need_measure == False" options="{'auto_save': false}" />
+                                            <field name="column_arggregation" column_invisible="parent.need_column_aggregation == False" />
+                                            <field name="supported_series_type_ids" column_invisible="1" />
+                                            <field name="series_type_id" column_invisible="parent.supported_series_type_ids == False" invisible="measure == False" options="{'no_open': True, 'no_create_edit': True, 'no_quick_create': True}" />
+                                            <field name="hidden" widget="boolean_toggle" />
+
+                                            <field name="aggregation_domain_ids" column_invisible="1"/>
+                                            <field name="full_name" column_invisible="1"/> 
+                                            <field name="show_time" column_invisible="1"/>
+                                            <field name="field_type" column_invisible="1"/>
+                                            <field name="field_description" column_invisible="1"/>
+                                            <field name="show_measure" column_invisible="1"/>
+                                            <field name="show_compare_with_last_period" column_invisible="1"/>
+
+                                            <field name="datetime_range" invisible="show_time == False" column_invisible="parent.has_time_field == False" options="{'no_open': True, 'no_create_edit': True, 'no_create': True, 'no_quick_create': True}"/>
+
+                                            <!-- relative to -->
+                                            <field name="relative_to" invisible="show_time == False" column_invisible="parent.has_time_field == False"/>
+                                            <field name="start_time" invisible="show_time == False" column_invisible="parent.has_time_field == False"/>
+                                            <field name="end_time" invisible="show_time == False" column_invisible="parent.has_time_field == False"/>
+                                            <field name="affect_by_global" widget="boolean_toggle" invisible="show_time == False" column_invisible="parent.has_time_field == False"/>
+
+                                            <!-- search key -->
+                                            <field name="search_key" />
+
+                                            <!-- compare -->
+                                            <field name="compare_with_last_period" 
+                                                widget="mutex_toggle" invisible="show_compare_with_last_period == False" column_invisible="parent.has_time_field == False" options="{'auto_save': false}"/>
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <!-- result preview -->
+                                <page string="Result Datas">
+                                    <field name="last_result" widget="grid_widget" style="width:100%"  />
+                                </page>
+
+                            </notebook>
+                        </div>
+                        
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <record model="ir.ui.view" id="ylhc_dashboard.config_form_bind_data">
+            <field name="name">Bind Data</field>
+            <field name="model">ylhc_dashboard.config</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+
+                        <div class="row ylhc-chart-config">
+                            <!-- 6 col -->
+                            <div class="col-sm-6">
+
+                                <group>
+                                    <!-- config_name -->
+                                    <field name="config_name" required="1"/>
+
+                                    <field name="script_id" 
+                                    options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" 
+                                    context="{'view_mode': 'kanban', 'modal_style': 'max-width: 90%', 'show_search_panel': True, 'expand': 1}" />
+
+                                    <!-- use exists data source -->
+                                    <field name="use_external_data_source" widget="boolean_toggle"/>
+
+                                    <!-- data_source_mode -->
+                                    <field name="data_source_mode" invisible="1"/>
+
+                                    <!-- data_source_id -->
+                                    <field name="data_source_id" invisible="1" force_save="1" />
+
+                                    <!-- multi_data_source -->
+                                    <field name="multi_data_source" widget="boolean_toggle" />
+
+                                    <field name="external_data_source_id" 
+                                        options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" 
+                                        domain="['|', ('share', '=', True), ('id', 'in', related_data_source_ids)]"
+                                        invisible="use_external_data_source == False"/>
+
+                                    <field name="related_data_source_ids" invisible="1" />
+                                    <field name="external_data_source_ids" 
+                                        options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" 
+                                        widget="many2many_tags"
+                                        domain="['|', ('share', '=', True), ('id', 'in', related_data_source_ids)]"
+                                        invisible="multi_data_source == False or use_external_data_source == False" />
+                                        
+                                    <field name="data_source_type_id" 
+                                        options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" 
+                                        invisible="multi_data_source != False"/>
+
+                                    <field name="data_source_type_name" invisible="1"/>
+
+                                    <!-- model  -->
+                                    <field name="model_id" 
+                                        required="multi_data_source and (data_source_type_name == 'model' or data_source_type_name == 'method')" 
+                                        options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" 
+                                        invisible="multi_data_source == True or data_source_type_name not in ['model', 'method']"
+                                        readonly="use_external_data_source"
+                                    />
+
+                                    <field name="fetch_previous_data" widget="boolean_toggle" invisible="multi_data_source == True"/>
+
+                                    <!-- result_type -->
+                                    <field name="result_type_domain_ids" invisible="1"/>
+                                    <field name="result_type_id" rqequired="1" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" invisible="multi_data_source == True"/>
+                                    
+                                    <field name="category_id" invisible="1" />
+
+                                    <!-- template_domain_ids -->
+                                    <!-- <field name="get_block_from_remote" widget="boolean_toggle" />
+                                    <field name="remote_block" 
+                                        invisible="get_block_from_remote == False" 
+                                        string="Online Block Code" 
+                                        widget="remote_block_field" /> -->
+
+                                    <!-- preview background color -->
+                                    <field name="preview_background_color" string="Preview Background" widget="color" style="margin:5px" />
+
+                                    <field name="template_id" invisible="1"/>
+
+                                    <!-- query button -->
+                                    <div class="d-flex justify-content-end">
+                                        <button name="ylhc_dashboard.do_query" special="save_and_notify" string="Query" type="object" class="btn btn-primary my-2" invisible="data_source_type_name == 'none' or multi_data_source == True or result_type_name == 'Custom'"/>
+                                        <button name="ylhc_dashboard.update_preview" special="save_and_notify" string="Preview" type="object" class="btn btn-secondary ms-1 my-2" />
+                                    </div>
+                                </group>
+
+                            </div>
+
+                            <div class="col-sm-6 d-flex flex-column">
+                                <div class="d-flex flex-column align-items-center justify-content-center config_card flex-fill">
+                                    <widget name="preview_widget" class="ylhc_preview_widget"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <field name="has_group_by" invisible="1"/> 
+                        <field name="has_time_field" invisible="1"/>
+                        <field name="dashboard_id" invisible="1"/>
+                        <field name="result_type_domain_ids" invisible="1"/>
+                        <field name="result_type_name" invisible="1"/>
+                        <field name="data_source_type_domain_ids" invisible="1"/>
+                        <field name="model_name" invisible="1"/>
+                        <field name="supported_series_type_ids" invisible="1"/>
+
+                        <!-- need_category -->
+                        <field name="need_category" invisible="1"/>
+                        <!-- need measure -->
+                        <field name="need_measure" invisible="1"/>
+                        <!-- need column aggregate -->
+                        <field name="need_column_aggregation" invisible="1"/>
+
+                        <!-- notebook -->
+                        <div class="card config_card p-2 my-3">
+                            <notebook>
+                                <!-- page group by -->
+                                <page string="Group By" invisible="data_source_type_name != 'model' or multi_data_source==True">
+                                    <field name="group_by_info_ids" readonly="use_external_data_source == True"  required="data_source_type_name == 'model'" nolabel="1">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="field_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" required="1" domain="[('model_id', '=', parent.model_id), ('store', '=', True)]" />
+                                            <field name="field_name" />
+                                            <field name="granularity" invisible="show_granularity == False"/>
+                                            <field name="full_name" column_invisible="1"/>
+                                            <field name="field_type" column_invisible="1"/>
+                                            <field name="field_description" column_invisible="1"/>
+                                            <field name="show_granularity" column_invisible="1"/>
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <page string="Fields" invisible="data_source_type_name != 'model' or multi_data_source == True">
+                                    <!-- fields -->
+                                    <field name="model_field_ids" readonly="use_external_data_source == True" required="data_source_type_name != 'model'" invisible="model_name == False" nolabel="1">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="field_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"  required="1" domain="[('model_id', '=', parent.model_id), ('store', '=', True)]" />
+                                            <field name="field_name" />
+                                            <field name="aggregation" column_invisible="parent.has_group_by == False"  options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+
+                                            <field name="aggregation_domain_ids" invisible="1"/>
+                                            <field name="full_name" column_invisible="1"/> 
+                                            <field name="show_time" column_invisible="1"/>
+                                            <field name="field_type" column_invisible="1"/>
+                                            <field name="field_description" column_invisible="1"/>
+                                            <field name="show_compare_with_last_period" column_invisible="1"/>
+
+                                            <field name="datetime_range" 
+                                                invisible="show_time == False" 
+                                                column_invisible="parent.has_time_field == False"
+                                                options="{'no_open': True, 'no_create_edit': True, 'no_create': True, 'no_quick_create': True}"/>
+
+                                            <!-- relative to -->
+                                            <field name="relative_to" invisible="show_time == False" column_invisible="parent.has_time_field == False"/>
+                                            <field name="start_time" invisible="show_time == False" column_invisible="parent.has_time_field == False"/>
+                                            <field name="end_time" invisible="show_time == False" column_invisible="parent.has_time_field == False"/>
+
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <field name="drill_up_config_id" invisible="1"/>
+
+                                <!-- drill down -->
+                                <page string="Drill Down" invisible="data_source_type_name != 'model' or drill_up_config_id == False or drill_up_config_id == True">
+                                    <group>
+                                        <field name="drill_field_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}" />
+                                        <field name="drill_operator"/>
+                                        <field name="drill_domain"/>
+                                    </group>
+                                </page>
+
+                                <!-- data_source_ids -->
+                                <page string="Data Source" invisible="multi_data_source == False or use_external_data_source == True">
+                                    <field name="data_source_ids" string="Data Sources" 
+                                        context="{'size': 'max-width-90', 'multi_data_source': True, 'modal_style': 'max-width: 90%', 'form_view_ref': 'ylhc_dashboard.data_source_edit_form'}" 
+                                        nolabel="1">
+                                        <list>
+                                            <field name="sequence" widget="handle" />
+                                            <field name="name" />
+                                            <field name="data_source_type_name" />
+                                        </list>                          
+                                    </field>
+                                </page>
+
+                                <!-- sql -->
+                                <page string="Sql" invisible="data_source_type_name != 'sql' or multi_data_source == True">
+                                    <group>
+                                        <field name="use_external_data_source" string="Use External DB" widget="boolean_toggle" />
+                                        <field name="database_connection_id" string="Database Connection" invisible="not use_external_data_source" />
+                                        <field name="sql" required="data_source_type_name == 'sql'" readonly="use_external_data_source == True" widget="ace" options="{'mode': 'python'}"/>
+                                    </group>
+                                </page>
+
+                                <!-- code -->
+                                <page string="Code" invisible="data_source_type_name != 'code' or multi_data_source == True">
+                                    <field name="python_code" readonly="use_external_data_source == True" required="data_source_type_name=='code'" widget="ace" options="{'mode': 'python'}"/>
+                                </page>
+
+                                <!-- parameter -->
+                                <page string="Parameters">
+                                    <field name="parameter_ids" readonly="use_external_data_source == True">
+                                        <list editable="bottom">
+                                            <field name="name" />
+                                            <field name="type" />
+                                            <field name="default_value" readonly="type in ('datetime_range', 'date_range')" />
+                                            <field name="default_start" readonly="type not in ('date_range', 'date_range')" />
+                                            <field name="default_end" readonly="type not in ('date_range', 'date_range')" />
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <!-- method -->
+                                <page string="Method" invisible="data_source_type_name != 'method' or multi_data_source == True">
+                                    <h3>Please Enter The Method Name</h3>
+                                    <group>
+                                        <field name="method" required="data_source_type_name == 'method'" readonly="use_external_data_source == True" />
+                                    </group>
+                                </page>
+
+                                <!-- json -->
+                                <page string="Json" invisible="data_source_type_name != 'json' or multi_data_source == True">
+                                    <group>
+                                        <field name="json_data_format" required="data_source_type_name == 'json'" readonly="use_external_data_source == True" />
+                                        <field name="json_data" required="data_source_type_name=='json'" widget="ace" nolabel="1" readonly="use_external_data_source == True" options="{'mode': 'javascript'}"/>
+                                    </group>
+                                </page>
+
+                                <!-- HTTP Request Configuration -->
+                                <page string="HTTP Configuration" invisible="data_source_type_name != 'http'">
+                                    <group>
+                                        <group>
+                                            <field name="http_url" placeholder="https://api.example.com/data" readonly="use_external_data_source == True" />
+                                            <field name="http_method" readonly="use_external_data_source == True"/>
+                                            <field name="http_timeout" readonly="use_external_data_source == True"/>
+                                            <field name="http_response_type" readonly="use_external_data_source == True"/>
+                                            <field name="http_response_path" placeholder="data.items"
+                                                invisible="http_response_type != 'json'" readonly="use_external_data_source == True"/>
+                                        </group>
+                                        <group>
+                                            <field name="http_auth_type" readonly="use_external_data_source == True"/>
+                                            <field name="http_auth_username" 
+                                                invisible="http_auth_type != 'basic'"
+                                                password="True"
+                                                readonly="use_external_data_source == True"
+                                            />
+                                            <field name="http_auth_password" 
+                                                invisible="http_auth_type != 'basic'"
+                                                readonly="use_external_data_source == True"
+                                                password="True"/>
+                                            <field name="http_auth_token" 
+                                                invisible="http_auth_type not in ['bearer', 'api_key']"
+                                                readonly="use_external_data_source == True"
+                                                password="True"/>
+                                            <field name="http_auth_header_name" 
+                                                readonly="use_external_data_source == True"
+                                                invisible="http_auth_type not in ['api_key', 'custom']"/>
+                                            <field name="http_auth_header_value" 
+                                                invisible="http_auth_type != 'custom'"
+                                                readonly="use_external_data_source == True"
+                                                password="True"/>
+                                        </group>
+                                    </group>
+                                    <group string="Request Headers">
+                                        <field name="http_headers" widget="ace" 
+                                            options="{'mode': 'javascript'}"
+                                            readonly="use_external_data_source == True"
+                                            placeholder='{"Content-Type": "application/json"}'
+                                            nolabel="1"/>
+                                    </group>
+                                    <group string="Request Parameters">
+                                        <field name="http_params" widget="ace" 
+                                            readonly="use_external_data_source == True"
+                                            options="{'mode': 'javascript'}"
+                                            placeholder='{"page": 1, "limit": 100}'
+                                            nolabel="1"/>
+                                    </group>
+                                    <group string="Request Body" invisible="http_method == 'GET'">
+                                        <field name="http_body" widget="ace" 
+                                            readonly="use_external_data_source == True"
+                                            options="{'mode': 'javascript'}"
+                                            placeholder='{"query": "search term"}'
+                                            nolabel="1"/>
+                                    </group>
+                                    <div class="alert alert-info" role="alert">
+                                        <strong>Authentication Types:</strong>
+                                        <ul>
+                                            <li><strong>None:</strong> No authentication required</li>
+                                            <li><strong>Basic Auth:</strong> Username and password</li>
+                                            <li><strong>Bearer Token:</strong> JWT or OAuth token</li>
+                                            <li><strong>API Key:</strong> API key in header (default: Authorization)</li>
+                                            <li><strong>Custom Header:</strong> Custom header name and value</li>
+                                        </ul>
+                                    </div>
+                                </page>
+
+                                <!-- ordery by -->
+                                <page string="Order By" invisible="data_source_type_name != 'model' or multi_data_source == True">
+                                    <!-- order by info -->
+                                    <group invisible="data_source_type_name != 'model' or model_id == False">
+                                        <field name="order_by_info_ids" required="data_source_type_name == 'model'" nolabel="1" readonly="use_external_data_source == True">
+                                            <list editable="bottom">
+                                                <field name="sequence" widget="handle"/>
+                                                <field name="field_id" required="1" options="{'no_create': True, 'no_create_edit': True, 'no_open': True, 'equal_parent': 'model_id', 'domain_field_name': 'model_id'}"  domain="[('model_id', '=', parent.model_id)]" />
+                                                <field name="field_name" />
+                                                <field name="order_type"/>
+                                                <field name="full_name" invisible="1"/>
+                                            </list>
+                                        </field>
+                                    </group>
+                                </page>
+
+                                <!-- Other -->
+                                <page string="Domain&amp;Context" invisible="data_source_type_name != 'model' or  multi_data_source == True">
+                            
+                                    <group>
+                                        <!-- domain  -->
+                                        <field name="domain" widget="domain" options="{'model': 'model_name'}" 
+                                            invisible="data_source_type_name != 'model'" readonly="use_external_data_source == True"/>
+
+                                        <!-- context -->
+                                        <field name="context" invisible="data_source_type_name != 'model'" readonly="use_external_data_source == True"/>
+
+                                        <!-- limit -->
+                                        <field name="limit" invisible="data_source_type_name != 'model'" readonly="use_external_data_source == True"/>
+                                    </group>
+
+                                </page>
+
+                                <page string="Scripts">
+                                    <div class="d-flex">
+                                        <div style="min-width: 200px" invisible="scripts_params_schema == False or scripts_params_schema == '{}'"> 
+                                            <field name="scripts_params_schema" invisible="1" />
+                                            <field name="scripts_params" string="scripts params" widget="json_editor" options="{'height': 300, 'schema_field': 'scripts_params_schema'}" />
+                                        </div>
+                                        <div class="script-container ms-1 flex-fill" > 
+                                            <field name="scripts" string="scripts" widget="ace" options="{'mode': 'javascript'}" />
+                                        </div>
+                                    </div>
+                                </page>
+
+                                <!-- events -->
+                                <field name="has_events" invisible="1"/>
+                                <page string="Events" invisible="has_events == False and events_json_schema != False">
+                                    <field name="events_json_schema" invisible="1" />
+                                    <field name="events_json" widget="json_editor" options="{'schema_field': 'events_json_schema'}" style="width: 100%" />
+                                </page>
+
+                                <!-- content -->
+                                <page string="Content">
+                                    <field name="html_content" string="html_content" widget="ace" options="{'mode': 'xml'}" />
+                                </page>
+
+                                <!-- default scripts -->
+                                <page string="Default Scripts">
+                                    <field name="default_scripts" string="default_scripts" widget="ace" />
+                                </page>
+
+                                <!-- styles -->
+                                <page string="Styles">
+                                    <div class="d-flex">
+                                        <div style="min-width: 200px" invisible="styles_params_schema == False or styles_params_schema == '{}'"> 
+                                            <field name="styles_params_schema" invisible="1" />
+                                            <field name="styles_params" string="styles params" widget="json_editor" options="{'height': 300, 'schema_field': 'styles_params_schema'}" />
+                                        </div>
+                                        <div class="script-container ms-1 flex-fill"> 
+                                            <field name="styles" string="styles" widget="ace" options="{'mode': 'scss'}" />
+                                        </div>
+                                    </div>
+                                </page>
+
+                                <!-- link to config -->
+                                <page string="Link To Config" invisible="multi_data_source==True">
+
+                                    <group>
+                                        <!-- link_to_config_id -->
+                                        <field name="link_to_config_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+
+                                        <!-- link_action_field_id -->
+                                        <field name="link_action_field_id" options="{'no_create': True, 'no_create_edit': True, 'no_open': True }"/>
+
+                                        <!-- link_action_operator -->
+                                        <field name="link_action_operator" />
+
+                                        <!-- link_action_domain -->
+                                        <field name="link_action_domain" />
+                                    </group>
+
+                                </page>
+
+                                <!-- others -->
+                                <page string="Depends">
+                                    <group>
+                                        <!-- depend config ids -->
+                                        <field name="depend_config_ids" widget="many2many_tags" options="{'no_create': True, 'no_create_edit': True, 'no_open': True }" style="max-height:300px; overflow: auto"/>
+                                    </group>
+                                </page>
+                            
+                            </notebook>
+                        </div>
+
+                        <div class="card config_card p-2" invisible="result_type_name=='Custom' or multi_data_source == True">
+                            
+                            <!-- fake_field -->
+                            <field name="fake_field" widget="fake_field" class="d-none" />
+
+                            <notebook invisible="multi_data_source == True">
+                                <!-- raw fields -->
+                                <page string="Result Fields">
+                                    <!-- data_source_field_ids -->
+                                    <field name="data_source_field_ids">
+                                        <list create="0" delete="0" editable="bottom" limit="10">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="field_name" readonly="1" force_save="1" />
+                                            <field name="alias" />
+                                            <field name="field_type" />
+                                            <field name="category" widget="mutex_toggle" readonly="field_name in ['__domain', '__count']" column_invisible="parent.need_category == False" />
+                                            <field name="measure" widget="boolean_toggle" readonly="field_name == '__domain'" column_invisible="parent.need_measure == False" />
+                                            <field name="column_arggregation" column_invisible="parent.need_column_aggregation == False" />
+                                            <field name="supported_series_type_ids" column_invisible="1" />
+                                            <field name="series_type_id" column_invisible="parent.supported_series_type_ids == False" invisible="measure == False" options="{'no_open': True, 'no_create_edit': True, 'no_quick_create': True}" />
+                                            <field name="hidden" widget="boolean_toggle" />
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <!-- result preview -->
+                                <page string="Result Datas">
+                                    <field name="last_result" widget="grid_widget" style="width:100%"  />
+                                </page>
+
+                            </notebook>
+                        </div>
+                        
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ylhc_dashboard.config_act_window">
+            <field name="name">Custom Config</field>
+            <field name="res_model">ylhc_dashboard.config</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>  
+

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    
+    <t t-name="ylhc_dashboard.RemoteBlockField">
+        <div class="o_field_remote_block_field d-flex align-items-center">
+            
+            <div class="d-flex flex-grow-1 align-items-center">
+                
+                <div class="o_remote_block_selector flex-grow-1" 
+                     t-att-class="{'o_readonly': props.readonly, 'o_has_selection': hasSelectedResource}"
+                     t-on-click="onFieldClick">
+                     
+                    <div t-if="!hasSelectedResource" class="o_no_selection p-1 text-center">
+                        <div t-if="!props.readonly" class="text-muted small mt-1">
+                            Click to select a remote block
+                        </div>
+                    </div>
+                    
+                    <div t-if="hasSelectedResource" class="o_has_selection p-1">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <div class="o_resource_name text-truncate flex-grow-1">
+                                <span t-esc="displayName"/>
+                            </div>
+                            
+                            <div t-if="!props.readonly" class="o_field_actions ms-2">
+                                <button type="button" class="btn btn-sm btn-outline-primary me-1" 
+                                        t-on-click.stop="onFieldClick"
+                                        title="Change selection">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-danger" 
+                                        t-on-click.stop="onClearResource"
+                                        title="Clear selection">
+                                    <i class="fa fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+        </div>
+    </t>
+    
+</templates> 

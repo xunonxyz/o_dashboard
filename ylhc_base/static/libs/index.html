@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Grapesjs Style Border Image</title>
+    <link href="https://unpkg.com/grapesjs/dist/css/grapes.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/grapick/dist/grapick.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/grapesjs"></script>
+    <style>
+        body, html {
+            height: 100%;
+            margin: 0;
+        }
+        
+        /* 按钮样式规范：长度一致，6px圆角，统一间距 */
+        .gjs-btn {
+            border-radius: 6px !important;
+        }
+        
+        /* 图片区域样式：10px边距，8px圆角 */
+        .border-image-preview {
+            margin: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div id="gjs" style="height:0px; overflow:hidden">
+        <div class="test-border-image-props">
+            <div style="margin:100px 100px 25px; padding:25px; font:caption; border: 20px solid transparent; border-image: linear-gradient(45deg, #ff6b6b, #4ecdc4) 20;">
+                这是一个边框图像演示内容。你可以选择这个元素并在右侧样式面板中修改边框图像属性。
+            </div>
+            <div style="margin:25px; padding:25px; border: 15px solid transparent; border-image: linear-gradient(90deg, #667eea 0%, #764ba2 100%) 15;">
+                线性渐变边框示例
+            </div>
+            <div style="margin:25px; padding:25px; border: 12px solid transparent; border-image: conic-gradient(from 0deg, #ff0000, #ff8000, #ffff00, #80ff00, #00ff00, #00ff80, #00ffff, #0080ff, #0000ff, #8000ff, #ff00ff, #ff0080, #ff0000) 12;">
+                圆锥渐变边框示例
+            </div>
+            <div style="margin:25px; padding:25px; border: 10px solid transparent; border-image: repeating-linear-gradient(45deg, #ff6b6b 0px, #ff6b6b 10px, #4ecdc4 10px, #4ecdc4 20px) 10;">
+                重复线性渐变边框示例
+            </div>
+            <div style="margin:25px; padding:25px; border: 10px solid transparent; border-image: url(https://www.ylhctec.com/web/image/2870-f882e3b8/chrome_akIoyH0g38.web) 10;">
+                重复线性渐变边框示例
+            </div>
+            <div style="margin:25px; padding:25px; border: 10px solid transparent;">
+                重复线性渐变边框示例
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        window.onload = () => {
+            const editor = grapesjs.init({
+                height: '100%',
+                container: '#gjs',
+                showOffsets: true,
+                fromElement: true,
+                noticeOnUnload: false,
+                storageManager: false,
+                styleManager: {
+                    sectors: [
+                        {
+                            name: 'General',
+                            open: false,
+                            buildProps: ['float', 'display', 'position', 'top', 'right', 'left', 'bottom']
+                        },
+                        {
+                            name: 'Dimension',
+                            open: false,
+                            buildProps: ['width', 'height', 'max-width', 'min-height', 'margin', 'padding']
+                        },
+                        {
+                            name: 'Typography',
+                            open: false,
+                            buildProps: ['font-family', 'font-size', 'font-weight', 'letter-spacing', 'color', 'line-height', 'text-shadow']
+                        },
+                        {
+                            name: 'Decorations',
+                            open: false,
+                            buildProps: ['border-radius-c', 'background-color', 'border-radius', 'border', 'box-shadow', 'background']
+                        },
+                        {
+                            name: 'Border Image',
+                            open: true,
+                            buildProps: ['border-image']
+                        }
+                    ]
+                },
+                // 注意：在实际使用中需要加载插件
+                plugins: ['grapesjs-style-border-image'],
+                pluginsOpts: {
+                    'grapesjs-style-border-image': {}
+                }
+            });
+
+            // 国际化支持
+            editor.I18n.addMessages({
+                en: {
+                    styleManager: {
+                        properties: {
+                            'border-image-source': 'Source',
+                            'border-image-slice': 'Slice',
+                            'border-image-width': 'Width',
+                            'border-image-outset': 'Outset',
+                            'border-image-repeat': 'Repeat'
+                        }
+                    }
+                },
+                zh: {
+                    styleManager: {
+                        properties: {
+                            'border-image-source': '图像源',
+                            'border-image-slice': '切片',
+                            'border-image-width': '宽度',
+                            'border-image-outset': '外扩',
+                            'border-image-repeat': '重复'
+                        }
+                    }
+                }
+            });
+
+            window.editor = editor;
+        };
+    </script>
+</body>
+</html>

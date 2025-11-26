@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List View -->
+        <record id="ylhc_dashboard_base.classes_category_list" model="ir.ui.view">
+            <field name="name">ylhc_dashboard.classes_category.list</field>
+            <field name="model">ylhc_dashboard.classes_category</field>
+            <field name="arch" type="xml">
+                <list string="Dashboard Classes Categories">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="parent_id"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record id="ylhc_dashboard_base.classes_category_form" model="ir.ui.view">
+            <field name="name">ylhc_dashboard.classes_category.form</field>
+            <field name="model">ylhc_dashboard.classes_category</field>
+            <field name="arch" type="xml">
+                <form string="Dashboard Classes Category">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" class="o_text_overflow" placeholder="Category Name"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group string="Basic Information">
+                                <field name="sequence"/>
+                                <field name="parent_id"/>
+                            </group>
+                        </group>
+                        
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="ylhc_dashboard_base.classes_category_search" model="ir.ui.view">
+            <field name="name">ylhc_dashboard.classes_category.search</field>
+            <field name="model">ylhc_dashboard.classes_category</field>
+            <field name="arch" type="xml">
+                <search string="Dashboard Classes Categories">
+                    <field name="name" string="Name"/>
+                    <field name="parent_id" string="Parent Category"/>
+                    
+                    <filter name="filter_parent_categories" string="Parent Categories" domain="[('parent_id', '=', False)]"/>
+                    <filter name="filter_child_categories" string="Child Categories" domain="[('parent_id', '!=', False)]"/>
+                    
+                    <group expand="0" string="Group By">
+                        <filter name="group_by_parent" string="Parent Category" domain="[]" context="{'group_by': 'parent_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action Window -->
+        <record id="ylhc_dashboard_base.classes_category_act_window" model="ir.actions.act_window">
+            <field name="name">Dashboard Classes Categories</field>
+            <field name="res_model">ylhc_dashboard.classes_category</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('ylhc_dashboard_base.classes_category_list')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('ylhc_dashboard_base.classes_category_form')})]"/>
+            <field name="search_view_id" ref="ylhc_dashboard_base.classes_category_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first dashboard class category
+                </p>
+                <p>
+                    Organize your dashboard classes into categories for better management.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

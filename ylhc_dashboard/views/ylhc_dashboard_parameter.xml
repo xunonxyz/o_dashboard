@@ -1,0 +1,44 @@
+
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.parameter_list">
+            <field name="name">Mana Dashboard Parameter list </field>
+            <field name="model">ylhc_dashboard.parameter</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name" string="name"/>
+                    <field name="data_source_id" string="data_source_id"/>
+                    <field name="type" string="type"/>
+                    <field name="default_value" string="default_value"/>
+                    <field name="description" string="description"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.parameter_form">
+            <field name="name">Mana Dashboard Parameter form </field>
+            <field name="model">ylhc_dashboard.parameter</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" string="name"/>
+                            <field name="data_source_id" string="data_source_id"/>
+                            <field name="type" string="type"/>
+                            <field name="default_value" string="default_value"/>
+                            <field name="description" string="description"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ylhc_dashboard.parameter_act_window">
+            <field name="name">Mana Dashboard Parameter</field>
+            <field name="res_model">ylhc_dashboard.parameter</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+    </data>
+</odoo>

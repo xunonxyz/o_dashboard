@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Statistics Category -->
+        <record id="script_category_statistics" model="ylhc_dashboard.script_category">
+            <field name="name">Statistics</field>
+            <field name="code">statistics</field>
+            <field name="system" eval="True"/>
+            <field name="active" eval="True"/>
+            <field name="description">Script category for data statistical analysis, supporting calculations like sum, average, maximum, minimum, etc.</field>
+            <field name="preview_svg"><![CDATA[
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+    <rect width="120" height="80" fill="#f0f9ff" rx="8"/>
+    <text x="60" y="25" font-size="14" font-weight="bold" text-anchor="middle" fill="#0ea5e9">Statistics</text>
+    <rect x="20" y="35" width="15" height="30" fill="#0ea5e9" rx="2"/>
+    <rect x="45" y="25" width="15" height="40" fill="#38bdf8" rx="2"/>
+    <rect x="70" y="30" width="15" height="35" fill="#7dd3fc" rx="2"/>
+    <text x="60" y="72" font-size="10" text-anchor="middle" fill="#64748b">Statistics</text>
+</svg>
+            ]]></field>
+        </record>
+
+        <!-- KPI Category -->
+        <record id="script_category_kpi" model="ylhc_dashboard.script_category">
+            <field name="name">KPI</field>
+            <field name="code">kpi</field>
+            <field name="system" eval="True"/>
+            <field name="active" eval="True"/>
+            <field name="description">Key Performance Indicator script category for displaying core business metrics and performance scores</field>
+            <field name="preview_svg"><![CDATA[
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+    <rect width="120" height="80" fill="#fef3c7" rx="8"/>
+    <text x="60" y="25" font-size="16" font-weight="bold" text-anchor="middle" fill="#f59e0b">KPI</text>
+    <circle cx="60" cy="45" r="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+    <path d="M 60 33 L 60 45 L 68 45" stroke="#f59e0b" stroke-width="2" fill="none"/>
+    <text x="60" y="72" font-size="10" text-anchor="middle" fill="#78716c">Key Performance</text>
+</svg>
+            ]]></field>
+        </record>
+
+        <!-- Percentage Category -->
+        <record id="script_category_percentage" model="ylhc_dashboard.script_category">
+            <field name="name">Percentage</field>
+            <field name="code">percentage</field>
+            <field name="system" eval="True"/>
+            <field name="active" eval="True"/>
+            <field name="description">Percentage analysis script category for displaying proportion, ratio, and completion rate metrics</field>
+            <field name="preview_svg"><![CDATA[
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+    <rect width="120" height="80" fill="#f3e8ff" rx="8"/>
+    <text x="60" y="20" font-size="14" font-weight="bold" text-anchor="middle" fill="#a855f7">Percentage</text>
+    <circle cx="60" cy="45" r="15" fill="none" stroke="#e9d5ff" stroke-width="4"/>
+    <path d="M 60 30 A 15 15 0 1 1 59.99 30" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>
+    <text x="60" y="50" font-size="12" font-weight="bold" text-anchor="middle" fill="#a855f7">75%</text>
+    <text x="60" y="72" font-size="9" text-anchor="middle" fill="#7c3aed">Completion Rate</text>
+</svg>
+            ]]></field>
+        </record>
+        
+
+        <!-- Year-over-Year Category -->
+        <record id="script_category_yoy" model="ylhc_dashboard.script_category">
+            <field name="name">Year-over-Year</field>
+            <field name="code">year_over_year</field>
+            <field name="system" eval="True"/>
+            <field name="active" eval="True"/>
+            <field name="description">Year-over-Year analysis script category for comparing current period data with the same period last year</field>
+            <field name="preview_svg"><![CDATA[
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+    <rect width="120" height="80" fill="#f0fdf4" rx="8"/>
+    <text x="60" y="20" font-size="14" font-weight="bold" text-anchor="middle" fill="#10b981">YoY</text>
+    <path d="M 25 50 L 40 35 L 55 45 L 70 25 L 85 30" stroke="#10b981" stroke-width="2" fill="none"/>
+    <path d="M 25 55 L 40 45 L 55 50 L 70 40 L 85 35" stroke="#86efac" stroke-width="2" fill="none" stroke-dasharray="3,3"/>
+    <text x="30" y="68" font-size="9" fill="#10b981">This Year</text>
+    <text x="68" y="68" font-size="9" fill="#86efac">Last Year</text>
+</svg>
+            ]]></field>
+        </record>
+
+        <!-- Month-over-Month Category -->
+        <record id="script_category_mom" model="ylhc_dashboard.script_category">
+            <field name="name">Month-over-Month</field>
+            <field name="code">month_over_month</field>
+            <field name="system" eval="True"/>
+            <field name="active" eval="True"/>
+            <field name="description">Month-over-Month analysis script category for comparing data between consecutive periods (e.g., current month vs previous month)</field>
+            <field name="preview_svg"><![CDATA[
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80">
+    <rect width="120" height="80" fill="#fef2f2" rx="8"/>
+    <text x="60" y="20" font-size="14" font-weight="bold" text-anchor="middle" fill="#ef4444">MoM</text>
+    <rect x="30" y="35" width="12" height="25" fill="#ef4444" rx="2"/>
+    <rect x="50" y="30" width="12" height="30" fill="#f87171" rx="2"/>
+    <rect x="70" y="28" width="12" height="32" fill="#fca5a5" rx="2"/>
+    <path d="M 75 45 L 82 38 L 89 45" stroke="#ef4444" stroke-width="2" fill="none"/>
+    <text x="60" y="72" font-size="9" text-anchor="middle" fill="#991b1b">Monthly Trend</text>
+</svg>
+            ]]></field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Categories -->
+        <record id="module_category_ylhc_data_source" model="ir.module.category">
+            <field name="name">Data Source</field>
+            <field name="description">data_source Management for Dashboard</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- User Groups -->
+        <record id="group_data_source_user" model="res.groups">
+            <field name="name">Data Source User</field>
+            <field name="category_id" ref="module_category_ylhc_data_source"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+            <field name="comment">Can view and use data_sources</field>
+        </record>
+
+        <record id="group_DataSourceManager" model="res.groups">
+            <field name="name">Data Source Manager</field>
+            <field name="category_id" ref="module_category_ylhc_data_source"/>
+            <field name="implied_ids" eval="[(4, ref('group_data_source_user'))]"/>
+            <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+            <field name="comment">Can create, edit and delete data_sources</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Card Category -->
+        <record id="ylhc_dashboard_base.card_class_style1" model="ylhc_dashboard.classes">
+            <field name="name">.card_style1</field>
+            <field name="code"><![CDATA[
+.card_style1 {
+    border-radius: 15px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+    margin: 10px;
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+<div class="card_style1" style="padding: 20px; background: white;">
+    <h5 style="margin-bottom: 10px; color: #333;">圆角阴影卡片</h5>
+    <p style="margin: 0; color: #666;">优雅的圆角设计配合柔和阴影效果，适合各种内容展示。</p>
+</div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.card_class_category"/>
+        </record>
+
+        <!-- 扁平化卡片样式 -->
+        <record id="ylhc_dashboard_base.card_class_style2" model="ylhc_dashboard.classes">
+            <field name="name">.card_style2</field>
+            <field name="code"><![CDATA[
+.card_style2 {
+    border-radius: 8px;
+    border: 2px solid #e1e5e9;
+    transition: all 0.3s ease;
+    margin: 10px;
+    background: #ffffff;
+}
+.card_style2:hover {
+    border-color: #007bff;
+    transform: translateY(-2px);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+<div class="card_style2" style="padding: 20px;">
+    <h5 style="margin-bottom: 10px; color: #333;">扁平化卡片</h5>
+    <p style="margin: 0; color: #666;">简洁的扁平化设计，悬停时有微妙的上升动画效果。</p>
+</div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.card_class_category"/>
+        </record>
+
+        <!-- 渐变背景卡片样式 -->
+        <record id="ylhc_dashboard_base.card_class_style3" model="ylhc_dashboard.classes">
+            <field name="name">.card_style3</field>
+            <field name="code"><![CDATA[
+.card_style3 {
+    border-radius: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+    transition: all 0.3s ease;
+    margin: 10px;
+    color: white;
+}
+.card_style3:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+<div class="card_style3" style="padding: 20px;">
+    <h5 style="margin-bottom: 10px; color: white;">渐变背景卡片</h5>
+    <p style="margin: 0; color: rgba(255,255,255,0.9);">美丽的紫蓝色渐变背景，适合高端内容展示。</p>
+</div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.card_class_category"/>
+        </record>
+
+        <!-- 玻璃拟态卡片样式 -->
+        <record id="ylhc_dashboard_base.card_class_style4" model="ylhc_dashboard.classes">
+            <field name="name">.card_style4</field>
+            <field name="code"><![CDATA[
+.card_style4 {
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    margin: 10px;
+}
+.card_style4:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.02);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+<div class="card_style4" style="padding: 20px;">
+    <h5 style="margin-bottom: 10px; color: #333;">玻璃拟态卡片</h5>
+    <p style="margin: 0; color: #666;">现代的玻璃拟态效果，带有背景模糊和半透明效果。</p>
+</div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.card_class_category"/>
+        </record>
+
+        <!-- 深色主题卡片样式 -->
+        <record id="ylhc_dashboard_base.card_class_style5" model="ylhc_dashboard.classes">
+            <field name="name">.card_style5</field>
+            <field name="code"><![CDATA[
+.card_style5 {
+    border-radius: 12px;
+    background: #2d3748;
+    border: 1px solid #4a5568;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    margin: 10px;
+    color: #e2e8f0;
+}
+.card_style5:hover {
+    background: #4a5568;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+<div class="card_style5" style="padding: 20px;">
+    <h5 style="margin-bottom: 10px; color: #e2e8f0;">深色主题卡片</h5>
+    <p style="margin: 0; color: #cbd5e0;">现代的深色主题设计，适合暗色模式界面。</p>
+</div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.card_class_category"/>
+        </record>
+
+        <!-- 边框发光卡片样式 -->
+        <record id="ylhc_dashboard_base.card_class_style6" model="ylhc_dashboard.classes">
+            <field name="name">.card_style6</field>
+            <field name="code"><![CDATA[
+.card_style6 {
+    border-radius: 10px;
+    background: #ffffff;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    margin: 10px;
+    position: relative;
+}
+.card_style6::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+    border-radius: 10px;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.card_style6:hover::before {
+    opacity: 1;
+}
+.card_style6:hover {
+    transform: translateY(-3px);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+<div class="card_style6" style="padding: 20px;">
+    <h5 style="margin-bottom: 10px; color: #333;">边框发光卡片</h5>
+    <p style="margin: 0; color: #666;">彩色渐变边框效果，悬停时边框会发光。</p>
+</div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.card_class_category"/>
+        </record>
+
+        <!-- 简约线条卡片样式 -->
+        <record id="ylhc_dashboard_base.card_class_style7" model="ylhc_dashboard.classes">
+            <field name="name">.card_style7</field>
+            <field name="code"><![CDATA[
+.card_style7 {
+    border-radius: 6px;
+    background: #fafafa;
+    border-left: 4px solid #28a745;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+    margin: 10px;
+}
+.card_style7:hover {
+    background: #ffffff;
+    border-left-color: #20c997;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+<div class="card_style7" style="padding: 20px;">
+    <h5 style="margin-bottom: 10px; color: #333;">简约线条卡片</h5>
+    <p style="margin: 0; color: #666;">简洁的线条设计，左侧有彩色边框点缀。</p>
+</div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.card_class_category"/>
+        </record>
+
+        <!-- 圆角卡片样式 -->
+        <record id="ylhc_dashboard_base.card_class_style8" model="ylhc_dashboard.classes">
+            <field name="name">.card_style8</field>
+            <field name="code"><![CDATA[
+.card_style8 {
+    border-radius: 25px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    margin: 10px;
+}
+.card_style8:hover {
+    transform: translateY(-8px) rotate(1deg);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+<div class="card_style8" style="padding: 20px;">
+    <h5 style="margin-bottom: 10px; color: #333;">圆角卡片</h5>
+    <p style="margin: 0; color: #666;">超大圆角设计，带有旋转动画效果。</p>
+</div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.card_class_category"/>
+        </record>
+
+
+    </data>
+</odoo> 

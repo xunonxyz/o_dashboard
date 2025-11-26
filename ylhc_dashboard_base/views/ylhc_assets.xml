@@ -1,0 +1,108 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="ylhc_dashboard_base.choose_assets_list">
+            <field name="name">assets</field>
+            <field name="model">ylhc_dashboard.assets</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence" string="sequence" widget="handle" />
+                    <field name="type_id" column_invisible="1"/>
+                    <field name="file" 
+                        widget="template_widget"
+                        options="{'template': 'ylhc_dashboard_base.assets_prevew_image'}"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard_base.assets_list">
+            <field name="name">assets list </field>
+            <field name="model">ylhc_dashboard.assets</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="file" 
+                        widget="template_widget" 
+                        options="{'template': 'ylhc_dashboard_base.template_preview'}"/>
+                    <field name="name" string="name"/>
+                    <field name="system" string="system"/>
+                    <field name="type_id" string="type"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard_base.assets_form">
+            <field name="name">assets form </field>
+            <field name="model">ylhc_dashboard.assets</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="file" string="file"/>
+                            <field name="name" string="name"/>
+                            <field name="type_id" string="type_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- add a kanban  which has image and a file name-->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.assets_kanban">
+            <field name="name">assets kanban </field>
+            <field name="model">ylhc_dashboard.assets</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="file" />
+                    <field name="name" string="name"/>
+                    <field name="system" string="system"/>
+                    <field name="type_id" string="type_id"/>
+                    <field name="id"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click d-flex flex-column">
+                                <t t-if="record.file.raw_value">
+                                    <div class="o_kanban_image_fill position-relative w-100">
+                                        <field name="file" class="h-100" widget="image" options="{'img_class': 'object-fit-cover'}"/>
+                                    </div>
+                                </t>
+                                <div class="oe_kanban_details text-center mt-2">
+                                    <strong class="oe_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- add a search view -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.assets_search">
+            <field name="name">assets search </field>
+            <field name="model">ylhc_dashboard.assets</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="name"/>
+                    <field name="system" string="system"/>
+                    <field name="type_id" string="type_id"/>
+                    <group string="Group By">
+                        <filter string="type_id" name="type"  context="{'group_by':'type_id'}"/>
+                    </group>
+                    <searchpanel>
+                        <field name="type_id" select="multi" string="Type" default_group_by="image"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+        
+        <record model="ir.actions.act_window" id="ylhc_dashboard_base.assets_act_window">
+            <field name="name">Assets</field>
+            <field name="res_model">ylhc_dashboard.assets</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="search_view_id" ref="ylhc_dashboard_base.assets_search"/>
+            <field name="context">{'search_default_filter_image': 1}</field>
+        </record>
+              
+    </data>
+</odoo>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 4 - BorderBox10 Style -->
+        <record id="svg_background_border_4" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 4</field>
+            <field name="sequence">40</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <filter id="innerShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur"/>
+            <feOffset in="blur" dx="0" dy="0" result="offset"/>
+            <feFlood flood-color="${colors[0]}" flood-opacity="0.3" result="color"/>
+            <feComposite in="color" in2="offset" operator="in" result="shadow"/>
+            <feComposite in="shadow" in2="SourceGraphic" operator="atop"/>
+        </filter>
+    </defs>
+
+    <!-- 主背景和边框 -->
+    <polygon 
+        fill="${backgroundColor}" 
+        stroke="${colors[0]}"
+        stroke-width="1"
+        filter="url(#innerShadow)"
+        points="4,0 ${width - 4},0 ${width},4 ${width},${height - 4} ${width - 4},${height} 4,${height} 0,${height - 4} 0,4"
+    />
+
+    <!-- 左上角装饰 -->
+    <polygon
+        fill="${colors[1]}"
+        points="40,0 5,0 0,5 0,16 3,19 3,7 7,3 35,3"
+    />
+
+    <!-- 右上角装饰 -->
+    <polygon
+        fill="${colors[1]}"
+        points="${width - 40},0 ${width - 5},0 ${width},5 ${width},16 ${width - 3},19 ${width - 3},7 ${width - 7},3 ${width - 35},3"
+    />
+
+    <!-- 左下角装饰 -->
+    <polygon
+        fill="${colors[1]}"
+        points="40,${height} 5,${height} 0,${height - 5} 0,${height - 16} 3,${height - 19} 3,${height - 7} 7,${height - 3} 35,${height - 3}"
+    />
+
+    <!-- 右下角装饰 -->
+    <polygon
+        fill="${colors[1]}"
+        points="${width - 40},${height} ${width - 5},${height} ${width},${height - 5} ${width},${height - 16} ${width - 3},${height - 19} ${width - 3},${height - 7} ${width - 7},${height - 3} ${width - 35},${height - 3}"
+    />
+
+    <!-- 增强的内边框线条 -->
+    <polygon 
+        fill="none" 
+        stroke="${colors[1]}"
+        stroke-width="1"
+        opacity="0.6"
+        points="8,4 ${width - 8},4 ${width - 4},8 ${width - 4},${height - 8} ${width - 8},${height - 4} 8,${height - 4} 4,${height - 8} 4,8"
+    />
+
+    <!-- 角落高光效果 -->
+    <polygon
+        fill="${colors[1]}"
+        opacity="0.3"
+        points="4,0 12,0 8,4 4,4"
+    />
+    
+    <polygon
+        fill="${colors[1]}"
+        opacity="0.3"
+        points="${width - 4},0 ${width - 12},0 ${width - 8},4 ${width - 4},4"
+    />
+    
+    <polygon
+        fill="${colors[1]}"
+        opacity="0.3"
+        points="4,${height} 12,${height} 8,${height - 4} 4,${height - 4}"
+    />
+    
+    <polygon
+        fill="${colors[1]}"
+        opacity="0.3"
+        points="${width - 4},${height} ${width - 12},${height} ${width - 8},${height - 4} ${width - 4},${height - 4}"
+    />
+
+    <!-- 边框加强线 -->
+    <line x1="12" y1="0" x2="${width - 12}" y2="0" stroke="${colors[0]}" stroke-width="2" opacity="0.8"/>
+    <line x1="${width}" y1="12" x2="${width}" y2="${height - 12}" stroke="${colors[0]}" stroke-width="2" opacity="0.8"/>
+    <line x1="${width - 12}" y1="${height}" x2="12" y2="${height}" stroke="${colors[0]}" stroke-width="2" opacity="0.8"/>
+    <line x1="0" y1="${height - 12}" x2="0" y2="12" stroke="${colors[0]}" stroke-width="2" opacity="0.8"/>
+
+    <!-- 动态光晕效果 -->
+    <circle cx="20" cy="20" r="3" fill="${colors[1]}" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;0.3;0.8" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width - 20}" cy="20" r="3" fill="${colors[1]}" opacity="0.8">
+        <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width - 20}" cy="${height - 20}" r="3" fill="${colors[1]}" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;0.3;0.8" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="20" cy="${height - 20}" r="3" fill="${colors[1]}" opacity="0.8">
+        <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+</svg>
+]]>
+</field>
+            <field name="description">BorderBox10 style with clean beveled corners, corner decorations and subtle animations</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 300,
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 200,
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for border and decorations",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["#1d48c4", "#d3e1f8"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the background",
+      "format": "color",
+      "default": "transparent"
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 300,
+  "height": 200,
+  "colors": ["#1d48c4", "#d3e1f8"],
+  "backgroundColor": "transparent"
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

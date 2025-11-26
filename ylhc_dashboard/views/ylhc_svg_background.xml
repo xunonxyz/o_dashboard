@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- SVG Background List View -->
+        <record model="ir.ui.view" id="ylhc_dashboard.ylhc_svg_background_list">
+            <field name="name">SVG Background List</field>
+            <field name="model">ylhc_dashboard.svg_background</field>
+            <field name="arch" type="xml">
+                <list string="SVG Backgrounds" default_order="sequence, name">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="config_status" 
+                           decoration-success="config_status == 'Configured'"
+                           decoration-warning="config_status in ['Needs Config', 'No Schema']"
+                           decoration-danger="config_status in ['Invalid Config', 'Invalid Schema']"
+                           decoration-muted="config_status == 'No Template'"/>
+                    <field name="schema_valid" invisible="1"/>
+                    <field name="preview_svg" widget="template_widget" options="{'template': 'ylhc_dashboard.preview_svg_params_template'}"/>
+                    <field name="system"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- SVG Background Form View -->
+        <record model="ir.ui.view" id="ylhc_dashboard.ylhc_svg_background_form">
+            <field name="name">SVG Background Form</field>
+            <field name="model">ylhc_dashboard.svg_background</field>
+            <field name="arch" type="xml">
+                <form string="SVG Background">
+                    <sheet>
+                        <widget name="web_ribbon" title="System" bg_color="bg-info" 
+                                invisible="not system"/>
+
+                        <field name="id" force_save="1"/>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="SVG Background Name"/></h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="category"/>
+                                <field name="sequence"/>
+                                <field name="active"/>
+                                <field name="system" groups="base.group_system"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                        
+                            <page string="JSON Schema" name="json_schema">
+                                <field name="json_schema" widget="ace" options="{'mode': 'json'}" readonly="1"/>
+                            </page>
+
+                            <page string="Configuration" name="configuration">
+                                <group>
+                                    <field name="json_config" widget="json_editor" 
+                                           options="{'schema_field': 'json_schema'}"
+                                           nolabel="1" 
+                                           placeholder="Configure SVG parameters..."/>
+                                </group>
+                            </page>
+                            
+                            <page string="SVG Template" name="svg_template">
+                                <group>
+                                    <field name="svg_template" widget="ace" options="{'mode': 'xml'}" 
+                                           nolabel="1" placeholder="Enter SVG template with $variable placeholders..."/>
+                                </group>
+                            </page>
+                            
+                            <page string="Preview" name="preview">
+                                <group>
+                                    <field name="preview_svg" widget="template_widget" options="{'template': 'ylhc_dashboard.preview_svg_params_template'}"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Description" name="description">
+                                <field name="description" placeholder="Add description for this SVG background..."/>
+                            </page>
+                        
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+
+        <!-- SVG Background Kanban View -->
+        <record model="ir.ui.view" id="ylhc_dashboard.ylhc_svg_background_kanban">
+            <field name="name">SVG Background Kanban</field>
+            <field name="model">ylhc_dashboard.svg_background</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_small_column">
+                    <field name="sequence"/>
+                    <field name="name"/>
+                    <field name="category"/>
+                    <field name="system"/>
+                    <field name="preview_svg"/>
+                    <field name="json_config"/>
+                    <field name="svg_template"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top d-flex flex-column">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                        </div>
+                                        <div class="o_kanban_record_body">
+                                            <field name="preview_svg" widget="template_widget" options="{'template': 'ylhc_dashboard.svg_kanban_preview_template'}"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- SVG Background Search View -->
+        <record model="ir.ui.view" id="ylhc_dashboard.ylhc_svg_background_search">
+            <field name="name">SVG Background Search</field>
+            <field name="model">ylhc_dashboard.svg_background</field>
+            <field name="arch" type="xml">
+                <search string="SVG Backgrounds">
+                    <field name="name" string="Name"/>
+                    <field name="category"/>
+                    <field name="description"/>
+                    <field name="json_config" string="JSON Config"/>
+                    
+                    <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Inactive" name="inactive" domain="[('active', '=', False)]"/>
+                    <separator/>
+                    <filter string="System" name="system" domain="[('system', '=', True)]"/>
+                    <filter string="Custom" name="custom" domain="[('system', '=', False)]"/>
+                    <separator/>
+                    <filter string="Has Configuration" name="has_config" domain="[('json_config', '!=', False)]"/>
+                    <filter string="Needs Migration" name="needs_migration" domain="[('json_config', 'in', [False, ''])]"/>
+                    <separator/>
+                    <filter string="Valid Schema" name="valid_schema" domain="[('schema_valid', '=', True)]"/>
+                    <filter string="Invalid Schema" name="invalid_schema" domain="[('schema_valid', '=', False)]"/>
+                    <filter string="Fully Configured" name="fully_configured" domain="[('config_status', '=', 'Configured')]"/>
+                    <separator/>
+                    
+                    <group expand="0" string="Group By">
+                        <filter string="Category" name="group_category" context="{'group_by': 'category'}"/>
+                        <filter string="System/Custom" name="group_system" context="{'group_by': 'system'}"/>
+                    </group>
+                    
+                </search>
+            </field>
+        </record>
+
+        <!-- SVG Background Action -->
+        <record model="ir.actions.act_window" id="ylhc_dashboard.action_ylhc_svg_background">
+            <field name="name">SVG Backgrounds</field>
+            <field name="res_model">ylhc_dashboard.svg_background</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first SVG background!
+                </p>
+                <p>
+                    SVG backgrounds provide scalable vector graphics for dashboard backgrounds.
+                    Create custom patterns, geometric shapes, or abstract designs using SVG templates
+                    with JSON-based configuration for colors, styling, and dynamic parameters.
+                </p>
+                <p>
+                    <strong>Features:</strong><br/>
+                    • JSON Editor for easy parameter configuration<br/>
+                    • SVG templates with variable substitution<br/>
+                    • Category-specific configuration schemas<br/>
+                    • Real-time preview of your designs
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo> 

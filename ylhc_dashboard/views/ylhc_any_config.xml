@@ -1,0 +1,65 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.any_config_search">
+            <field name="name">Dashboard Config Search</field>
+            <field name="model">ylhc_dashboard.any_config</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="config_name" string="Config Name" filter_domain="[('config_name', 'ilike', self)]"/>
+                    <field name="dashboard_id" string="Dashboard"/>
+                    <field name="ref_config" string="Reference Config"/>
+                    
+                    <separator/>
+                    
+                    <filter name="auto_load_filter" string="Auto Load" domain="[('load_config_async', '=', True)]" context="{'default_auto_load': True}"/>
+                    <filter name="manual_load_filter" string="Manual Load" domain="[('load_config_async', '=', False)]"/>
+                    
+                    <separator/>
+                    
+                    <group expand="1" string="Group By">
+                        <filter name="group_by_dashboard" string="Dashboard" context="{'group_by': 'dashboard_id'}"/>
+                        <filter name="group_by_auto_load" string="Auto Load" context="{'group_by': 'load_config_async'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.any_config_list">
+            <field name="name">Dashboard Config Info</field>
+            <field name="model">ylhc_dashboard.any_config</field>
+            <field name="arch" type="xml">
+                <list default_order="config_name">
+                    <field name="config_name"/>
+                    <field name="load_config_async" widget="boolean_toggle"/>
+                    <field name="dashboard_id"/>
+                    <field name="block_id"/>
+                    <field name="block_category_id"/>
+                    <button name="view_ref_config" string="View Config" type="object" class="btn-primary"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.any_config_form">
+            <field name="name">Dashboard Config Info</field>
+            <field name="model">ylhc_dashboard.any_config</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="config_name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ylhc_dashboard.any_config_act_window">
+            <field name="name">Dashboard Config Info</field>
+            <field name="res_model">ylhc_dashboard.any_config</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_auto_load_filter': 1}</field>
+        </record>
+
+    </data>
+</odoo>

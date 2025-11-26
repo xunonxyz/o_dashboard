@@ -1,0 +1,35 @@
+<odoo>
+    <data>
+        
+        <record model="ir.ui.view" id="ylhc_dashboard_base.aggregation_type_list">
+            <field name="name">Aggregation Function Types</field>
+            <field name="model">ylhc_dashboard.aggregation_type</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name" string="Name"/>
+                </list>
+            </field>
+        </record>
+        
+        <record model="ir.ui.view" id="ylhc_dashboard_base.aggregation_type_form">
+            <field name="name">Aggregation Function Type</field>
+            <field name="model">ylhc_dashboard.aggregation_type</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" string="Name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <record model="ir.actions.act_window" id="ylhc_dashboard_base.aggregation_type_act_window">
+            <field name="name">Aggregation Function Types</field>
+            <field name="res_model">ylhc_dashboard.aggregation_type</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+    </data>
+</odoo>

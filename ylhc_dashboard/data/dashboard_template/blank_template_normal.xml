@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- blank template -->
+        <record id="ylhc_dashboard.blank_template_normal" model="ylhc_dashboard.template">
+            <field name="name">Blank(Normal)</field>
+            <field name="preview" type="base64" file="ylhc_dashboard/static/images/blank.png" />
+            <field name="is_blank">True</field>
+            <field name="template">
+<![CDATA[
+<div data-gjs-type="wrapper" style="background-color: #ffffff;">
+    <div class="o_content d-flex flex-column" data-gjs-type="content">
+        <div data-gjs-type="container" class="container-fluid">
+            <div class="row">
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+            </div>
+            <div class="row">
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+            </div>
+            <div class="row">
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+            </div>
+            <div class="row">
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+                <div data-gjs-type="column" class="col-12 col-md-4 col-sm-12">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+]]>
+            </field>
+            <field name="sequence">0</field>
+        </record>
+
+    </data>
+</odoo>

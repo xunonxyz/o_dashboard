@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Shadow Category -->
+        <record id="ylhc_dashboard_base.shadow_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Shadow</field>
+            <field name="code">shadow</field>
+            <field name="icon">fa-square-o</field>
+            <field name="color">#34495e</field>
+            <field name="sequence">150</field>
+        </record>
+
+        <!-- Basic Box Shadow Classes -->
+        <record id="ylhc_dashboard_base.shadow_none" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-none</field>
+            <field name="description">无阴影</field>
+            <field name="code"><![CDATA[
+.shadow-none {
+    box-shadow: none;
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="shadow-none" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        无阴影
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.shadow_sm" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-sm</field>
+            <field name="description">小阴影</field>
+            <field name="code"><![CDATA[
+.shadow-sm {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="shadow-sm" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        小阴影
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.shadow_md" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-md</field>
+            <field name="description">中等阴影</field>
+            <field name="code"><![CDATA[
+.shadow-md {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="shadow-md" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        中等阴影
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.shadow_lg" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-lg</field>
+            <field name="description">大阴影</field>
+            <field name="code"><![CDATA[
+.shadow-lg {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="shadow-lg" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        大阴影
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.shadow_xl" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-xl</field>
+            <field name="description">超大阴影</field>
+            <field name="code"><![CDATA[
+.shadow-xl {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 30px;">
+                    <div class="shadow-xl" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        超大阴影
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <!-- Colored Shadow Classes -->
+        <record id="ylhc_dashboard_base.shadow_primary" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-primary</field>
+            <field name="description">主色阴影</field>
+            <field name="code"><![CDATA[
+.shadow-primary {
+    box-shadow: 0 8px 16px rgba(52, 152, 219, 0.3);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="shadow-primary" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        主色阴影
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.shadow_success" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-success</field>
+            <field name="description">成功色阴影</field>
+            <field name="code"><![CDATA[
+.shadow-success {
+    box-shadow: 0 8px 16px rgba(39, 174, 96, 0.3);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="shadow-success" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        成功色阴影
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.shadow_danger" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-danger</field>
+            <field name="description">危险色阴影</field>
+            <field name="code"><![CDATA[
+.shadow-danger {
+    box-shadow: 0 8px 16px rgba(231, 76, 60, 0.3);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="shadow-danger" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        危险色阴影
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <!-- Neon Glow Effects -->
+        <record id="ylhc_dashboard_base.glow_neon_blue" model="ylhc_dashboard.classes">
+            <field name="name">.glow-neon-blue</field>
+            <field name="description">蓝色霜虹发光</field>
+            <field name="code"><![CDATA[
+.glow-neon-blue {
+    box-shadow: 
+        0 0 5px #00ffff,
+        0 0 10px #00ffff,
+        0 0 20px #00ffff,
+        0 0 40px #00ffff;
+    animation: neon-blue-pulse 2s ease-in-out infinite alternate;
+}
+@keyframes neon-blue-pulse {
+    from {
+        box-shadow: 
+            0 0 5px #00ffff,
+            0 0 10px #00ffff,
+            0 0 20px #00ffff,
+            0 0 40px #00ffff;
+    }
+    to {
+        box-shadow: 
+            0 0 8px #00ffff,
+            0 0 15px #00ffff,
+            0 0 30px #00ffff,
+            0 0 60px #00ffff;
+    }
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #0a0a0a; padding: 30px;">
+                    <div class="glow-neon-blue" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        霜虹蓝
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.glow_neon_pink" model="ylhc_dashboard.classes">
+            <field name="name">.glow-neon-pink</field>
+            <field name="description">粉色霜虹发光</field>
+            <field name="code"><![CDATA[
+.glow-neon-pink {
+    box-shadow: 
+        0 0 5px #ff0080,
+        0 0 10px #ff0080,
+        0 0 20px #ff0080,
+        0 0 40px #ff0080;
+    animation: neon-pink-pulse 2s ease-in-out infinite alternate;
+}
+@keyframes neon-pink-pulse {
+    from {
+        box-shadow: 
+            0 0 5px #ff0080,
+            0 0 10px #ff0080,
+            0 0 20px #ff0080,
+            0 0 40px #ff0080;
+    }
+    to {
+        box-shadow: 
+            0 0 8px #ff0080,
+            0 0 15px #ff0080,
+            0 0 30px #ff0080,
+            0 0 60px #ff0080;
+    }
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #0a0a0a; padding: 30px;">
+                    <div class="glow-neon-pink" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        霜虹粉
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <!-- Inner Shadow Effects -->
+        <record id="ylhc_dashboard_base.shadow_inner" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-inner</field>
+            <field name="description">内阴影效果</field>
+            <field name="code"><![CDATA[
+.shadow-inner {
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="shadow-inner" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        内阴影
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <!-- Floating Effects -->
+        <record id="ylhc_dashboard_base.shadow_float" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-float</field>
+            <field name="description">悬浮阴影效果</field>
+            <field name="code"><![CDATA[
+.shadow-float {
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+    animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+    }
+    50% {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+    }
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 30px;">
+                    <div class="shadow-float" style="width: 120px; height: 80px; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        悬浮效果
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+        <!-- Neumorphism Effects -->
+        <record id="ylhc_dashboard_base.shadow_neumorphism" model="ylhc_dashboard.classes">
+            <field name="name">.shadow-neumorphism</field>
+            <field name="description">新拟态阴影效果</field>
+            <field name="code"><![CDATA[
+.shadow-neumorphism {
+    background: #e0e5ec;
+    border-radius: 20px;
+    box-shadow: 
+        9px 9px 16px #a3b1c6,
+        -9px -9px 16px #ffffff;
+}
+            ]]></field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #e0e5ec; padding: 30px;">
+                    <div class="shadow-neumorphism" style="width: 120px; height: 80px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        新拟态
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.shadow_class_category"/>
+        </record>
+
+    </data>
+</odoo>

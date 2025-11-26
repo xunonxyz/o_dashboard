@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- List View -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.block_category_list_view">
+            <field name="name">Block Category</field>
+            <field name="model">ylhc_dashboard.block_category</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="icon"/>
+                    <field name="color" widget="color_picker"/>
+                    <field name="parent_id"/>
+                    <field name="block_count"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Form View -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.block_category_form">
+            <field name="name">Block Category</field>
+            <field name="model">ylhc_dashboard.block_category</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="icon"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                            <field name="parent_id"/>
+                        </group>
+                        <notebook>
+                            <page string="Child Categories">
+                                <field name="child_ids">
+                                    <tree>
+                                        <field name="sequence" widget="handle"/>
+                                        <field name="name"/>
+                                        <field name="code"/>
+                                        <field name="icon"/>
+                                        <field name="color" widget="color_picker"/>
+                                        <field name="block_count"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record model="ir.actions.act_window" id="block_category_action">
+            <field name="name">Block Categories</field>
+            <field name="res_model">ylhc_dashboard.block_category</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first block category
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

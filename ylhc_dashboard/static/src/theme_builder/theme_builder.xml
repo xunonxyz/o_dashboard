@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <!-- theme builder -->
+    <t t-name="ylhc_dashboard.theme_builder" owl="1">
+        <div id="theme-builder" t-ref="root">
+            <div class="container-fluid" id="content">
+                <div class="row scroll-parent">
+
+                    <div class="theme-config">
+
+                        <div id="acc-port" class="panel-group">
+                            <div class="panel panel-default">
+                                <YlhcAccordion title="'Features'">
+                                    <div class="panel-body">
+                                        <form class="form form-horizontal">
+                                            <div class="row form-group">
+                                                <label class="col-sm-3 control-label">Theme Name</label>
+                                                <div class="col-sm-9">
+                                                    <input class="form-control" t-model="state.themeName" />
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <form class="form-horizontal">
+                                            <hr />
+                                            <h5>Preset Schemes</h5>
+                                            <div class="col-xs-6" t-foreach="state.preDefinedThemes" t-as="group" t-key="group.name">
+                                                <a class="theme-plan-group" t-on-click="() => this.selectPreDefinedTheme(group.id)" t-attf-style=" background: {{group.background}}" t-attf-title="{{ group.name }}" t-att-class="{'active': state.themeName == group.name}">
+                                                    <div class="theme-plan-color" t-foreach="group.theme" t-as="color" t-key="color" t-attf-style="background: {{color}}">
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </YlhcAccordion>
+                            </div>
+                        </div>
+
+                        <div id="acc-theme" class="panel-group">
+                            <div class="panel panel-default">
+                                <YlhcAccordion title="'Basic Configuration'">
+                                    <div class="panel-body">
+                                        <form class="form-horizontal">
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Background</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Background'" color="state.theme.backgroundColor" onChange="(color) => state.theme.backgroundColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Title</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Title'" color="state.theme.titleColor" onChange="(color) => state.theme.titleColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Subtitle</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Subtitle'" color="state.theme.subtitleColor" onChange="(color) => state.theme.subtitleColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Theme</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPickerList title="'Theme'" colors="state.theme.color" onChange="(colors) => state.theme.color = colors"></YlhcColorPickerList>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Mark Text</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Mark Text'" color="state.theme.markTextColor" onChange="(color) => state.theme.markTextColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <YlhcConfigNumber title="'Border Width'" value="state.theme.borderWidth" onChange="(val) => state.theme.borderWidth = val"></YlhcConfigNumber>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Border</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Border'" color="state.theme.borderColor" onChange="(color) => state.theme.borderColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                </YlhcAccordion>
+                            </div>
+                        </div>
+
+                        <div id="acc-visualmap" class="panel-group">
+                            <div class="panel panel-default">
+                                <YlhcAccordion title="'Visual Mapping'">
+                                    <div class="panel-body">
+                                        <form class="form-horizontal">
+                                            <YlhcColorPickerList title="'Visual Mapping'" colors="state.theme.visualMapColor" onChange="(colors) => state.theme.visualMapColor=colors"></YlhcColorPickerList>
+                                        </form>
+                                    </div>
+                                </YlhcAccordion>
+                            </div>
+                        </div>
+
+                        <div id="acc-axis" class="panel-group">
+                            <div class="panel panel-default">
+                                <YlhcAccordion title="'Axis'">
+                                    <div class="panel-body">
+                                        <form class="form-horizontal">
+
+                                            <div class="row form-group">
+                                                <div class="col-sm-12">
+                                                    <input t-model="state.theme.axisSeperateSetting" t-on-change="axisSeperateSettingChanges" type="checkbox" id="axisSeperateSetting" />
+                                                    <label for="axisSeperateSetting" class="control-label">Set separately for different axis types</label>
+                                                </div>
+                                            </div>
+
+                                            <div class="axis-group" t-foreach="state.theme.axis" t-as="axis" t-key="axis.name" t-if="axis_index > 0 || !state.theme.axisSeperateSetting">
+
+                                                <h5 v-if="axis.type !== 'all'" style="color:#ddd">
+                                                    <t t-esc="axis.name" />
+                                                </h5>
+
+                                                <div class="form-group row">
+                                                    <YlhcConfigColor title="'Axis Line'" canDisable="true" enabled="axis.axisLineShow" onChange="(color) => axis.axisLineColor = color" onChangeEnabled="(enable)=>axis.axisLineShow = enable"></YlhcConfigColor>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <YlhcConfigColor title="'Tick'" canDisable="true" enabled="axis.axisTickShow" onChange="(color) => axis.axisTickColor = color" onChangeEnabled="(enable)=>axis.axisTickShow = enable"></YlhcConfigColor>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <YlhcConfigColorList title="'Grid'" canDisable="true" enabled="axis.splitLineShow" colors="axis.splitLineColor" onChange="(colors) =>axis.splitLineColor = colors" onChangeEnabled="(enable)=>axis.splitLineShow = enable"></YlhcConfigColorList>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <YlhcConfigColorList title="'Fill'" canDisable="true" enabled="axis.splitAreaShow" colors="axis.splitAreaColor" onChange="(colors) =>axis.splitAreaShows = color" onChangeEnabled="(enable)=>axis.splitAreaShow = enable"></YlhcConfigColorList>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <YlhcConfigColor title="'Text'" canDisable="true" enabled="axis.axisLabelShow" color="axis.axisLabelColor" onChange="(color) => axis.axisLabelColor = color" onChangeEnabled="(enable)=>axis.axisLabelShow = enable"></YlhcConfigColor>
+                                                </div>
+
+                                            </div>
+                                        </form>
+                                    </div>
+                                </YlhcAccordion>
+                            </div>
+                        </div>
+
+                        <div id="acc-legend" class="panel-group">
+                            <div class="panel panel-default">
+
+                                <YlhcAccordion title="'Legend'">
+                                    <div class="panel-body">
+                                        <form class="form-horizontal">
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Text</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker color="state.theme.legendTextColor" onChange="(color) => state.theme.legendTextColor" title="'Text'"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </YlhcAccordion>
+                            </div>
+                        </div>
+
+                        <div id="acc-toolbox" class="panel-group">
+                            <div class="panel panel-default">
+                                <YlhcAccordion title="'Toolbox'">
+                                    <div class="panel-body">
+                                        <div class="form-horizontal">
+                                            <form class="form-horizontal">
+                                                <div class="form-group row">
+                                                    <label class="col-sm-3 col-form-label">Icon</label>
+                                                    <div class="col-sm-8">
+                                                        <YlhcColorPicker color="state.theme.toolboxColor" onChange="(color) => state.theme.toolboxColor" title="'Icon'"></YlhcColorPicker>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group row">
+                                                    <label class="col-sm-3 col-form-label">Hover</label>
+                                                    <div class="col-sm-8">
+                                                        <YlhcColorPicker color="state.theme.toolboxEmphasisColor" onChange="(color) => state.theme.toolboxEmphasisColor" title="'Hover'"></YlhcColorPicker>
+                                                    </div>
+                                                </div>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </YlhcAccordion>
+                            </div>
+                        </div>
+
+                        <div id="acc-tooltip" class="panel-group">
+                            <YlhcAccordion title="'Tooltip'">
+                                <div class="panel-body">
+                                    <form class="form-horizontal">
+                                        <div class="form-group row">
+                                            <label class="col-sm-3 col-form-label">Indicator Line</label>
+                                            <div class="col-sm-8">
+                                                <YlhcColorPicker color="state.theme.tooltipAxisColor" onChange="(color) => state.theme.tooltipAxisColor = color" title="'Indicator Line'"></YlhcColorPicker>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <YlhcConfigNumber value="state.theme.tooltipAxisWidth" onChange="(value) => state.theme.tooltipAxisWidth = value" title="'Width'"></YlhcConfigNumber>
+                                        </div>
+                                    </form>
+                                </div>
+                            </YlhcAccordion>
+                        </div>
+
+                        <div id="acc-timeline" class="panel-group">
+                            <div class="panel panel-default">
+                                <YlhcAccordion title="'Timeline'">
+                                    <div class="panel-body">
+                                        <form class="form-horizontal">
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Mark</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Mark'" color="state.theme.timelineItemColor" onChange="(color) => state.theme.timelineItemColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Mark Hover</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Mark Hover'" color="state.theme.timelineItemColorE" onChange="(color) => state.theme.timelineItemColorE = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Mark Selected</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Mark Selected'" color="state.theme.timelineCheckColor" onChange="(color) => state.theme.timelineCheckColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Mark Selected Border</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Mark Selected Border'" color="state.theme.timelineCheckBorderColor" onChange="(color) => state.theme.timelineCheckBorderColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <YlhcConfigNumber value="state.theme.timelineItemBorderWidth" title="'Mark Border'" onChange="(value) => state.theme.timelineItemBorderWidth = value"></YlhcConfigNumber>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Main Axis</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Main Axis'" color="state.theme.timelineLineColor" onChange="(color) => state.theme.timelineLineColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <YlhcConfigNumber value="state.theme.timelineLineWidth" title="'Main Axis Width'" onChange="(value) => state.theme.timelineLineWidth = value"></YlhcConfigNumber>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Widget Fill</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Widget Fill'" color="state.theme.timelineControlColor" onChange="(color) => state.theme.timelineControlColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Widget Border</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Widget Border'" color="state.theme.timelineControlBorderColor" onChange="(color) => state.theme.timelineControlBorderColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <YlhcConfigNumber title="'Widget Border Width'" value="state.theme.timelineControlBorderWidth" onChange="(value) => state.theme.timelineControlBorderWidth = value"></YlhcConfigNumber>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Text</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Text'" color="state.theme.timelineLabelColor" onChange="(color) => state.theme.timelineLabelColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                </YlhcAccordion>
+                            </div>
+                        </div>
+
+                        <div id="acc-line" class="panel-group">
+                            <div class="panel panel-default">
+                                <YlhcAccordion title="'Line Chart'">
+                                    <div class="panel-body">
+                                        <form class="form-horizontal">
+
+                                            <div class="row form-group">
+                                                <div class="col-sm-12">
+                                                    <input type="checkbox" t-model="state.theme.lineSmooth" id="lineSmooth" />
+                                                    <label for="lineSmooth" class="control-label" title="smooth">Smooth Curve</label>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <YlhcConfigNumber title="'Line Width'" value="state.theme.lineWidth" onChange="(value) => state.theme.lineWidth = value"></YlhcConfigNumber>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <YlhcConfigNumber title="'Symbol Border'" value="state.theme.symbolBorderWidth" onChange="(value) => state.theme.symbolBorderWidth = value"></YlhcConfigNumber>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <YlhcConfigNumber title="'Symbol Size'" value="state.theme.symbolSize" onChange="(value) => state.theme.symbolSize = value"></YlhcConfigNumber>
+                                            </div>
+
+                                            <div class="row form-group">
+                                                <div class="col-sm-3">
+                                                    <label class="control-label">Symbol Shape</label>
+                                                </div>
+                                                <div class="col-sm-8">
+                                                    <div class="row space-row">
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolCircle" value="circle" t-on-change="()=>this.updateSymbol('circle')" />
+                                                            <label class="p-1" for="symbolCircle">Circle</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolCircleE" value="circle" checked ="1" t-on-change="() => this.updateSymbol('emptyCircle')" />
+                                                            <label class="p-1" for="symbolCircleE">Empty Circle</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolRect" value="rect" t-on-change="() => this.updateSymbol('rect')" />
+                                                            <label class="p-1" for="symbolRect">Square</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolRectE" value="rect" t-on-change="() => this.updateSymbol('emptyRect')" />
+                                                            <label for="symbolRectE">Empty Square</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolRoundRect" value="roundRect" t-on-change="()=>this.updateSymbol('roundRect')" />
+                                                            <label class="p-1" for="symbolRoundRect">Rounded Rectangle</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolRoundRectE" value="roundRect" t-on-change="()=>this.updateSymbol('emptyRoundRect')" />
+                                                            <label class="p-1" for="symbolRoundRectE">Empty Rounded</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolTri" value="triangle" t-on-change="()=>this.updateSymbol('triangle')" />
+                                                            <label class="p-1" for="symbolTri">Triangle</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolTriE" value="triangle" t-on-change="()=>this.updateSymbol('emptyTriangle')" />
+                                                            <label class="p-1" for="symbolTriE">Empty Triangle</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolDiamond" value="diamond" t-on-change="()=>this.updateSymbol('diamond')" />
+                                                            <label class="p-1" for="symbolDiamond">Diamond</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolDiamondE" value="diamond" t-on-change="()=>this.updateSymbol('emptyDiamond')" />
+                                                            <label class="p-1" for="symbolDiamondE">Empty Diamond</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolPin" value="pin" t-on-change="()=>this.updateSymbol('pin')" />
+                                                            <label class="p-1" for="symbolPin">Droplet</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolPinE" value="pin" t-on-change="()=>this.updateSymbol('emptyPin')" />
+                                                            <label class="p-1" for="symbolPinE">Empty Droplet</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolArrow" value="arrow" t-on-change="()=>this.updateSymbol('arrow')" />
+                                                            <label class="p-1" for="symbolArrow">Arrow</label>
+                                                        </div>
+                                                        <div class="col-sm-12 my-1">
+                                                            <input type="radio" name="symbol" id="symbolArrowE" value="arrow" t-on-change="()=>this.updateSymbol('emptyArrow')" />
+                                                            <label class="p-1" for="symbolArrowE">Empty Arrow</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </YlhcAccordion>
+                            </div>
+                        </div>
+
+                        <div id="acc-k" class="panel-group">
+                            <div class="panel panel-default">
+                                <YlhcAccordion title="'K-line Chart'">
+                                    <div class="panel-body">
+                                        <form class="form-horizontal">
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Yang Line Fill</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Yang Line Fill'" color="state.theme.kColor" onChange="(color) => state.theme.kColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Yin Line Fill</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Yin Line Fill'" color="state.theme.kColor0" onChange="(color) => state.theme.kColor0 = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Yang Line Border</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Yang Line Border'" color="state.theme.kBorderColor" onChange="(color) => state.theme.kBorderColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Yin Line Border</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker title="'Yin Line Border'" color="state.theme.kBorderColor0" onChange="(color) => state.theme.kBorderColor0 = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <YlhcConfigNumber value="state.theme.kBorderWidth" title="'Border Width'" onChange="(value) => state.theme.kBorderWidth = value"></YlhcConfigNumber>
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                </YlhcAccordion>
+                            </div>
+                        </div>
+
+                        <div id="acc-graph" class="panel-group">
+                            <div class="panel panel-default">
+                                <YlhcAccordion title="'Force Graph'">
+                                    <div class="panel-body">
+                                        <form class="form-horizontal">
+
+                                            <div class="form-group row">
+                                                <label class="col-sm-3 col-form-label">Link</label>
+                                                <div class="col-sm-8">
+                                                    <YlhcColorPicker color="state.theme.graphLineColor" title="'Link'" onChange="(color) => state.theme.graphLineColor = color"></YlhcColorPicker>
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <YlhcConfigNumber value="state.theme.graphLineWidth" title="'Link Width'" onChange="(value) => state.theme.graphLineWidth = value"></YlhcConfigNumber>
+                                            </div>
+
+                                        </form>
+                                    </div>
+                                </YlhcAccordion>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

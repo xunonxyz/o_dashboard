@@ -1,0 +1,18 @@
+
+.ylhc_board {
+  position: absolute;
+  box-shadow: 0 0 10px rgba(140, 135, 135, 0.213);
+  margin: 30px;
+}
+
+.ylhc_width {
+  height: 1px;
+  visibility: hidden;
+  position: absolute;
+}
+
+.ylhc_height {
+  width: 1px;
+  visibility: hidden;
+  position: absolute;
+}

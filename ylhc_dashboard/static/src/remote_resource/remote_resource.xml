@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="ylhc_dashboard.remote_resource">
+        <Dialog title="props.title" withBodyPadding="false" footer="false" extra_classes="'remote_resource_dialog'" modal_style="'max-width: 90%;'">
+            <div class="remote_resource d-flex flex-row">
+                <!-- left side -->
+                <div class="o_left_side mt-2" t-att-class="{'collapsed': state.sidebarCollapsed}">  
+                    <CategoryFilter 
+                        onCategoryChange="(categoryIds) => this.onCategoryChange(categoryIds)"
+                        resourceType="this.categoryFilterProps.resourceType"
+                        remoteMethod="this.categoryFilterProps.remoteMethod" />
+                    <!-- toggle button -->
+                    <div class="o_sidebar_toggle" t-on-click="()=>this.toggleSidebar()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path t-if="state.sidebarCollapsed" d="M8 6L14 12L8 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path t-if="!state.sidebarCollapsed" d="M14 6L8 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div> 
+
+                <!-- content area -->
+                <div class="o_content_area" t-att-class="{'sidebar-collapsed': state.sidebarCollapsed}">
+                    <div class="o_content_area_header" />
+                    <div class="o_content_area_content">
+                        <t t-debug="" />
+                        <YlhcResources 
+                            onItemClick="(item) => this.onItemClick(item)" 
+                            selectedCategoryIds="state.selectedCategoryIds" 
+                            resourceType="this.resourceProps.resourceType"
+                            remoteMethod="this.resourceProps.remoteMethod"
+                            extraFields="this.resourceProps.extraFields" />
+                    </div>
+                </div>
+            </div>
+        </Dialog>
+    </t>
+    
+</templates>

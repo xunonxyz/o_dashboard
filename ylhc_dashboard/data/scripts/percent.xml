@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+   
+        <!-- percentage template -->
+        <record id="ylhc_dashboard.percent_script" model="ylhc_dashboard.script">
+            <field name="name">Percent</field>
+            <field name="category_id" ref="ylhc_dashboard_base.script_category_kpi"/>
+            <field name="multi_data_source">0</field>
+            
+             <!-- scripts -->
+             <field name="scripts">
+                 <![CDATA[
+let data_source = this.get_data_source();
+if (!data_source) {
+    return;
+}
+this.render_template();
+let val1, val2;
+let params = this.get_scripts_params();
+if (params.percent_type == 'two_fields') {
+    let field1 = params.field1;
+    let field2 = params.field2;
+    let field1_aggregate = params.field1_aggregate;
+    let field2_aggregate = params.field2_aggregate;
+    val1 = data_source.get_column_aggregate_value(field1, field1_aggregate)
+    val2 = data_source.get_column_aggregate_value(field2, field2_aggregate)
+} else if (params.percent_type == 'filter_states') {
+    let measure1_agg = params.measure1_aggregate;
+    let measure2_agg = params.measure2_aggregate;
+    val1 = data_source.get_first_aggregate_column_value(measure1_agg)
+    let data_source2 = data_source.filter_by_states(params.states)
+    val2 = data_source2.get_first_aggregate_column_value(measure2_agg)
+} else if (params.percent_type == 'two_measure_feilds') {
+    val1 = data_source.get_aggregate_column_value_by_index(0)
+    val2 = data_source.get_aggregate_column_value_by_index(1)
+}
+
+let percentage = 0;
+if (val1 != 0) { 
+    percentage = val2 / val1 * 100;
+}
+
+let percent_selector = params.percent_selector;
+if (params.percent_selector) {
+    this.$el.find(percent_selector).text(percentage.toFixed(2) + '%');
+} else {
+    this.$el.text(percentage.toFixed(2) + '%');    
+}
+ ]]>
+             </field>
+             <field name="scripts_params_schema">
+<![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "percent_type": {
+            "type": "string",
+            "enum": ["two_fields", "filter_states", "two_measure_fields"],
+            "format": "selectize",
+            "default": "two_measure_fields"
+        },
+        "states": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "default": [],
+            "options": {
+                "dependencies": {
+                    "percent_type": "filter_states"
+                }
+            }
+        },
+        "two_fields": {
+            "type": "object",
+            "properties": {
+                "field1": {
+                    "type": "string"
+                },
+                "field2": {
+                    "type": "string"
+                },
+                "field1_aggregate": {
+                    "type": "string",
+                    "enum": ["sum", "avg", "max", "min"],
+                    "format": "selectize",
+                    "default": "sum"
+                },
+                "field2_aggregate": {
+                    "type": "string",
+                    "enum": ["sum", "avg", "max", "min"],
+                    "format": "selectize",
+                    "default": "sum"
+                }
+            },
+            "options": {
+                "dependencies": {
+                    "percent_type": "two_fields"
+                }
+            }
+        },
+        "two_measure_fields": {
+            "type": "object",
+            "properties": {
+                "measure1_aggregate": {
+                    "type": "string",
+                    "enum": ["sum", "avg", "max", "min"],
+                    "format": "selectize",
+                    "default": "sum"
+                },
+                "measure2_aggregate": {
+                    "type": "string",
+                    "enum": ["sum", "avg", "max", "min"],
+                    "format": "selectize",
+                    "default": "sum"
+                }
+            },
+            "options": {
+                "dependencies": {
+                    "percent_type": "two_measure_fields"
+                }
+            }
+        },
+        "percent_selector": {
+            "type": "string"
+        }
+    }
+}
+]]>
+             </field>
+             <field name="scripts_params">
+ <![CDATA[
+ {
+    "type": "two_measure_feilds",
+    "measure1_aggregate": "sum",
+    "measure2_aggregate": "sum"
+ }
+ ]]>
+             </field>
+         </record>
+ 
+     </data>
+</odoo>

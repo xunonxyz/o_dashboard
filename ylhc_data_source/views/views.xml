@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+    
+        <!-- Form View -->
+        <record id="view_ylhc_data_source_form" model="ir.ui.view">
+            <field name="name">Data Sources</field>
+            <field name="model">ylhc_dashboard.data_source</field>
+            <field name="arch" type="xml">
+                <form string="data_source">
+                    <sheet>
+
+                        <group>
+                            <group>
+                                <field name="data_source_name"/>
+                                <field name="sequence"/>
+                                <field name="data_source_type_id"/>
+                                <field name="data_source_type_name" invisible="1" />
+                                <field name="share" widget="boolean_toggle" />
+
+                                <!-- model -->
+                                <field name="model_id" options="{'no_create': True}"
+                                       invisible="data_source_type_name != 'model'"/>
+                                <field name="model_name" invisible="1"/>
+
+                                <!-- sql -->
+                                <field name="use_external_data_source" invisible="data_source_type_name != 'sql'"/>
+                                <field name="database_connection_id" 
+                                        placeholder="Leave empty to use Odoo database"
+                                        options="{'no_create': True}"
+                                        invisible="not use_external_data_source or data_source_type_name != 'sql'"/>
+                            </group>
+                        </group>
+
+                        <!-- model -->
+                        <div invisible="data_source_type_name != 'model'">
+                            <notebook>
+                                <page string="Group By">
+                                    <field name="group_by_info_ids" nolabel="1"
+                                        context="{'default_data_source_id': id}">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="field_id" 
+                                                domain="[('model_id', '=', parent.model_id)]"
+                                                options="{'no_create': True}"/>
+                                            <field name="field_name"/>
+                                            <field name="field_type"/>
+                                            <field name="show_granularity" invisible="1"/>
+                                            <field name="granularity" invisible="not show_granularity"/>
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <!-- fields -->
+                                <page string="Fields"> 
+                                    <field name="model_field_ids" nolabel="1"
+                                        context="{'default_data_source_id': id}">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="field_id" 
+                                                domain="[('model_id', '=', parent.model_id)]"
+                                                options="{'no_create': True}"/>
+                                            <field name="field_name"/>
+                                            <field name="field_type"/>
+                                            <field name="aggregation"/>
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <!-- order by -->
+                                <page string="Order By"> 
+                                    <field name="order_by_info_ids" nolabel="1"
+                                        context="{'default_data_source_id': id}">
+                                        <list editable="bottom">
+                                            <field name="sequence" widget="handle"/>
+                                            <field name="field_id" 
+                                                domain="[('model_id', '=', parent.model_id)]"
+                                                options="{'no_create': True}"/>
+                                            <field name="field_name"/>
+                                            <field name="order_type"/>
+                                        </list>
+                                    </field>
+                                </page>
+
+                                <!-- domain -->
+                                <page string="Domain"> 
+                                    <field name="domain" widget="domain" 
+                                           options="{'model': 'model_name'}"
+                                           invisible="not model_id"/>
+                                    <!-- limit -->
+                                    <group>
+                                        <field name="context"/>
+                                        <field name="limit" placeholder="0 = No limit"/>
+                                    </group>
+                                </page>
+
+                            </notebook>
+                        </div>
+
+                        <!-- SQL -->
+                        <div invisible="data_source_type_name != 'sql'"> 
+                            <notebook>
+                                <page string="SQL"> 
+                                    <field name="sql" widget="ace" 
+                                           options="{'mode': 'sql'}"
+                                           placeholder="SELECT * FROM table_name WHERE condition"/>
+                                    <div class="alert alert-warning" role="alert">
+                                        <strong>Security Notice:</strong> Only SELECT queries are allowed. 
+                                        Ensure your query does not expose sensitive data.
+                                    </div>
+                                    <div class="alert alert-info" role="alert" invisible="not database_connection_id">
+                                        <strong>External Database:</strong> Query will be executed on 
+                                        <field name="database_connection_id" readonly="1" nolabel="1"/>.
+                                    </div>
+                                </page>
+                            </notebook>
+                        </div>
+
+                        <!-- json -->
+                        <div invisible="data_source_type_name != 'json'"> 
+                            <notebook>
+                                <page string="JSON"> 
+                                    <field name="json_data" widget="ace" 
+                                           options="{'mode': 'json'}"
+                                           placeholder="[{'name': 'John', 'age': 30}, {'name': 'Mike', 'age': 25}]"/>
+                                </page>
+                            </notebook>
+                        </div>
+
+                        <!-- code -->
+                        <div invisible="data_source_type_name != 'code'"> 
+                            <notebook>
+                                <page string="Python"> 
+                                    <field name="python_code" widget="ace" 
+                                           options="{'mode': 'python'}"
+                                           placeholder="# Your Python code here&#10;# Must set 'result' variable&#10;result = []"/>
+                                    <div class="alert alert-info" role="alert">
+                                        <strong>Available variables:</strong>
+                                        <ul>
+                                            <li><code>self</code>: Current data collection record</li>
+                                            <li><code>env</code>: Odoo environment</li>
+                                            <li><code>models</code>: Access to all models</li>
+                                            <li><code>time</code>, <code>datetime</code>, <code>dateutil</code>: Date/time utilities</li>
+                                            <li><code>json</code>: JSON module</li>
+                                        </ul>
+                                        Your code must set a <code>result</code> variable containing the data.
+                                    </div>
+                                </page>
+                            </notebook>
+                        </div>
+
+                        <!-- http -->
+                        <div invisible="data_source_type_name != 'http'"> 
+                            <notebook>
+                                <!-- HTTP Request Configuration -->
+                                <page string="HTTP Configuration" invisible="data_source_type_name != 'http'">
+                                    <group>
+                                        <group>
+                                            <field name="http_url" placeholder="https://api.example.com/data"/>
+                                            <field name="http_method"/>
+                                            <field name="http_timeout"/>
+                                            <field name="http_response_type"/>
+                                            <field name="http_response_path" placeholder="data.items"
+                                                invisible="http_response_type != 'json'"/>
+                                        </group>
+                                        <group>
+                                            <field name="http_auth_type"/>
+                                            <field name="http_auth_username" 
+                                                invisible="http_auth_type != 'basic'"
+                                                password="True"/>
+                                            <field name="http_auth_password" 
+                                                invisible="http_auth_type != 'basic'"
+                                                password="True"/>
+                                            <field name="http_auth_token" 
+                                                invisible="http_auth_type not in ['bearer', 'api_key']"
+                                                password="True"/>
+                                            <field name="http_auth_header_name" 
+                                                invisible="http_auth_type not in ['api_key', 'custom']"/>
+                                            <field name="http_auth_header_value" 
+                                                invisible="http_auth_type != 'custom'"
+                                                password="True"/>
+                                        </group>
+                                    </group>
+                                    <group string="Request Headers">
+                                        <field name="http_headers" widget="ace" 
+                                            options="{'mode': 'json'}"
+                                            placeholder='{"Content-Type": "application/json"}'
+                                            nolabel="1"/>
+                                    </group>
+                                    <group string="Request Parameters">
+                                        <field name="http_params" widget="ace" 
+                                            options="{'mode': 'json'}"
+                                            placeholder='{"page": 1, "limit": 100}'
+                                            nolabel="1"/>
+                                    </group>
+                                    <group string="Request Body" invisible="http_method == 'GET'">
+                                        <field name="http_body" widget="ace" 
+                                            options="{'mode': 'json'}"
+                                            placeholder='{"query": "search term"}'
+                                            nolabel="1"/>
+                                    </group>
+                                    <div class="alert alert-info" role="alert">
+                                        <strong>Authentication Types:</strong>
+                                        <ul>
+                                            <li><strong>None:</strong> No authentication required</li>
+                                            <li><strong>Basic Auth:</strong> Username and password</li>
+                                            <li><strong>Bearer Token:</strong> JWT or OAuth token</li>
+                                            <li><strong>API Key:</strong> API key in header (default: Authorization)</li>
+                                            <li><strong>Custom Header:</strong> Custom header name and value</li>
+                                        </ul>
+                                    </div>
+                                </page>
+                            </notebook>
+                        </div>
+
+                        <field name="description" placeholder="Description of this data_source..."/>
+
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record id="view_ylhc_data_source_tree" model="ir.ui.view">
+            <field name="name">Data Sources</field>
+            <field name="model">ylhc_dashboard.data_source</field>
+            <field name="arch" type="xml">
+                <list string="data_sources" 
+                      default_order="sequence,name"
+                      multi_edit="1">
+                    <field name="sequence" widget="handle"/>
+                    <field name="data_source_name"/>
+                    <field name="data_source_type_name"/>
+                    <field name="description"/>
+                    <field name="is_inner_data_source" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record id="view_ylhc_data_source_search" model="ir.ui.view">
+            <field name="name">ylhc.data_source.search</field>
+            <field name="model">ylhc_dashboard.data_source</field>
+            <field name="arch" type="xml">
+                <search string="Search data_sources">
+                    <field name="name" string="Name" 
+                           filter_domain="[('name', 'ilike', self))]"/>
+                    <field name="model_name"/>
+                    <field name="data_source_type_name"/>
+                    
+                    <separator/>
+                    <filter string="Non-Internal" name="filter_non_internal" domain="[('is_inner_data_source', '=', False)]"/>
+                    <filter string="Active" name="filter_active" domain="[('active', '=', True)]"/>
+                    <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                    
+                    <separator/>
+                    <filter string="Model Source" name="filter_model" domain="[('data_source_type_name', '=', 'model')]"/>
+                    <filter string="SQL Source" name="filter_sql" domain="[('data_source_type_name', '=', 'sql')]"/>
+                    <filter string="JSON Source" name="filter_json" domain="[('data_source_type_name', '=', 'json')]"/>
+                    <filter string="Code Source" name="filter_code" domain="[('data_source_type_name', '=', 'code')]"/>
+                    <filter string="HTTP Source" name="filter_http" domain="[('data_source_type_name', '=', 'http')]"/>
+                    
+                    <separator/>
+                    
+                    <group expand="0" string="Group By">
+                        <filter string="Source Type" name="group_source_type" 
+                                context="{'group_by': 'data_source_type_name'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_ylhc_data_source" model="ir.actions.act_window">
+            <field name="name">Data Sources</field>
+            <field name="res_model">ylhc_dashboard.data_source</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_filter_non_internal': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first data_source
+                </p>
+                <p>
+                    data_sources allow you to gather data from multiple sources:
+                </p>
+                <ul>
+                    <li>Odoo Models - Query data from any Odoo model</li>
+                    <li>SQL Queries - Execute custom SQL queries (supports external databases)</li>
+                    <li>JSON Data - Use static JSON data</li>
+                    <li>Python Code - Execute custom Python code</li>
+                    <li>HTTP Request - Fetch data from HTTP APIs (with authentication support)</li>
+                </ul>
+            </field>
+        </record>
+
+        <!-- Menu -->
+        <menuitem id="menu_ylhc_data_source_root"
+                  name="Data Sources"
+                  sequence="10"
+                  groups="ylhc_data_source.group_data_source_user"/>
+        
+        <menuitem id="menu_ylhc_data_source"
+                  name="Sources"
+                  parent="menu_ylhc_data_source_root"
+                  action="action_ylhc_data_source"
+                  sequence="10"/>
+
+    </data>
+</odoo>

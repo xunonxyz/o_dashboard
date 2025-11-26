@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Text Category -->
+        <record id="ylhc_dashboard_base.text_style_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Text Style</field>
+            <field name="code">text_style</field>
+            <field name="icon">fa-font</field>
+            <field name="color">#9b59b6</field>
+            <field name="sequence">130</field>
+        </record>
+
+        <!-- Font Size Classes -->
+        <record id="ylhc_dashboard_base.text_xs" model="ylhc_dashboard.classes">
+            <field name="name">.text-xs</field>
+            <field name="description">超小字体 (12px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-xs" style="font-size: 12px;">超小字体文本 (12px)</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_sm" model="ylhc_dashboard.classes">
+            <field name="name">.text-sm</field>
+            <field name="description">小字体 (14px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-sm" style="font-size: 14px;">小字体文本 (14px)</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_base" model="ylhc_dashboard.classes">
+            <field name="name">.text-base</field>
+            <field name="description">基础字体 (16px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-base" style="font-size: 16px;">基础字体文本 (16px)</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_lg" model="ylhc_dashboard.classes">
+            <field name="name">.text-lg</field>
+            <field name="description">大字体 (18px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-lg" style="font-size: 18px;">大字体文本 (18px)</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_xl" model="ylhc_dashboard.classes">
+            <field name="name">.text-xl</field>
+            <field name="description">超大字体 (20px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-xl" style="font-size: 20px;">超大字体文本 (20px)</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_2xl" model="ylhc_dashboard.classes">
+            <field name="name">.text-2xl</field>
+            <field name="description">特大字体 (24px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-2xl" style="font-size: 24px;">特大字体文本 (24px)</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_3xl" model="ylhc_dashboard.classes">
+            <field name="name">.text-3xl</field>
+            <field name="description">巨大字体 (30px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-3xl" style="font-size: 30px;">巨大字体文本 (30px)</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <!-- Font Weight Classes -->
+        <record id="ylhc_dashboard_base.font_thin" model="ylhc_dashboard.classes">
+            <field name="name">.font-thin</field>
+            <field name="description">极细字重 (100)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="font-thin" style="font-weight: 100;">极细字重文本</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.font_light" model="ylhc_dashboard.classes">
+            <field name="name">.font-light</field>
+            <field name="description">细字重 (300)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="font-light" style="font-weight: 300;">细字重文本</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.font_normal" model="ylhc_dashboard.classes">
+            <field name="name">.font-normal</field>
+            <field name="description">正常字重 (400)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="font-normal" style="font-weight: 400;">正常字重文本</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.font_medium" model="ylhc_dashboard.classes">
+            <field name="name">.font-medium</field>
+            <field name="description">中等字重 (500)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="font-medium" style="font-weight: 500;">中等字重文本</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.font_semibold" model="ylhc_dashboard.classes">
+            <field name="name">.font-semibold</field>
+            <field name="description">半粗字重 (600)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="font-semibold" style="font-weight: 600;">半粗字重文本</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.font_bold" model="ylhc_dashboard.classes">
+            <field name="name">.font-bold</field>
+            <field name="description">粗字重 (700)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="font-bold" style="font-weight: 700;">粗字重文本</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.font_extrabold" model="ylhc_dashboard.classes">
+            <field name="name">.font-extrabold</field>
+            <field name="description">超粗字重 (800)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="font-extrabold" style="font-weight: 800;">超粗字重文本</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <!-- Text Alignment Classes -->
+        <record id="ylhc_dashboard_base.text_left" model="ylhc_dashboard.classes">
+            <field name="name">.text-left</field>
+            <field name="description">左对齐文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="text-left" style="text-align: left; border: 1px solid #bdc3c7; padding: 10px;">
+                        左对齐文本内容
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_center" model="ylhc_dashboard.classes">
+            <field name="name">.text-center</field>
+            <field name="description">居中对齐文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="text-center" style="text-align: center; border: 1px solid #bdc3c7; padding: 10px;">
+                        居中对齐文本内容
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_right" model="ylhc_dashboard.classes">
+            <field name="name">.text-right</field>
+            <field name="description">右对齐文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="text-right" style="text-align: right; border: 1px solid #bdc3c7; padding: 10px;">
+                        右对齐文本内容
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_justify" model="ylhc_dashboard.classes">
+            <field name="name">.text-justify</field>
+            <field name="description">两端对齐文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="text-justify" style="text-align: justify; border: 1px solid #bdc3c7; padding: 10px; width: 200px;">
+                        两端对齐文本内容，会自动调整单词间距来填满整行。
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <!-- Text Color Classes -->
+        <record id="ylhc_dashboard_base.text_primary" model="ylhc_dashboard.classes">
+            <field name="name">.text-primary</field>
+            <field name="description">主色文本 (蓝色)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-primary" style="color: #3498db;">主色文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_secondary" model="ylhc_dashboard.classes">
+            <field name="name">.text-secondary</field>
+            <field name="description">次要色文本 (灰色)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-secondary" style="color: #6c757d;">次要色文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_success" model="ylhc_dashboard.classes">
+            <field name="name">.text-success</field>
+            <field name="description">成功色文本 (绿色)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-success" style="color: #27ae60;">成功色文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_danger" model="ylhc_dashboard.classes">
+            <field name="name">.text-danger</field>
+            <field name="description">危险色文本 (红色)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-danger" style="color: #e74c3c;">危险色文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_warning" model="ylhc_dashboard.classes">
+            <field name="name">.text-warning</field>
+            <field name="description">警告色文本 (橙色)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-warning" style="color: #f39c12;">警告色文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_info" model="ylhc_dashboard.classes">
+            <field name="name">.text-info</field>
+            <field name="description">信息色文本 (青色)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-info" style="color: #17a2b8;">信息色文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_muted" model="ylhc_dashboard.classes">
+            <field name="name">.text-muted</field>
+            <field name="description">弱化文本 (浅灰色)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-muted" style="color: #95a5a6;">弱化文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_white" model="ylhc_dashboard.classes">
+            <field name="name">.text-white</field>
+            <field name="description">白色文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #2c3e50; padding: 20px;">
+                    <span class="text-white" style="color: white;">白色文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_dark" model="ylhc_dashboard.classes">
+            <field name="name">.text-dark</field>
+            <field name="description">深色文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-dark" style="color: #2c3e50;">深色文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <!-- Text Decoration Classes -->
+        <record id="ylhc_dashboard_base.text_underline" model="ylhc_dashboard.classes">
+            <field name="name">.text-underline</field>
+            <field name="description">下划线文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-underline" style="text-decoration: underline;">下划线文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_line_through" model="ylhc_dashboard.classes">
+            <field name="name">.text-line-through</field>
+            <field name="description">删除线文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-line-through" style="text-decoration: line-through;">删除线文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_no_underline" model="ylhc_dashboard.classes">
+            <field name="name">.text-no-underline</field>
+            <field name="description">无装饰文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-no-underline" style="text-decoration: none;">无装饰文本内容</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <!-- Text Transform Classes -->
+        <record id="ylhc_dashboard_base.text_uppercase" model="ylhc_dashboard.classes">
+            <field name="name">.text-uppercase</field>
+            <field name="description">大写文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-uppercase" style="text-transform: uppercase;">uppercase text content</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_lowercase" model="ylhc_dashboard.classes">
+            <field name="name">.text-lowercase</field>
+            <field name="description">小写文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-lowercase" style="text-transform: lowercase;">LOWERCASE TEXT CONTENT</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_capitalize" model="ylhc_dashboard.classes">
+            <field name="name">.text-capitalize</field>
+            <field name="description">首字母大写文本</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <span class="text-capitalize" style="text-transform: capitalize;">capitalize text content</span>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <!-- Line Height Classes -->
+        <record id="ylhc_dashboard_base.leading_none" model="ylhc_dashboard.classes">
+            <field name="name">.leading-none</field>
+            <field name="description">无行高 (1)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="leading-none" style="line-height: 1; border: 1px solid #bdc3c7; padding: 10px; width: 200px;">
+                        无行高文本内容，行与行之间没有额外间距。
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.leading_tight" model="ylhc_dashboard.classes">
+            <field name="name">.leading-tight</field>
+            <field name="description">紧密行高 (1.25)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="leading-tight" style="line-height: 1.25; border: 1px solid #bdc3c7; padding: 10px; width: 200px;">
+                        紧密行高文本内容，行与行之间有较小间距。
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.leading_normal" model="ylhc_dashboard.classes">
+            <field name="name">.leading-normal</field>
+            <field name="description">正常行高 (1.5)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="leading-normal" style="line-height: 1.5; border: 1px solid #bdc3c7; padding: 10px; width: 200px;">
+                        正常行高文本内容，行与行之间有标准间距。
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.leading_relaxed" model="ylhc_dashboard.classes">
+            <field name="name">.leading-relaxed</field>
+            <field name="description">宽松行高 (1.75)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="leading-relaxed" style="line-height: 1.75; border: 1px solid #bdc3c7; padding: 10px; width: 200px;">
+                        宽松行高文本内容，行与行之间有较大间距。
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <!-- Text Overflow Classes -->
+        <record id="ylhc_dashboard_base.text_truncate" model="ylhc_dashboard.classes">
+            <field name="name">.text-truncate</field>
+            <field name="description">文本截断，超出显示省略号</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="text-truncate" style="width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid #bdc3c7; padding: 10px;">
+                        这是一段很长的文本内容，会被截断
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_nowrap" model="ylhc_dashboard.classes">
+            <field name="name">.text-nowrap</field>
+            <field name="description">文本不换行</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="text-nowrap" style="width: 150px; white-space: nowrap; border: 1px solid #bdc3c7; padding: 10px; overflow: hidden;">
+                        这是不换行的文本内容
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.text_break" model="ylhc_dashboard.classes">
+            <field name="name">.text-break</field>
+            <field name="description">文本强制换行</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="text-break" style="width: 150px; word-break: break-all; border: 1px solid #bdc3c7; padding: 10px;">
+                        verylongwordthatwillbebrokenintomultiplelines
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.text_style_class_category"/>
+        </record>
+
+    </data>
+</odoo>

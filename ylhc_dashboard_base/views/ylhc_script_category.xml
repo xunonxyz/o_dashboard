@@ -1,0 +1,141 @@
+<odoo>
+    <data>
+        
+        <!-- Kanban View -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.script_category_kanban">
+            <field name="name">Script Category Kanban</field>
+            <field name="model">ylhc_dashboard.script_category</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="preview_svg"/>
+                    <field name="description"/>
+                    <field name="system"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="o_kanban_image">
+                                    <t t-if="record.preview_svg.raw_value">
+                                        <widget name="template_widget" options="{'template': 'ylhc_dashboard_base.preview_svg'}"/>
+                                    </t>
+                                </div>
+                                <div class="o_kanban_details">
+                                    <div class="o_kanban_details_wrapper">
+                                        <div class="o_kanban_record_title">
+                                            <strong><field name="name"/></strong>
+                                        </div>
+                                        <div class="o_kanban_record_subtitle">
+                                            <span class="badge text-bg-secondary"><field name="code"/></span>
+                                            <t t-if="record.system.raw_value">
+                                                <span class="badge text-bg-info ms-1">System</span>
+                                            </t>
+                                        </div>
+                                        <div class="o_kanban_record_body mt-2">
+                                            <field name="description" widget="text" class="text-muted small"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- List View -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.script_category_list">
+            <field name="name">Script Category List</field>
+            <field name="model">ylhc_dashboard.script_category</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name" string="Name"/>
+                    <field name="code" string="Code"/>
+                    <field name="preview_svg" string="Preview" widget="template_widget" options="{'template': 'ylhc_dashboard.preview_svg', 'name': 'preview_svg'}"/>
+                    <field name="system" string="System Category"/>
+                    <field name="active" string="Active"/>
+                </list>
+            </field>
+        </record>
+        
+        <!-- Form View -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.script_category_form">
+            <field name="name">Script Category Form</field>
+            <field name="model">ylhc_dashboard.script_category</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <widget name="web_ribbon" title="System" bg_color="bg-info" 
+                                invisible="not system"/>
+                        
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="Script Category Name" required="1"/></h1>
+                        </div>
+                        
+                        <group>
+                            <group>
+                                <field name="code" required="1"/>
+                                <field name="active"/>
+                                <field name="system" groups="base.group_system"/>
+                            </group>
+                            <group>
+                                <field name="preview" widget="image"/>
+                                <field name="preview_svg" widget="template_widget" options="{'template': 'ylhc_dashboard.preview_svg', 'name': 'preview_svg'}"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Description" name="description">
+                                <field name="description" placeholder="Add description for this script category..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Search View -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.script_category_search">
+            <field name="name">Script Category Search</field>
+            <field name="model">ylhc_dashboard.script_category</field>
+            <field name="arch" type="xml">
+                <search string="Script Categories">
+                    <field name="name" string="Name"/>
+                    <field name="code" string="Code"/>
+                    <field name="description"/>
+                    
+                    <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Inactive" name="inactive" domain="[('active', '=', False)]"/>
+                    <separator/>
+                    <filter string="System" name="system" domain="[('system', '=', True)]"/>
+                    <filter string="Custom" name="custom" domain="[('system', '=', False)]"/>
+                    
+                    <group expand="0" string="Group By">
+                        <filter string="System/Custom" name="group_system" context="{'group_by': 'system'}"/>
+                        <filter string="Active Status" name="group_active" context="{'group_by': 'active'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Window -->
+        <record model="ir.actions.act_window" id="ylhc_dashboard_base.script_category_act_window">
+            <field name="name">Script Categories</field>
+            <field name="res_model">ylhc_dashboard.script_category</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first script category!
+                </p>
+                <p>
+                    Script categories define different types of scripts that can be used in dashboards.
+                    Each category can have its own preview, code identifier, and description.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

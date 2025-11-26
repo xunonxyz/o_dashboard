@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="ylhc_dashboard.preview_auto_complete">
+    <span class="d-flex align-items-center">
+        <img width="100" t-if="option.value" class="rounded me-1"
+             t-attf-src="/web/image/{{option.resModel}}/{{option.value}}/preview" />
+        <t t-esc="option.label" />
+    </span>
+</t>
+
+<t t-name="ylhc_dashboard.preview_url_auto_complete">
+    <span class="d-flex flex-column align-items-center p-1">
+        <img t-if="option.value" width="100" class="rounded me-1 dashboard_preview_image"
+             t-attf-src="{{option.preview_url}}" />
+        <t t-esc="option.label" />
+    </span>
+</t>
+
+</templates>

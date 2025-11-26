@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="ylhc_dashboard.scroll_table" model="ylhc_dashboard.block">
+            <field name="name">Scroll Table</field>
+			<field name="category_id" ref="ylhc_dashboard_base.block_category_custom_list"/>
+            <field name="default_data_source_type_id" ref="ylhc_dashboard_base.data_source_json"/> 
+            <field name="has_template" eval="True" />  
+
+            <!-- template -->
+            <field name="template">
+                <![CDATA[
+<div class="table-container">
+    <div class="table-header">
+        <t t-foreach="fields" t-as="field" t-key="field.id" t-attf-class="col{{field_index}}">
+            <div class="header-cell"><t t-esc="field.title" /></div>
+        </t>
+    </div>
+    <div class="table-body marquee" direction="${direction}" smooth_edges="${smooth_edges}" pause_on_hover="${pause_on_hover}">
+        <div class="table-body-content">
+            <t t-foreach="records" t-as="record" t-key="record.id">
+                <div class="table-row">
+                    <t t-foreach="fields" t-as="field" t-key="field.field">
+                        <div class="body-cell"><t t-esc="record[field.field]"/></div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </div>
+</div>
+]]>
+            </field>
+
+            <field name="template_params_schema">
+<![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "direction": {
+            "type": "string",
+            "enum": ["up", "down"],
+            "default": "up"
+        },
+        "speed": {
+            "type": "number",
+            "default": 10000
+        },
+        "smooth_edges": {
+            "type": "boolean",
+            "default": false
+        },
+        "pause_on_hover": {
+            "type": "boolean",
+            "default": true
+        }
+    }
+}
+]]>
+            </field>
+            <field name="template_params">
+<![CDATA[
+{
+    "direction": "up",
+    "speed": 10000,
+    "smooth_edges": false,
+    "pause_on_hover": true
+}
+]]>
+            </field>
+
+            <field name="has_demo_template" eval="True" />
+            <field name="demo_template">
+                <![CDATA[
+<div class="table-container">
+    <div class="table-header">
+        <div class="header-cell">姓名</div>
+        <div class="header-cell">年龄</div>
+        <div class="header-cell">部门</div>
+        <div class="header-cell">职位描述</div>
+    </div>
+    <div class="table-body">
+        <div class="table-body-content" direction="${direction}" smooth_edges="${smooth_edges}" pause_on_hover="${pause_on_hover}">
+            <!-- 第一份数据 -->
+            <div class="table-row">
+                <div class="body-cell">张三</div>
+                <div class="body-cell">28</div>
+                <div class="body-cell">技术部</div>
+                <div class="body-cell">负责前端开发工作，熟练掌握React、Vue等框架</div>
+            </div>
+            <div class="table-row">
+                <div class="body-cell">李四</div>
+                <div class="body-cell">32</div>
+                <div class="body-cell">产品部</div>
+                <div class="body-cell">产品规划与需求分析，具有丰富的项目管理经验</div>
+            </div>
+            <div class="table-row">
+                <div class="body-cell">王五</div>
+                <div class="body-cell">26</div>
+                <div class="body-cell">设计部</div>
+                <div class="body-cell">UI/UX设计师，擅长用户体验设计和界面优化</div>
+            </div>
+            <div class="table-row">
+                <div class="body-cell">赵六</div>
+                <div class="body-cell">30</div>
+                <div class="body-cell">运营部</div>
+                <div class="body-cell">负责用户运营和活动策划，提升用户活跃度</div>
+            </div>
+            <div class="table-row">
+                <div class="body-cell">钱七</div>
+                <div class="body-cell">29</div>
+                <div class="body-cell">技术部</div>
+                <div class="body-cell">后端开发工程师，熟悉Java、Python等技术栈</div>
+            </div>
+            
+            <div class="table-row">
+                <div class="body-cell">张三</div>
+                <div class="body-cell">28</div>
+                <div class="body-cell">技术部</div>
+                <div class="body-cell">负责前端开发工作，熟练掌握React、Vue等框架</div>
+            </div>
+            <div class="table-row">
+                <div class="body-cell">李四</div>
+                <div class="body-cell">32</div>
+                <div class="body-cell">产品部</div>
+                <div class="body-cell">产品规划与需求分析，具有丰富的项目管理经验</div>
+            </div>
+            <div class="table-row">
+                <div class="body-cell">王五</div>
+                <div class="body-cell">26</div>
+                <div class="body-cell">设计部</div>
+                <div class="body-cell">UI/UX设计师，擅长用户体验设计和界面优化</div>
+            </div>
+            <div class="table-row">
+                <div class="body-cell">赵六</div>
+                <div class="body-cell">30</div>
+                <div class="body-cell">运营部</div>
+                <div class="body-cell">负责用户运营和活动策划，提升用户活跃度</div>
+            </div>
+            <div class="table-row">
+                <div class="body-cell">钱七</div>
+                <div class="body-cell">29</div>
+                <div class="body-cell">技术部</div>
+                <div class="body-cell">后端开发工程师，熟悉Java、Python等技术栈</div>
+            </div>
+        </div>
+    </div>
+</div>
+                ]]>
+            </field>
+
+            <!-- styles_params -->
+            <field name="styles_params_schema">
+<![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "header_bg_color": {
+            "type": "string",
+            "title": "表头背景色",
+            "format": "color",
+            "default": "#4a90e2"
+        },
+        "header_text_color": {
+            "type": "string",
+            "title": "表头文字颜色",
+            "format": "color",
+            "default": "#ffffff"
+        },
+        "odd_row_bg_color": {
+            "type": "string",
+            "title": "奇数行背景色",
+            "format": "color",
+            "default": "#fafafa"
+        },
+        "even_row_bg_color": {
+            "type": "string",
+            "title": "偶数行背景色",
+            "format": "color",
+            "default": "#ffffff"
+        },
+        "text_color": {
+            "type": "string",
+            "title": "文字颜色",
+            "format": "color",
+            "default": "#333333"
+        },
+        "border_color": {
+            "type": "string",
+            "title": "外边框颜色",
+            "format": "color",
+            "default": "#dddddd"
+        },
+        "border_width": {
+            "type": "number",
+            "title": "外边框宽度 (px)",
+            "default": 1,
+            "minimum": 0,
+            "maximum": 5
+        },
+        "cell_border_color": {
+            "type": "string",
+            "title": "单元格边框颜色",
+            "format": "color",
+            "default": "#f0f0f0"
+        },
+        "cell_border_width": {
+            "type": "number",
+            "title": "单元格边框宽度 (px)",
+            "default": 1,
+            "minimum": 0,
+            "maximum": 3
+        },
+        "header_border_color": {
+            "type": "string",
+            "title": "表头边框颜色",
+            "format": "color",
+            "default": "#e1e5e9"
+        },
+        "row_border_color": {
+            "type": "string",
+            "title": "行边框颜色",
+            "format": "color",
+            "default": "#f0f0f0"
+        },
+        "row_border_width": {
+            "type": "number",
+            "title": "行边框宽度 (px)",
+            "default": 1,
+            "minimum": 0,
+            "maximum": 3
+        },
+        "row_height": {
+            "type": "number",
+            "title": "行高 (px)",
+            "default": 45,
+            "minimum": 30,
+            "maximum": 100
+        },
+        "header_height": {
+            "type": "number",
+            "title": "表头高度 (px)",
+            "default": 45,
+            "minimum": 30,
+            "maximum": 100
+        },
+        "font_size": {
+            "type": "number",
+            "title": "字体大小 (px)",
+            "default": 14,
+            "minimum": 10,
+            "maximum": 24
+        },
+        "header_font_size": {
+            "type": "number",
+            "title": "表头字体大小 (px)",
+            "default": 14,
+            "minimum": 10,
+            "maximum": 24
+        },
+        "border_radius": {
+            "type": "number",
+            "title": "圆角大小 (px)",
+            "default": 8,
+            "minimum": 0,
+            "maximum": 20
+        },
+        "show_shadow": {
+            "type": "boolean",
+            "title": "显示阴影",
+            "default": false
+        },
+        "col1_width": {
+            "type": "string",
+            "title": "第1列宽度",
+            "default": "150px",
+            "description": "支持px或%, 例如: 150px 或 20%"
+        },
+        "col2_width": {
+            "type": "string",
+            "title": "第2列宽度",
+            "default": "100px",
+            "description": "支持px或%, 例如: 100px 或 15%"
+        },
+        "col3_width": {
+            "type": "string",
+            "title": "第3列宽度",
+            "default": "120px",
+            "description": "支持px或%, 例如: 120px 或 18%"
+        },
+        "col4_width": {
+            "type": "string",
+            "title": "第4列宽度",
+            "default": "120px",
+            "description": "支持px或%, 例如: 120px 或 18%"
+        },
+        "col5_width": {
+            "type": "string",
+            "title": "第5列宽度",
+            "default": "120px",
+            "description": "支持px或%, 例如: 120px 或 18%"
+        },
+        "col6_width": {
+            "type": "string",
+            "title": "第6列宽度",
+            "default": "120px",
+            "description": "支持px或%, 例如: 120px 或 18%"
+        },
+        "col7_width": {
+            "type": "string",
+            "title": "第7列宽度",
+            "default": "120px",
+            "description": "支持px或%, 例如: 120px 或 18%"
+        },
+        "col8_width": {
+            "type": "string",
+            "title": "第8列宽度",
+            "default": "120px",
+            "description": "支持px或%, 例如: 120px 或 18%"
+        },
+        "col9_width": {
+            "type": "string",
+            "title": "第9列宽度",
+            "default": "120px",
+            "description": "支持px或%, 例如: 120px 或 18%"
+        },
+        "col10_width": {
+            "type": "string",
+            "title": "第10列宽度",
+            "default": "120px",
+            "description": "支持px或%, 例如: 120px 或 18%"
+        },
+        "cell_padding": {
+            "type": "string",
+            "title": "单元格内边距",
+            "default": "12px 16px",
+            "description": "格式: 上下 左右, 例如: 12px 16px"
+        }
+    }
+}
+]]>
+            </field>
+            <field name="styles_params">
+<![CDATA[
+{
+    "header_bg_color": "#4a90e2",
+    "header_text_color": "#ffffff",
+    "odd_row_bg_color": "#fafafa",
+    "even_row_bg_color": "#ffffff",
+    "text_color": "#333333",
+    "border_color": "#dddddd",
+    "border_width": 1,
+    "cell_border_color": "#f0f0f0",
+    "cell_border_width": 1,
+    "header_border_color": "#e1e5e9",
+    "row_border_color": "#f0f0f0",
+    "row_border_width": 1,
+    "row_height": 45,
+    "header_height": 45,
+    "font_size": 14,
+    "header_font_size": 14,
+    "border_radius": 8,
+    "show_shadow": false,
+    "col1_width": "150px",
+    "col2_width": "100px",
+    "col3_width": "120px",
+    "col4_width": "120px",
+    "col5_width": "120px",
+    "col6_width": "120px",
+    "col7_width": "120px",
+    "col8_width": "120px",
+    "col9_width": "120px",
+    "col10_width": "120px",
+    "cell_padding": "12px 16px"
+}
+]]>
+            </field>
+            
+            <!-- styles -->
+            <field name="styles">
+                <![CDATA[
+.table-container {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    border: ${border_width}px solid ${border_color};
+    border-radius: ${border_radius}px;
+    background: white;
+    ${show_shadow ? 'box-shadow: 0 2px 8px rgba(0,0,0,0.1);' : ''}
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.table-header {
+    background-color: ${header_bg_color};
+    color: ${header_text_color};
+    flex-shrink: 0;
+    display: flex;
+    height: ${header_height}px;
+}
+
+.table-body {
+    flex: 1 1 auto;
+    overflow: hidden;
+    position: relative;
+    min-height: 0;
+}
+
+.table-body-content {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* 表头单元格 - 每列单独设置宽度 */
+.header-cell {
+    padding: ${cell_padding};
+    font-weight: bold;
+    background-color: ${header_bg_color};
+    color: ${header_text_color};
+    border-right: ${cell_border_width}px solid ${header_border_color};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    font-size: ${header_font_size}px;
+    overflow: hidden;
+}
+
+/* 第1列：固定宽度 */
+.header-cell:nth-child(1) { width: ${col1_width}; }
+/* 第2列：固定宽度 */
+.header-cell:nth-child(2) { width: ${col2_width}; }
+/* 第3列：固定宽度 */
+.header-cell:nth-child(3) { width: ${col3_width}; }
+/* 第4列：固定宽度 */
+.header-cell:nth-child(4) { width: ${col4_width}; }
+/* 第5列：固定宽度 */
+.header-cell:nth-child(5) { width: ${col5_width}; }
+/* 第6列：固定宽度 */
+.header-cell:nth-child(6) { width: ${col6_width}; }
+/* 第7列：固定宽度 */
+.header-cell:nth-child(7) { width: ${col7_width}; }
+/* 第8列：固定宽度 */
+.header-cell:nth-child(8) { width: ${col8_width}; }
+/* 第9列：固定宽度 */
+.header-cell:nth-child(9) { width: ${col9_width}; }
+/* 第10列：固定宽度 */
+.header-cell:nth-child(10) { width: ${col10_width}; }
+/* 最后一列：自动占据剩余空间 */
+.header-cell:last-child { flex: 1; border-right: none; }
+
+/* 表体行 */
+.table-row {
+    display: flex;
+    height: ${row_height}px;
+    flex-shrink: 0;
+    border-bottom: ${row_border_width}px solid ${row_border_color};
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+/* 表体单元格 - 与表头对应 */
+.body-cell {
+    padding: ${cell_padding};
+    border-right: ${cell_border_width}px solid ${cell_border_color};
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: ${font_size}px;
+    color: ${text_color};
+    box-sizing: border-box;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+/* 第1列：固定宽度 */
+.body-cell:nth-child(1) { width: ${col1_width}; }
+/* 第2列：固定宽度 */
+.body-cell:nth-child(2) { width: ${col2_width}; }
+/* 第3列：固定宽度 */
+.body-cell:nth-child(3) { width: ${col3_width}; }
+/* 第4列：固定宽度 */
+.body-cell:nth-child(4) { width: ${col4_width}; }
+/* 第5列：固定宽度 */
+.body-cell:nth-child(5) { width: ${col5_width}; }
+/* 第6列：固定宽度 */
+.body-cell:nth-child(6) { width: ${col6_width}; }
+/* 第7列：固定宽度 */
+.body-cell:nth-child(7) { width: ${col7_width}; }
+/* 第8列：固定宽度 */
+.body-cell:nth-child(8) { width: ${col8_width}; }
+/* 第9列：固定宽度 */
+.body-cell:nth-child(9) { width: ${col9_width}; }
+/* 第10列：固定宽度 */
+.body-cell:nth-child(10) { width: ${col10_width}; }
+/* 最后一列：自动占据剩余空间 */
+.body-cell:last-child { flex: 1; border-right: none; }
+
+/* 行背景色交替 */
+.table-row:nth-child(odd) .body-cell {
+    background-color: ${odd_row_bg_color};
+}
+
+.table-row:nth-child(even) .body-cell {
+    background-color: ${even_row_bg_color};
+}
+
+/* 隐藏滚动条 */
+.table-body::-webkit-scrollbar {
+    display: none;
+}
+
+.table-body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* 表格标题 */
+.table-title {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 24px;
+    color: #333;
+    font-weight: bold;
+}
+]]>
+            </field>
+            <!-- scripts -->
+            <field name="scripts">
+                <![CDATA[
+let config = this.get_config();
+let data_source = config.get_data_source(0);
+let fields = data_source.get_fields();
+let records = data_source.get_records();
+this.set_template_data({
+    fields: fields,
+    records: records
+});
+this.render_template();
+]]>
+            </field>
+
+            <field name="default_code">
+                <![CDATA[
+# use the result var to get the data
+# write your code here, and assign your data to result
+result = []
+                ]]>
+            </field>
+            <!-- default json -->
+            <field name="default_json">
+                <![CDATA[
+[
+    {
+        "id": 1,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 2,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 3,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 4,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 5,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 6,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 7,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 8,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 9,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 10,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 11,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 12,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    },
+    {
+        "id": 13,
+        "name": "Mivy App",
+        "author": "Mivy",
+        "price": 32.400,
+        "increase": true,
+        "status": "In Progress"
+    }
+]
+]]>
+            </field>
+        </record>
+
+    </data>
+</odoo>

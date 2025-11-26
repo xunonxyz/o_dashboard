@@ -1,0 +1,38 @@
+
+.container-fluid,
+.container {
+    min-height: 3rem;
+    .row {
+        min-height: 2.5rem;
+
+        &:not(:first-child) {
+            margin-top: 4px;
+        }
+    }
+}
+
+.card {
+    min-height: 80px;
+    margin: 10px;
+    padding: 5px;
+
+    position: relative;
+    min-width: 0;
+    word-wrap: break-word;
+    background-color: #fff;
+    background-clip: border-box;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0.25rem;
+
+    -webkit-transition: all 0.3s ease;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    border-radius: 15px;
+    -webkit-box-shadow: 0px 4px 30px #5f5ee712;
+    box-shadow: 0px 4px 30px #5f5ee712;
+
+    .ylhc_chart {
+        height: 100%;
+        flex: 1 1 auto;
+    }
+}

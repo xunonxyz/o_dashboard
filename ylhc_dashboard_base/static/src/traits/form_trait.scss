@@ -1,0 +1,117 @@
+// Form trait styles
+.form_trait {
+    background-color: #444444 !important;
+
+    // Form sheet reset
+    .o_form_sheet_bg {
+        overflow: hidden !important;
+        padding: 0px;
+        margin: 0px;
+
+        .o_form_sheet {
+            padding: 0px;
+            margin: 0px;
+            background: transparent;
+            border: none !important;
+
+            .o_form_sheet_content {
+                padding: 0px;
+                margin: 0px;
+            }
+        }
+    }
+
+    // Form view
+    .o_form_view {
+        width: 100%;
+        background: transparent;
+
+        select option {
+            background-color: #000;
+            color: #ecf0f1;
+            padding: 10px;
+        }
+    }
+
+    // JSON config
+    .json_config .btn-group {
+        display: none !important;
+    }
+
+    // Content area
+    .o_content {
+        padding: 10px;
+
+        .o_wrap_label {
+            color: #fff !important;
+        }
+
+        .o_wrap_input {
+            background-color: #00000033;
+        }
+    }
+
+    // JSON Editor container
+    .je-object__container {
+        background: transparent !important;
+        color: #fff;
+
+        .card-title {
+            color: #fff;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+        }
+
+        .card-body {
+            background: transparent !important;
+            color: #fff;
+            border: none !important;
+            box-shadow: none !important;
+            margin: 0px;
+            padding: 0px;
+            margin-bottom: 0px !important;
+
+            .form-control {
+                background-color: #363636;
+
+                &:focus {
+                    color: #fff;
+                }
+            }
+        }
+
+        .je-object__controls {
+            display: none !important;
+        }
+
+        .je-object__title {
+            display: block !important;
+
+            button {
+                background: transparent;
+                color: white;
+                border: none;
+            }
+        }
+
+        .level-1 {
+            display: none !important;
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+
+            label {
+                margin-right: 5px;
+                width: 120px;
+                text-align: right;
+            }
+        }
+    }
+
+    // Hide description fields
+    [id$='-description'] {
+        display: none !important;
+    }
+}

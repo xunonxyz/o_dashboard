@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- model -->
+        <record id="ylhc_dashboard_base.data_source_model" model="ylhc_dashboard.data_source_type">
+            <field name="name">Model</field>
+            <field name="system">True</field>
+            <field name="code">model</field>
+        </record>
+
+        <!-- method -->
+        <record id="ylhc_dashboard_base.data_source_method" model="ylhc_dashboard.data_source_type">
+            <field name="name">Method</field>
+            <field name="system">True</field>
+            <field name="code">method</field>
+        </record>
+
+        <!-- sql -->
+        <record id="ylhc_dashboard_base.data_source_sql" model="ylhc_dashboard.data_source_type">
+            <field name="name">SQL</field>
+            <field name="system">True</field>
+            <field name="code">sql</field>
+        </record>
+
+        <!-- http -->
+        <record id="ylhc_dashboard_base.data_source_http" model="ylhc_dashboard.data_source_type">
+            <field name="name">HTTP</field>
+            <field name="system">True</field>
+            <field name="code">http</field>
+        </record>
+
+        <!-- json -->
+        <record id="ylhc_dashboard_base.data_source_json" model="ylhc_dashboard.data_source_type">
+            <field name="name">JSON</field>
+            <field name="system">True</field>
+            <field name="code">json</field>
+        </record>
+
+        <!-- code -->
+        <record id="ylhc_dashboard_base.data_source_code" model="ylhc_dashboard.data_source_type">
+            <field name="name">Code</field>
+            <field name="system">True</field>
+            <field name="code">code</field>
+        </record>
+
+        <!-- none -->
+        <record id="ylhc_dashboard_base.data_source_none" model="ylhc_dashboard.data_source_type">
+            <field name="name">None</field>
+            <field name="system">True</field>
+            <field name="code">none</field>
+        </record>
+        
+    </data>
+</odoo>

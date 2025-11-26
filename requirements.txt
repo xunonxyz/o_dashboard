@@ -1,0 +1,6 @@
+pymysql
+cx_Oracle
+pyodbc
+json5
+pendulum
+python-box

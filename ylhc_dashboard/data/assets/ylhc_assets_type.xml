@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="ylhc_dashboard.assets_type_image"  model="ylhc_dashboard.assets_type">
+            <field name="name">Image</field>
+        </record>
+
+        <record id="ylhc_dashboard.assets_type_title"  model="ylhc_dashboard.assets_type">
+            <field name="name">Title</field>
+        </record>
+
+        <record id="ylhc_dashboard.assets_type_button"  model="ylhc_dashboard.assets_type">
+            <field name="name">Button</field>
+        </record>
+
+        <record id="ylhc_dashboard.assets_type_text"  model="ylhc_dashboard.assets_type">
+            <field name="name">Text</field>
+        </record>
+
+        <record id="ylhc_dashboard.assets_type_border"  model="ylhc_dashboard.assets_type">
+            <field name="name">Border</field>
+        </record>
+
+        <record id="ylhc_dashboard.assets_type_misc"  model="ylhc_dashboard.assets_type">
+            <field name="name">Misc</field>
+        </record>
+
+        <record id="ylhc_dashboard.assets_type_temp"  model="ylhc_dashboard.assets_type">
+            <field name="name">Temp</field>
+        </record>
+
+    </data>
+</odoo>

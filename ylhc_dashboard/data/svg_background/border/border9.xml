@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 10 - BorderBox7 Style -->
+        <record id="svg_background_border_10" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 10</field>
+            <field name="sequence">100</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- 内发光滤镜效果 -->
+        <filter id="innerGlowFilter" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="glow"/>
+            <feFlood flood-color="${colors[0]}" flood-opacity="0.4" result="glowColor"/>
+            <feComposite in="glowColor" in2="glow" operator="in" result="coloredGlow"/>
+            <feMerge>
+                <feMergeNode in="coloredGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- 角装饰渐变 -->
+        <linearGradient id="cornerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${colors[1]}" stop-opacity="1"/>
+            <stop offset="100%" stop-color="${colors[0]}" stop-opacity="0.8"/>
+        </linearGradient>
+    </defs>
+
+    <!-- 背景区域 -->
+    <rect 
+        x="1" y="1" 
+        width="${width - 2}" height="${height - 2}" 
+        fill="${backgroundColor}" 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        filter="url(#innerGlowFilter)"
+    />
+
+    <!-- 四角的较长装饰线条 (stroke-width: 2) -->
+    <!-- 左上角 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="2"
+        fill="none"
+        stroke-linecap="round"
+        points="0,${cornerLength} 0,0 ${cornerLength},0"
+        opacity="0.8"
+    >
+        <animate attributeName="opacity" values="0.8;0.5;0.8" dur="4s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <!-- 右上角 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="2"
+        fill="none"
+        stroke-linecap="round"
+        points="${width - cornerLength},0 ${width},0 ${width},${cornerLength}"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="4s" begin="1s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <!-- 右下角 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="2"
+        fill="none"
+        stroke-linecap="round"
+        points="${width - cornerLength},${height} ${width},${height} ${width},${height - cornerLength}"
+        opacity="0.8"
+    >
+        <animate attributeName="opacity" values="0.8;0.5;0.8" dur="4s" begin="2s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <!-- 左下角 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="2"
+        fill="none"
+        stroke-linecap="round"
+        points="0,${height - cornerLength} 0,${height} ${cornerLength},${height}"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="4s" begin="3s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 四角的较短装饰线条 (stroke-width: 5) -->
+    <!-- 左上角 -->
+    <polyline 
+        stroke="url(#cornerGradient)" 
+        stroke-width="5"
+        fill="none"
+        stroke-linecap="round"
+        points="0,${shortCornerLength} 0,0 ${shortCornerLength},0"
+        opacity="0.9"
+    >
+        <animate attributeName="stroke-width" values="5;7;5" dur="3s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <!-- 右上角 -->
+    <polyline 
+        stroke="url(#cornerGradient)" 
+        stroke-width="5"
+        fill="none"
+        stroke-linecap="round"
+        points="${width - shortCornerLength},0 ${width},0 ${width},${shortCornerLength}"
+        opacity="0.7"
+    >
+        <animate attributeName="stroke-width" values="5;7;5" dur="3s" begin="0.75s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <!-- 右下角 -->
+    <polyline 
+        stroke="url(#cornerGradient)" 
+        stroke-width="5"
+        fill="none"
+        stroke-linecap="round"
+        points="${width - shortCornerLength},${height} ${width},${height} ${width},${height - shortCornerLength}"
+        opacity="0.9"
+    >
+        <animate attributeName="stroke-width" values="5;7;5" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <!-- 左下角 -->
+    <polyline 
+        stroke="url(#cornerGradient)" 
+        stroke-width="5"
+        fill="none"
+        stroke-linecap="round"
+        points="0,${height - shortCornerLength} 0,${height} ${shortCornerLength},${height}"
+        opacity="0.7"
+    >
+        <animate attributeName="stroke-width" values="5;7;5" dur="3s" begin="2.25s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 角落装饰点 -->
+    <circle cx="3" cy="3" r="2" fill="${colors[1]}" opacity="0.6">
+        <animate attributeName="r" values="2;4;2" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0.3;0.6" dur="5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width - 3}" cy="3" r="2" fill="${colors[1]}" opacity="0.8">
+        <animate attributeName="r" values="2;4;2" dur="5s" begin="1.25s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.4;0.8" dur="5s" begin="1.25s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width - 3}" cy="${height - 3}" r="2" fill="${colors[1]}" opacity="0.6">
+        <animate attributeName="r" values="2;4;2" dur="5s" begin="2.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0.3;0.6" dur="5s" begin="2.5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="3" cy="${height - 3}" r="2" fill="${colors[1]}" opacity="0.8">
+        <animate attributeName="r" values="2;4;2" dur="5s" begin="3.75s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.4;0.8" dur="5s" begin="3.75s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 边缘光线装饰 -->
+    <line x1="${cornerLength + 5}" y1="1" x2="${cornerLength + 15}" y2="1" stroke="${colors[1]}" stroke-width="2" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - cornerLength - 15}" y1="1" x2="${width - cornerLength - 5}" y2="1" stroke="${colors[1]}" stroke-width="2" opacity="0.3">
+        <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="1" y1="${cornerLength + 5}" x2="1" y2="${cornerLength + 15}" stroke="${colors[1]}" stroke-width="2" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" begin="1s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 1}" y1="${cornerLength + 5}" x2="${width - 1}" y2="${cornerLength + 15}" stroke="${colors[1]}" stroke-width="2" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="2s" begin="1.5s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- 底部边缘光线装饰 -->
+    <line x1="${cornerLength + 5}" y1="${height - 1}" x2="${cornerLength + 15}" y2="${height - 1}" stroke="${colors[1]}" stroke-width="2" opacity="0.3">
+        <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" begin="1s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - cornerLength - 15}" y1="${height - 1}" x2="${width - cornerLength - 5}" y2="${height - 1}" stroke="${colors[1]}" stroke-width="2" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2s" begin="1.5s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="1" y1="${height - cornerLength - 15}" x2="1" y2="${height - cornerLength - 5}" stroke="${colors[1]}" stroke-width="2" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 1}" y1="${height - cornerLength - 15}" x2="${width - 1}" y2="${height - cornerLength - 5}" stroke="${colors[1]}" stroke-width="2" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- 中心装饰元素 -->
+    <circle cx="${width * 0.5}" cy="${height * 0.5}" r="3" fill="none" stroke="${colors[1]}" stroke-width="1" opacity="0.4">
+        <animate attributeName="r" values="3;6;3" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.4;0.1;0.4" dur="6s" repeatCount="indefinite"/>
+    </circle>
+</svg>
+]]>
+</field>
+            <field name="description">BorderBox7 style with clean corner decorations, inner glow effects and subtle animations</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 400,
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 200,
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for border and corner decorations",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["rgba(128,128,128,0.5)", "rgba(128,128,128,0.8)"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the background",
+      "format": "color",
+      "default": "transparent"
+    },
+    "cornerLength": {
+      "type": "integer",
+      "title": "Long Corner Length",
+      "description": "Length of the longer corner decoration lines in pixels",
+      "default": 25,
+      "minimum": 15,
+      "maximum": 50
+    },
+    "shortCornerLength": {
+      "type": "integer",
+      "title": "Short Corner Length", 
+      "description": "Length of the shorter corner decoration lines in pixels",
+      "default": 10,
+      "minimum": 5,
+      "maximum": 25
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "cornerLength", "shortCornerLength"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 400,
+  "height": 200,
+  "colors": ["rgba(128,128,128,0.5)", "rgba(128,128,128,0.8)"],
+  "backgroundColor": "transparent",
+  "cornerLength": 25,
+  "shortCornerLength": 10
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

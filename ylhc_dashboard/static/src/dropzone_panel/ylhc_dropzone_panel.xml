@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates>
+
+    <t t-name="ylhc_dashboard.assets_dropzone_panel">
+        <div class="o_resource_dropzone_sidebar" t-ref="root">
+            <div class="'h-100 d-flex flex-column justify-content-center align-items-center'" t-ref="dropzone" t-on-click="onDropzoneClick">
+                <div class="o_dropzone_content text-center">
+                    <div class="o_dropzone_icon mb-3">
+                        <i class="fa fa-cloud-upload fa-2x text-muted"></i>
+                    </div>
+                    <div class="o_dropzone_text">
+                        <h6 class="text-muted mb-2">Drag Images</h6>
+                        <p class="text-muted mb-0 small">or click to select</p>
+                    </div>
+                </div>
+                <input type="file" t-ref="fileInput" class="d-none" multiple="true" accept="image/*" t-on-change="onFileInputChange"/>
+            </div>
+
+            <div class="o_resource_list_header">
+                <h6>Recent Uploads</h6>
+            </div>
+
+            <div class="o_resource_dropzone_list">
+                <t t-foreach="state.assets" t-as="asset" t-key="asset.id">
+                    <div class="o_resource_item" 
+                        t-on-click="(event) => this.onResourceClick(asset)">
+                        <div class="o_resource_dropzone_list_item_image">
+                            <img t-att-src="asset.url" class="img-fluid" />
+                        </div>
+                        <div class="o_resource_dropzone_list_item_name">
+                            <span class="text-muted"><t t-esc="asset.name" /></span>
+                        </div>
+                        <div class="o_resource_dropzone_list_item_actions">
+                            <button class="btn btn-sm btn-outline-danger" 
+                                    t-on-click.stop="(event) => this.onDeleteAsset(asset)"
+                                    title="Delete">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+            </div>
+            
+        </div>
+    </t>
+</templates>

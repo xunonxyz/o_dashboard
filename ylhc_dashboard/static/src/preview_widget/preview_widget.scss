@@ -1,0 +1,48 @@
+.config_card {
+
+    .o_widget_preview_widget {
+        width: 100%;
+        height: 100%;
+        .preview_widget {
+            width: 100%;
+            height: 100%;
+            .gjs-frames {
+                width: 100%;
+                height: 100%;
+            }
+
+            .gjs-cv-canvas
+            {
+                width: 100%;
+                height: 100%;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                top: 0;
+            }
+
+            .gjs-off-prv {
+                display: none !important;
+            }
+        }
+    }
+
+    .gjs-editor div[data-gjs-type='wrapper'] {
+        background-color: transparent !important;
+    }
+
+    .gjs-one-bg {
+        background-color: transparent !important;
+    }
+
+    .chart {
+        height: 100%;
+        flex: 1 1 auto;
+    }
+}
+
+.preview_widget {
+    .gjs-cv-canvas-bg {
+        background-color: transparent !important;
+    }
+}

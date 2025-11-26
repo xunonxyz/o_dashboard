@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- radar chart -->
+        <record id="ylhc_dashboard.block_simple_radar_chart" model="ylhc_dashboard.block">
+            <field name="name">Simple Radar Chart</field>
+            <field name="category_id" ref="ylhc_dashboard_base.block_category_radar_chart"/>
+            <field name="preview" type="base64" file="ylhc_dashboard/static/previews/radar_chart/radar_simple.png" />
+            <field name="has_styles">False</field>
+            <field name="has_template">False</field>
+            <field name="has_demo_template">False</field>
+            <field name="supported_result_type_ids" eval="[(6, 0, [ref('ylhc_dashboard_base.result_type_standard')])]"/>
+            <field name="scripts">
+<![CDATA[
+let config = this.get_config()
+let data_source = this.get_data_source(0)
+
+// get measures
+let measures = data_source.get_measures()
+if (measures.length <= 0) {
+    return;
+}
+
+// get categories
+let categories = data_source.get_categories()
+if (categories.length <= 0) {
+    return;
+}
+
+let category = categories[0]
+let category_values = data_source.get_col_values(category)
+
+// build indicators with max values
+let indicators = []
+let records = data_source.get_records()
+let max_values = {}
+
+// calculate max values for each category
+for (let i = 0; i < records.length; i++) {
+    let record = records[i]
+    let category_value = record.get_value(category)
+    
+    for (let j = 0; j < measures.length; j++) {
+        let measure = measures[j]
+        let value = record.get_value(measure)
+        if (!max_values[category_value]) {
+            max_values[category_value] = value
+        } else {
+            max_values[category_value] = Math.max(max_values[category_value], value)
+        }
+    }
+}
+
+// create indicators with calculated max values
+for (let i = 0; i < records.length; i++) {
+    let record = records[i]
+    let category_value = record.get_value(category)
+    indicators.push({
+        name: category_value,
+        max: Math.ceil(max_values[category_value] * 1.2) // add 20% buffer
+    })
+}
+
+// make series with multiple data points
+let series = [{
+    name: config.get_title() || 'Data Series',
+    type: 'radar',
+    data: []
+}]
+
+// group data by measure
+for (let i = 0; i < measures.length; i++) {
+    let measure = measures[i]
+    let measure_values = []
+    
+    for (let j = 0; j < records.length; j++) {
+        let record = records[j]
+        measure_values.push(record.get_value(measure))
+    }
+    
+    series[0].data.push({
+        value: measure_values,
+        name: data_source.get_alias(measure) || measure
+    })
+}
+
+let option = {
+  title: {
+    text: config.get_title() || 'Radar Chart'
+  },
+  legend: {
+    data: measures.map(measure => data_source.get_alias(measure) || measure)
+  },
+  radar: {
+    // shape: 'circle',
+    indicator: indicators
+  },
+  series: series
+};
+
+this.setOption(option)
+]]>
+            </field>
+        </record>
+
+    </data>
+</odoo>

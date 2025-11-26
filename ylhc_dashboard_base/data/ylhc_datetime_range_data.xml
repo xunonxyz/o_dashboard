@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+    
+        <!-- Today -->
+        <record id="datetime_range_today" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Today</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Yesterday -->
+        <record id="datetime_range_yesterday" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Yesterday</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- This Week -->
+        <record id="datetime_range_this_week" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">This Week</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Last Week -->
+        <record id="datetime_range_last_week" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Last Week</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- This Month -->
+        <record id="datetime_range_this_month" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">This Month</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Last Month -->
+        <record id="datetime_range_last_month" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Last Month</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- This Quarter -->
+        <record id="datetime_range_this_quarter" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">This Quarter</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Last Quarter -->
+        <record id="datetime_range_last_quarter" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Last Quarter</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- This Year -->
+        <record id="datetime_range_this_year" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">This Year</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Last Year -->
+        <record id="datetime_range_last_year" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Last Year</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Last 7 Days -->
+        <record id="datetime_range_last_7_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Last 7 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Last 30 Days -->
+        <record id="datetime_range_last_30_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Last 30 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Last 90 Days -->
+        <record id="datetime_range_last_90_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Last 90 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Last 365 Days -->
+        <record id="datetime_range_last_365_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Last 365 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- This 7 Days -->
+        <record id="datetime_range_this_7_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">This 7 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- This 30 Days -->
+        <record id="datetime_range_this_30_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">This 30 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- This 90 Days -->
+        <record id="datetime_range_this_90_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">This 90 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- This 365 Days -->
+        <record id="datetime_range_this_365_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">This 365 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Next Week -->
+        <record id="datetime_range_next_week" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Next Week</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Next Month -->
+        <record id="datetime_range_next_month" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Next Month</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Next Quarter -->
+        <record id="datetime_range_next_quarter" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Next Quarter</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Next Year -->
+        <record id="datetime_range_next_year" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Next Year</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Next 7 Days -->
+        <record id="datetime_range_next_7_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Next 7 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Next 30 Days -->
+        <record id="datetime_range_next_30_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Next 30 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Next 90 Days -->
+        <record id="datetime_range_next_90_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Next 90 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Next 365 Days -->
+        <record id="datetime_range_next_365_days" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Next 365 Days</field>
+            <field name="could_relative">True</field>
+        </record>
+
+        <!-- Custom Range -->
+        <record id="datetime_range_custom_range" model="ylhc_dashboard.datetime_range">
+            <field name="range_type">Custom Range</field>
+            <field name="could_relative">False</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 7 - BorderBox8 Style -->
+        <record id="svg_background_border_7" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 7</field>
+            <field name="sequence">70</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- 定义边框路径 -->
+        <path
+            id="borderPath"
+            d="M 2.5, 2.5 L ${width - 2.5}, 2.5 L ${width - 2.5}, ${height - 2.5} L 2.5, ${height - 2.5} L 2.5, 2.5"
+            fill="transparent"
+        />
+        
+        <!-- 定义径向渐变（用于光点效果） -->
+        <radialGradient
+            id="lightGradient"
+            cx="50%" cy="50%" r="50%"
+        >
+            <stop
+                offset="0%" stop-color="#fff"
+                stop-opacity="1"
+            />
+            <stop
+                offset="100%" stop-color="#fff"
+                stop-opacity="0"
+            />
+        </radialGradient>
+
+        <!-- 定义遮罩（光点运动效果） -->
+        <mask id="lightMask">
+            <circle cx="0" cy="0" r="150" fill="url(#lightGradient)">
+                <animateMotion
+                    dur="${dur}s"
+                    path="M 2.5, 2.5 L ${width - 2.5}, 2.5 L ${width - 2.5}, ${height - 2.5} L 2.5, ${height - 2.5} L 2.5, 2.5"
+                    rotate="auto"
+                    repeatCount="indefinite"
+                />
+            </circle>
+        </mask>
+
+        <!-- 反向遮罩（用于reverse效果） -->
+        <mask id="reverseLightMask">
+            <circle cx="0" cy="0" r="150" fill="url(#lightGradient)">
+                <animateMotion
+                    dur="${dur}s"
+                    path="M 2.5, 2.5 L 2.5, ${height - 2.5} L ${width - 2.5}, ${height - 2.5} L ${width - 2.5}, 2.5 L 2.5, 2.5"
+                    rotate="auto"
+                    repeatCount="indefinite"
+                />
+            </circle>
+        </mask>
+    </defs>
+
+    <!-- 背景区域 -->
+    <polygon 
+        fill="${backgroundColor}" 
+        points="5,5 ${width - 5},5 ${width - 5},${height - 5} 5,${height - 5}"
+    />
+
+    <!-- 基础边框 -->
+    <use
+        stroke="${colors[0]}"
+        stroke-width="1"
+        href="#borderPath"
+    />
+
+    <!-- 动画光点边框（正向） -->
+    <use
+        stroke="${colors[1]}"
+        stroke-width="3"
+        href="#borderPath"
+        mask="url(#lightMask)"
+        opacity="${reverse ? 0 : 1}"
+    >
+        <animate
+            attributeName="stroke-dasharray"
+            from="0,${(width + height - 5) * 2}"
+            to="${(width + height - 5) * 2},0"
+            dur="${dur}s"
+            repeatCount="indefinite"
+        />
+    </use>
+
+    <!-- 动画光点边框（反向） -->
+    <use
+        stroke="${colors[1]}"
+        stroke-width="3"
+        href="#borderPath"
+        mask="url(#reverseLightMask)"
+        opacity="${reverse ? 1 : 0}"
+    >
+        <animate
+            attributeName="stroke-dasharray"
+            from="0,${(width + height - 5) * 2}"
+            to="${(width + height - 5) * 2},0"
+            dur="${dur}s"
+            repeatCount="indefinite"
+        />
+    </use>
+
+    <!-- 角落装饰点 -->
+    <circle cx="5" cy="5" r="2" fill="${colors[1]}" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="${dur * 2}s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width - 5}" cy="5" r="2" fill="${colors[1]}" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="${dur * 2}s" begin="${dur * 0.5}s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width - 5}" cy="${height - 5}" r="2" fill="${colors[1]}" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="${dur * 2}s" begin="${dur}s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="5" cy="${height - 5}" r="2" fill="${colors[1]}" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.8;0.4" dur="${dur * 2}s" begin="${dur * 1.5}s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 额外的装饰线条 -->
+    <line x1="10" y1="2.5" x2="30" y2="2.5" stroke="${colors[0]}" stroke-width="2" opacity="0.5"/>
+    <line x1="${width - 30}" y1="2.5" x2="${width - 10}" y2="2.5" stroke="${colors[0]}" stroke-width="2" opacity="0.5"/>
+    <line x1="2.5" y1="10" x2="2.5" y2="30" stroke="${colors[0]}" stroke-width="2" opacity="0.5"/>
+    <line x1="2.5" y1="${height - 30}" x2="2.5" y2="${height - 10}" stroke="${colors[0]}" stroke-width="2" opacity="0.5"/>
+    <line x1="10" y1="${height - 2.5}" x2="30" y2="${height - 2.5}" stroke="${colors[0]}" stroke-width="2" opacity="0.5"/>
+    <line x1="${width - 30}" y1="${height - 2.5}" x2="${width - 10}" y2="${height - 2.5}" stroke="${colors[0]}" stroke-width="2" opacity="0.5"/>
+    <line x1="${width - 2.5}" y1="10" x2="${width - 2.5}" y2="30" stroke="${colors[0]}" stroke-width="2" opacity="0.5"/>
+    <line x1="${width - 2.5}" y1="${height - 30}" x2="${width - 2.5}" y2="${height - 10}" stroke="${colors[0]}" stroke-width="2" opacity="0.5"/>
+</svg>
+]]>
+</field>
+            <field name="description">BorderBox8 style with animated light spot moving along the border path and corner decorations</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 300,
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 200,
+      "minimum": 100,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for border and light effect",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["#235fa7", "#4fd2dd"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the background",
+      "format": "color",
+      "default": "transparent"
+    },
+    "dur": {
+      "type": "number",
+      "title": "Animation Duration",
+      "description": "Animation duration in seconds",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 10
+    },
+    "reverse": {
+      "type": "boolean",
+      "title": "Reverse Direction",
+      "description": "Whether to reverse the light movement direction",
+      "default": false
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "dur", "reverse"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 300,
+  "height": 200,
+  "colors": ["#235fa7", "#4fd2dd"],
+  "backgroundColor": "transparent",
+  "dur": 3,
+  "reverse": false
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

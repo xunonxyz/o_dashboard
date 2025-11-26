@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+   
+    <!-- percentage template -->
+        <record id="ylhc_dashboard.kpi_script" model="ylhc_dashboard.script">
+            <field name="name">KPI</field>
+            <field name="category_id" ref="ylhc_dashboard_base.script_category_kpi"/>
+            <field name="multi_data_source">0</field>
+            
+             <!-- scripts -->
+             <field name="scripts">
+                 <![CDATA[
+let data_source = this.get_data_source();
+if (!data_source) {
+    return;
+}
+
+let prev_data_source = data_source.get_previous_data_source();
+if (!prev_data_source) {
+    return;
+}
+
+this.render_template();
+let va1 = data_source.get_first_aggregate_column_value('sum')
+let va2 = prev_data_source.get_first_aggregate_column_value('sum')
+let percentage = 0;
+if (va1 != 0) {
+    percentage = va2 / va1 * 100;
+}
+
+let params = this.get_scripts_params();
+if (params.value_selector) {
+    let value_selector = params['value_selector'] || '.value';
+    this.$el.find(value_selector).text(va1.toFixed(2) + '%');
+}
+
+if (params.kpi_selector) {
+    let kpi_selector = params['kpi_selector'] || '.kpi-value';
+    this.$el.find(kpi_selector).text(percentage.toFixed(2) + '%');
+}
+
+ ]]>
+             </field>
+             <field name="scripts_params_schema">
+<![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "value_selector": {
+            "type": "string",
+            "default": ".value"
+        },
+        "kpi_selector": {
+            "type": "string",
+            "default": ".kpi-value"
+        },
+        "aggregate": {
+            "type": "string",
+            "enum": ["sum", "avg", "max", "min", "count"],
+            "format": "selectize",
+            "default": "sum"
+        }
+    }
+}
+]]>
+             </field>
+             <field name="scripts_params">
+ <![CDATA[
+ {
+    "value_selector": ".value",
+    "kpi_selector": ".kpi-value",
+    "aggregate": "sum"
+ }
+ ]]>
+             </field>
+         </record>
+
+
+        <!-- target card script -->
+        <record id="ylhc_dashboard.target_script" model="ylhc_dashboard.script">
+            <field name="name">Target Card</field>
+            <field name="category_id" ref="ylhc_dashboard_base.script_category_kpi"/>
+            <field name="multi_data_source">1</field>
+            
+            <!-- scripts -->
+            <field name="scripts">
+                <![CDATA[
+let data_sources = this.get_data_sources();
+if (!data_sources || data_sources.length < 2) {
+    return;
+}
+
+let sales_source = data_sources[0];
+let target_source = data_sources[1];
+
+let params = this.get_scripts_params();
+let current_value, goal_value;
+
+// Get current value from sales data source
+if (params.current_data_source === 'first') {
+    if (params.current_type == 'field') {
+        current_value = sales_source.get_column_aggregate_value(params.current_field, params.current_aggregate);
+    } else if (params.current_type == 'measure_index') {
+        current_value = sales_source.get_aggregate_column_value_by_index(params.current_measure_index);
+    }
+}
+
+// Get goal value from target data source
+if (params.goal_data_source === 'second') {
+    if (params.goal_type == 'field') {
+        goal_value = target_source.get_column_aggregate_value(params.goal_field, params.goal_aggregate);
+    } else if (params.goal_type == 'measure_index') {
+        goal_value = target_source.get_aggregate_column_value_by_index(params.goal_measure_index);
+    }
+} else if (params.goal_type == 'static') {
+    goal_value = params.goal_static_value;
+}
+
+// Calculate percentage and remaining
+let percentage = 0;
+let remaining = 0;
+if (goal_value != 0) {
+    percentage = (current_value / goal_value) * 100;
+    remaining = goal_value - current_value;
+}
+
+// Format values with currency or number
+let format_value = function(value, format_type, decimal_places) {
+    if (format_type == 'currency') {
+        return '$' + (value / 1000).toFixed(decimal_places) + 'K';
+    } else if (format_type == 'number') {
+        return value.toFixed(decimal_places);
+    }
+    return value;
+};
+
+let current_formatted = format_value(current_value, params.format_type, params.decimal_places);
+let goal_formatted = format_value(goal_value, params.format_type, params.decimal_places);
+let remaining_formatted = format_value(Math.max(0, remaining), params.format_type, params.decimal_places);
+
+// Update DOM elements
+let $el = this.$el;
+
+// Update current amount
+if (params.current_amount_selector) {
+    $el.find(params.current_amount_selector).text(current_formatted);
+}
+
+// Update goal amount
+if (params.goal_amount_selector) {
+    $el.find(params.goal_amount_selector).text(goal_formatted);
+}
+
+// Update percentage
+if (params.percentage_selector) {
+    let percentage_text = percentage.toFixed(params.decimal_places) + '%';
+    $el.find(params.percentage_selector).text(percentage_text);
+}
+
+// Update progress bar width
+if (params.progress_fill_selector) {
+    let progress_percent = Math.min(percentage, 100);
+    $el.find(params.progress_fill_selector).css('width', progress_percent + '%');
+}
+
+// Update remaining amount
+if (params.remaining_amount_selector) {
+    $el.find(params.remaining_amount_selector).text(remaining_formatted);
+}
+
+// Update status text based on percentage
+if (params.status_text_selector) {
+    let status_text = '';
+    if (percentage >= 100) {
+        status_text = params.status_complete_text || 'Target achieved';
+    } else if (percentage >= 75) {
+        status_text = params.status_on_track_text || 'On track to meet target';
+    } else if (percentage >= 50) {
+        status_text = params.status_in_progress_text || 'In progress';
+    } else {
+        status_text = params.status_at_risk_text || 'At risk';
+    }
+    $el.find(params.status_text_selector).text(status_text);
+}
+ ]]>
+            </field>
+            <field name="scripts_params_schema">
+<![CDATA[
+{
+    "type": "object",
+    "properties": {
+        "current_data_source": {
+            "type": "string",
+            "enum": ["first"],
+            "format": "selectize",
+            "default": "first",
+            "title": "Current Data Source"
+        },
+        "current_type": {
+            "type": "string",
+            "enum": ["field", "measure_index"],
+            "format": "selectize",
+            "default": "measure_index",
+            "title": "Current Value Type"
+        },
+        "current_field": {
+            "type": "string",
+            "title": "Current Field",
+            "options": {
+                "dependencies": {
+                    "current_type": "field"
+                }
+            }
+        },
+        "current_aggregate": {
+            "type": "string",
+            "enum": ["sum", "avg", "max", "min"],
+            "format": "selectize",
+            "default": "sum",
+            "title": "Current Aggregate",
+            "options": {
+                "dependencies": {
+                    "current_type": "field"
+                }
+            }
+        },
+        "current_measure_index": {
+            "type": "integer",
+            "default": 0,
+            "title": "Current Measure Index",
+            "options": {
+                "dependencies": {
+                    "current_type": "measure_index"
+                }
+            }
+        },
+        "goal_data_source": {
+            "type": "string",
+            "enum": ["second", "static"],
+            "format": "selectize",
+            "default": "second",
+            "title": "Goal Data Source"
+        },
+        "goal_type": {
+            "type": "string",
+            "enum": ["field", "measure_index"],
+            "format": "selectize",
+            "default": "measure_index",
+            "title": "Goal Value Type",
+            "options": {
+                "dependencies": {
+                    "goal_data_source": "second"
+                }
+            }
+        },
+        "goal_field": {
+            "type": "string",
+            "title": "Goal Field",
+            "options": {
+                "dependencies": {
+                    "goal_type": "field"
+                }
+            }
+        },
+        "goal_aggregate": {
+            "type": "string",
+            "enum": ["sum", "avg", "max", "min"],
+            "format": "selectize",
+            "default": "sum",
+            "title": "Goal Aggregate",
+            "options": {
+                "dependencies": {
+                    "goal_type": "field"
+                }
+            }
+        },
+        "goal_measure_index": {
+            "type": "integer",
+            "default": 0,
+            "title": "Goal Measure Index",
+            "options": {
+                "dependencies": {
+                    "goal_type": "measure_index"
+                }
+            }
+        },
+        "goal_static_value": {
+            "type": "number",
+            "title": "Goal Static Value",
+            "options": {
+                "dependencies": {
+                    "goal_data_source": "static"
+                }
+            }
+        },
+        "format_type": {
+            "type": "string",
+            "enum": ["currency", "number"],
+            "format": "selectize",
+            "default": "currency",
+            "title": "Format Type"
+        },
+        "decimal_places": {
+            "type": "integer",
+            "default": 1,
+            "title": "Decimal Places"
+        },
+        "current_amount_selector": {
+            "type": "string",
+            "default": ".target-current .target-amount",
+            "title": "Current Amount Selector"
+        },
+        "goal_amount_selector": {
+            "type": "string",
+            "default": ".target-goal .target-amount",
+            "title": "Goal Amount Selector"
+        },
+        "percentage_selector": {
+            "type": "string",
+            "default": ".target-percentage",
+            "title": "Percentage Selector"
+        },
+        "progress_fill_selector": {
+            "type": "string",
+            "default": ".target-progress-fill",
+            "title": "Progress Fill Selector"
+        },
+        "remaining_amount_selector": {
+            "type": "string",
+            "default": ".status-remaining",
+            "title": "Remaining Amount Selector"
+        },
+        "status_text_selector": {
+            "type": "string",
+            "default": ".status-text",
+            "title": "Status Text Selector"
+        },
+        "status_complete_text": {
+            "type": "string",
+            "default": "Target achieved",
+            "title": "Status Complete Text"
+        },
+        "status_on_track_text": {
+            "type": "string",
+            "default": "On track to meet target",
+            "title": "Status On Track Text"
+        },
+        "status_in_progress_text": {
+            "type": "string",
+            "default": "In progress",
+            "title": "Status In Progress Text"
+        },
+        "status_at_risk_text": {
+            "type": "string",
+            "default": "At risk",
+            "title": "Status At Risk Text"
+        }
+    }
+}
+]]>
+            </field>
+            <field name="scripts_params">
+<![CDATA[
+{
+    "current_data_source": "first",
+    "current_type": "measure_index",
+    "current_measure_index": 0,
+    "goal_data_source": "second",
+    "goal_type": "measure_index",
+    "goal_measure_index": 0,
+    "format_type": "currency",
+    "decimal_places": 1,
+    "current_amount_selector": ".target-current .target-amount",
+    "goal_amount_selector": ".target-goal .target-amount",
+    "percentage_selector": ".target-percentage",
+    "progress_fill_selector": ".target-progress-fill",
+    "remaining_amount_selector": ".status-remaining",
+    "status_text_selector": ".status-text",
+    "status_complete_text": "Target achieved",
+    "status_on_track_text": "On track to meet target",
+    "status_in_progress_text": "In progress",
+    "status_at_risk_text": "At risk"
+}
+]]>
+            </field>
+        </record>
+ 
+     </data>
+</odoo>

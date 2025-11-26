@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 14 - BorderBox3 Style -->
+        <record id="svg_background_border_14" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 14</field>
+            <field name="sequence">140</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" 
+     style="${reverse ? 'transform: rotate(180deg);' : ''}">
+    <defs>
+        <!-- 同心边框发光效果 -->
+        <filter id="concentric-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+            <feFlood flood-color="${colors[0]}" flood-opacity="0.4" result="glowColor"/>
+            <feComposite in="glowColor" in2="coloredBlur" operator="in" result="softGlow"/>
+            <feMerge>
+                <feMergeNode in="softGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- 内层边框增强效果 -->
+        <filter id="inner-enhance" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="0.8" result="blur"/>
+            <feFlood flood-color="${colors[1]}" flood-opacity="0.3" result="enhanceColor"/>
+            <feComposite in="enhanceColor" in2="blur" operator="in" result="enhancedGlow"/>
+            <feMerge>
+                <feMergeNode in="enhancedGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- 背景脉冲效果 -->
+        <filter id="bg-pulse" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3" result="bgBlur"/>
+            <feFlood flood-color="${backgroundColor}" flood-opacity="0.2" result="pulseColor"/>
+            <feComposite in="pulseColor" in2="bgBlur" operator="in" result="pulsedBg"/>
+            <feMerge>
+                <feMergeNode in="pulsedBg"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- 背景区域 -->
+    <polygon 
+        fill="${backgroundColor}" 
+        points="${bgMargin},${bgMargin} ${width - bgMargin - 1},${bgMargin} ${width - bgMargin - 1},${height - bgMargin - 1} ${bgMargin},${height - bgMargin - 1}"
+        filter="url(#bg-pulse)"
+        opacity="${bgOpacity}"
+    >
+        <animate attributeName="opacity" values="${bgOpacity};${bgOpacity * 0.7};${bgOpacity}" dur="${bgPulseDur}s" repeatCount="indefinite"/>
+    </polygon>
+
+    <!-- 外层边框（粗线） -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="${outerBorderWidth}"
+        fill="none"
+        stroke-linejoin="round"
+        points="${outerBorderMargin},${outerBorderMargin} ${width - outerBorderEndMargin},${outerBorderMargin} ${width - outerBorderEndMargin},${height - outerBorderEndMargin} ${outerBorderMargin},${height - outerBorderEndMargin} ${outerBorderMargin},${outerBorderMargin}"
+        filter="url(#concentric-glow)"
+        opacity="${outerBorderOpacity}"
+    >
+        <animate attributeName="opacity" values="${outerBorderOpacity};${outerBorderOpacity * 0.6};${outerBorderOpacity}" dur="${outerBorderPulseDur}s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-width" values="${outerBorderWidth};${outerBorderWidth + 1};${outerBorderWidth}" dur="${outerBorderPulseDur}s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 内层边框1（细线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="${innerBorder1Width}"
+        fill="none"
+        stroke-linejoin="round"
+        points="${innerBorder1Margin},${innerBorder1Margin} ${width - innerBorder1EndMargin},${innerBorder1Margin} ${width - innerBorder1EndMargin},${height - innerBorder1EndMargin} ${innerBorder1Margin},${height - innerBorder1EndMargin} ${innerBorder1Margin},${innerBorder1Margin}"
+        filter="url(#inner-enhance)"
+        opacity="${innerBorder1Opacity}"
+    >
+        <animate attributeName="opacity" values="${innerBorder1Opacity};${innerBorder1Opacity * 0.4};${innerBorder1Opacity}" dur="${innerBorder1PulseDur}s" begin="${innerBorder1Delay}s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 内层边框2（细线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="${innerBorder2Width}"
+        fill="none"
+        stroke-linejoin="round"
+        points="${innerBorder2Margin},${innerBorder2Margin} ${width - innerBorder2EndMargin},${innerBorder2Margin} ${width - innerBorder2EndMargin},${height - innerBorder2EndMargin} ${innerBorder2Margin},${height - innerBorder2EndMargin} ${innerBorder2Margin},${innerBorder2Margin}"
+        filter="url(#inner-enhance)"
+        opacity="${innerBorder2Opacity}"
+    >
+        <animate attributeName="opacity" values="${innerBorder2Opacity};${innerBorder2Opacity * 0.3};${innerBorder2Opacity}" dur="${innerBorder2PulseDur}s" begin="${innerBorder2Delay}s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 内层边框3（细线） -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="${innerBorder3Width}"
+        fill="none"
+        stroke-linejoin="round"
+        points="${innerBorder3Margin},${innerBorder3Margin} ${width - innerBorder3EndMargin},${innerBorder3Margin} ${width - innerBorder3EndMargin},${height - innerBorder3EndMargin} ${innerBorder3Margin},${height - innerBorder3EndMargin} ${innerBorder3Margin},${innerBorder3Margin}"
+        filter="url(#inner-enhance)"
+        opacity="${innerBorder3Opacity}"
+    >
+        <animate attributeName="opacity" values="${innerBorder3Opacity};${innerBorder3Opacity * 0.5};${innerBorder3Opacity}" dur="${innerBorder3PulseDur}s" begin="${innerBorder3Delay}s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 角落装饰元素 -->
+    <!-- 左上角装饰 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${cornerDecoMargin},${cornerDecoMargin} ${cornerDecoMargin + cornerDecoSize},${cornerDecoMargin} ${cornerDecoMargin + cornerDecoSize},${cornerDecoMargin + cornerDecoSize}"
+        opacity="${cornerDecoOpacity}"
+    >
+        <animate attributeName="opacity" values="${cornerDecoOpacity};${cornerDecoOpacity * 0.3};${cornerDecoOpacity}" dur="${cornerDecoPulseDur}s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 右上角装饰 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${width - cornerDecoMargin - cornerDecoSize},${cornerDecoMargin + cornerDecoSize} ${width - cornerDecoMargin},${cornerDecoMargin + cornerDecoSize} ${width - cornerDecoMargin},${cornerDecoMargin}"
+        opacity="${cornerDecoOpacity}"
+    >
+        <animate attributeName="opacity" values="${cornerDecoOpacity};${cornerDecoOpacity * 0.3};${cornerDecoOpacity}" dur="${cornerDecoPulseDur}s" begin="${cornerDecoDelay}s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 左下角装饰 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${cornerDecoMargin + cornerDecoSize},${height - cornerDecoMargin} ${cornerDecoMargin},${height - cornerDecoMargin} ${cornerDecoMargin},${height - cornerDecoMargin - cornerDecoSize}"
+        opacity="${cornerDecoOpacity}"
+    >
+        <animate attributeName="opacity" values="${cornerDecoOpacity};${cornerDecoOpacity * 0.3};${cornerDecoOpacity}" dur="${cornerDecoPulseDur}s" begin="${cornerDecoDelay * 2}s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 右下角装饰 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${width - cornerDecoMargin},${height - cornerDecoMargin - cornerDecoSize} ${width - cornerDecoMargin},${height - cornerDecoMargin} ${width - cornerDecoMargin - cornerDecoSize},${height - cornerDecoMargin}"
+        opacity="${cornerDecoOpacity}"
+    >
+        <animate attributeName="opacity" values="${cornerDecoOpacity};${cornerDecoOpacity * 0.3};${cornerDecoOpacity}" dur="${cornerDecoPulseDur}s" begin="${cornerDecoDelay * 3}s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 中心装饰点 -->
+    <circle cx="${width / 2}" cy="${height / 2}" r="${centerDotRadius}" fill="${colors[1]}" opacity="${centerDotOpacity}">
+        <animate attributeName="r" values="${centerDotRadius};${centerDotRadius * 1.5};${centerDotRadius}" dur="${centerDotPulseDur}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="${centerDotOpacity};${centerDotOpacity * 0.3};${centerDotOpacity}" dur="${centerDotPulseDur}s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 边缘装饰点 -->
+    <circle cx="${edgeDotMargin}" cy="${height / 2}" r="${edgeDotRadius}" fill="${colors[0]}" opacity="${edgeDotOpacity}">
+        <animate attributeName="opacity" values="${edgeDotOpacity};${edgeDotOpacity * 0.2};${edgeDotOpacity}" dur="${edgeDotPulseDur}s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width - edgeDotMargin}" cy="${height / 2}" r="${edgeDotRadius}" fill="${colors[0]}" opacity="${edgeDotOpacity}">
+        <animate attributeName="opacity" values="${edgeDotOpacity};${edgeDotOpacity * 0.2};${edgeDotOpacity}" dur="${edgeDotPulseDur}s" begin="${edgeDotDelay}s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width / 2}" cy="${edgeDotMargin}" r="${edgeDotRadius}" fill="${colors[0]}" opacity="${edgeDotOpacity}">
+        <animate attributeName="opacity" values="${edgeDotOpacity};${edgeDotOpacity * 0.2};${edgeDotOpacity}" dur="${edgeDotPulseDur}s" begin="${edgeDotDelay * 2}s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle cx="${width / 2}" cy="${height - edgeDotMargin}" r="${edgeDotRadius}" fill="${colors[0]}" opacity="${edgeDotOpacity}">
+        <animate attributeName="opacity" values="${edgeDotOpacity};${edgeDotOpacity * 0.2};${edgeDotOpacity}" dur="${edgeDotPulseDur}s" begin="${edgeDotDelay * 3}s" repeatCount="indefinite"/>
+    </circle>
+</svg>
+]]>
+</field>
+            <field name="description">BorderBox3 style with concentric rectangular borders, layered design and subtle animations</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 400,
+      "minimum": 200,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 200,
+      "minimum": 150,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for borders and decorations",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["#2862b7", "#2862b7"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the background area",
+      "format": "color",
+      "default": "transparent"
+    },
+    "reverse": {
+      "type": "boolean",
+      "title": "Reverse Direction",
+      "description": "Whether to rotate the border 180 degrees",
+      "default": false
+    },
+    "bgMargin": {
+      "type": "integer",
+      "title": "Background Margin",
+      "description": "Margin for background polygon",
+      "default": 23,
+      "minimum": 15,
+      "maximum": 40
+    },
+    "bgOpacity": {
+      "type": "number",
+      "title": "Background Opacity",
+      "description": "Opacity of background area",
+      "default": 0.1,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "bgPulseDur": {
+      "type": "number",
+      "title": "Background Pulse Duration",
+      "description": "Duration of background pulse animation in seconds",
+      "default": 8,
+      "minimum": 3,
+      "maximum": 15
+    },
+    "outerBorderMargin": {
+      "type": "integer",
+      "title": "Outer Border Margin",
+      "description": "Margin for outer border",
+      "default": 4,
+      "minimum": 2,
+      "maximum": 10
+    },
+    "outerBorderEndMargin": {
+      "type": "integer",
+      "title": "Outer Border End Margin",
+      "description": "End margin for outer border",
+      "default": 22,
+      "minimum": 15,
+      "maximum": 35
+    },
+    "outerBorderWidth": {
+      "type": "integer",
+      "title": "Outer Border Width",
+      "description": "Width of outer border stroke",
+      "default": 3,
+      "minimum": 2,
+      "maximum": 6
+    },
+    "outerBorderOpacity": {
+      "type": "number",
+      "title": "Outer Border Opacity",
+      "description": "Opacity of outer border",
+      "default": 0.8,
+      "minimum": 0.3,
+      "maximum": 1
+    },
+    "outerBorderPulseDur": {
+      "type": "number",
+      "title": "Outer Border Pulse Duration",
+      "description": "Duration of outer border pulse animation in seconds",
+      "default": 5,
+      "minimum": 3,
+      "maximum": 10
+    },
+    "innerBorder1Margin": {
+      "type": "integer",
+      "title": "Inner Border 1 Margin",
+      "description": "Margin for inner border 1",
+      "default": 10,
+      "minimum": 6,
+      "maximum": 18
+    },
+    "innerBorder1EndMargin": {
+      "type": "integer",
+      "title": "Inner Border 1 End Margin",
+      "description": "End margin for inner border 1",
+      "default": 16,
+      "minimum": 10,
+      "maximum": 25
+    },
+    "innerBorder1Width": {
+      "type": "integer",
+      "title": "Inner Border 1 Width",
+      "description": "Width of inner border 1 stroke",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 3
+    },
+    "innerBorder1Opacity": {
+      "type": "number",
+      "title": "Inner Border 1 Opacity",
+      "description": "Opacity of inner border 1",
+      "default": 0.7,
+      "minimum": 0.3,
+      "maximum": 1
+    },
+    "innerBorder1PulseDur": {
+      "type": "number",
+      "title": "Inner Border 1 Pulse Duration",
+      "description": "Duration of inner border 1 pulse animation in seconds",
+      "default": 6,
+      "minimum": 3,
+      "maximum": 12
+    },
+    "innerBorder1Delay": {
+      "type": "number",
+      "title": "Inner Border 1 Delay",
+      "description": "Animation delay for inner border 1 in seconds",
+      "default": 1,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "innerBorder2Margin": {
+      "type": "integer",
+      "title": "Inner Border 2 Margin",
+      "description": "Margin for inner border 2",
+      "default": 16,
+      "minimum": 10,
+      "maximum": 25
+    },
+    "innerBorder2EndMargin": {
+      "type": "integer",
+      "title": "Inner Border 2 End Margin",
+      "description": "End margin for inner border 2",
+      "default": 10,
+      "minimum": 6,
+      "maximum": 18
+    },
+    "innerBorder2Width": {
+      "type": "integer",
+      "title": "Inner Border 2 Width",
+      "description": "Width of inner border 2 stroke",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 3
+    },
+    "innerBorder2Opacity": {
+      "type": "number",
+      "title": "Inner Border 2 Opacity",
+      "description": "Opacity of inner border 2",
+      "default": 0.6,
+      "minimum": 0.3,
+      "maximum": 1
+    },
+    "innerBorder2PulseDur": {
+      "type": "number",
+      "title": "Inner Border 2 Pulse Duration",
+      "description": "Duration of inner border 2 pulse animation in seconds",
+      "default": 7,
+      "minimum": 3,
+      "maximum": 12
+    },
+    "innerBorder2Delay": {
+      "type": "number",
+      "title": "Inner Border 2 Delay",
+      "description": "Animation delay for inner border 2 in seconds",
+      "default": 2,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "innerBorder3Margin": {
+      "type": "integer",
+      "title": "Inner Border 3 Margin",
+      "description": "Margin for inner border 3",
+      "default": 22,
+      "minimum": 15,
+      "maximum": 35
+    },
+    "innerBorder3EndMargin": {
+      "type": "integer",
+      "title": "Inner Border 3 End Margin",
+      "description": "End margin for inner border 3",
+      "default": 4,
+      "minimum": 2,
+      "maximum": 10
+    },
+    "innerBorder3Width": {
+      "type": "integer",
+      "title": "Inner Border 3 Width",
+      "description": "Width of inner border 3 stroke",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 3
+    },
+    "innerBorder3Opacity": {
+      "type": "number",
+      "title": "Inner Border 3 Opacity",
+      "description": "Opacity of inner border 3",
+      "default": 0.5,
+      "minimum": 0.3,
+      "maximum": 1
+    },
+    "innerBorder3PulseDur": {
+      "type": "number",
+      "title": "Inner Border 3 Pulse Duration",
+      "description": "Duration of inner border 3 pulse animation in seconds",
+      "default": 6,
+      "minimum": 3,
+      "maximum": 12
+    },
+    "innerBorder3Delay": {
+      "type": "number",
+      "title": "Inner Border 3 Delay",
+      "description": "Animation delay for inner border 3 in seconds",
+      "default": 3,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "cornerDecoMargin": {
+      "type": "integer",
+      "title": "Corner Decoration Margin",
+      "description": "Margin for corner decorations",
+      "default": 8,
+      "minimum": 4,
+      "maximum": 15
+    },
+    "cornerDecoSize": {
+      "type": "integer",
+      "title": "Corner Decoration Size",
+      "description": "Size of corner decorations",
+      "default": 6,
+      "minimum": 3,
+      "maximum": 12
+    },
+    "cornerDecoOpacity": {
+      "type": "number",
+      "title": "Corner Decoration Opacity",
+      "description": "Opacity of corner decorations",
+      "default": 0.6,
+      "minimum": 0.2,
+      "maximum": 1
+    },
+    "cornerDecoPulseDur": {
+      "type": "number",
+      "title": "Corner Decoration Pulse Duration",
+      "description": "Duration of corner decoration pulse animation in seconds",
+      "default": 4,
+      "minimum": 2,
+      "maximum": 8
+    },
+    "cornerDecoDelay": {
+      "type": "number",
+      "title": "Corner Decoration Delay",
+      "description": "Animation delay step for corner decorations in seconds",
+      "default": 1,
+      "minimum": 0.5,
+      "maximum": 3
+    },
+    "centerDotRadius": {
+      "type": "number",
+      "title": "Center Dot Radius",
+      "description": "Radius of center decoration dot",
+      "default": 1.5,
+      "minimum": 0.5,
+      "maximum": 4
+    },
+    "centerDotOpacity": {
+      "type": "number",
+      "title": "Center Dot Opacity",
+      "description": "Opacity of center decoration dot",
+      "default": 0.7,
+      "minimum": 0.2,
+      "maximum": 1
+    },
+    "centerDotPulseDur": {
+      "type": "number",
+      "title": "Center Dot Pulse Duration",
+      "description": "Duration of center dot pulse animation in seconds",
+      "default": 3,
+      "minimum": 2,
+      "maximum": 8
+    },
+    "edgeDotMargin": {
+      "type": "integer",
+      "title": "Edge Dot Margin",
+      "description": "Margin for edge decoration dots",
+      "default": 8,
+      "minimum": 4,
+      "maximum": 20
+    },
+    "edgeDotRadius": {
+      "type": "number",
+      "title": "Edge Dot Radius",
+      "description": "Radius of edge decoration dots",
+      "default": 1,
+      "minimum": 0.5,
+      "maximum": 3
+    },
+    "edgeDotOpacity": {
+      "type": "number",
+      "title": "Edge Dot Opacity",
+      "description": "Opacity of edge decoration dots",
+      "default": 0.5,
+      "minimum": 0.2,
+      "maximum": 1
+    },
+    "edgeDotPulseDur": {
+      "type": "number",
+      "title": "Edge Dot Pulse Duration",
+      "description": "Duration of edge dot pulse animation in seconds",
+      "default": 5,
+      "minimum": 3,
+      "maximum": 10
+    },
+    "edgeDotDelay": {
+      "type": "number",
+      "title": "Edge Dot Delay",
+      "description": "Animation delay step for edge dots in seconds",
+      "default": 1.25,
+      "minimum": 0.5,
+      "maximum": 3
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "reverse", "bgMargin", "bgOpacity", "bgPulseDur", "outerBorderMargin", "outerBorderEndMargin", "outerBorderWidth", "outerBorderOpacity", "outerBorderPulseDur", "innerBorder1Margin", "innerBorder1EndMargin", "innerBorder1Width", "innerBorder1Opacity", "innerBorder1PulseDur", "innerBorder1Delay", "innerBorder2Margin", "innerBorder2EndMargin", "innerBorder2Width", "innerBorder2Opacity", "innerBorder2PulseDur", "innerBorder2Delay", "innerBorder3Margin", "innerBorder3EndMargin", "innerBorder3Width", "innerBorder3Opacity", "innerBorder3PulseDur", "innerBorder3Delay", "cornerDecoMargin", "cornerDecoSize", "cornerDecoOpacity", "cornerDecoPulseDur", "cornerDecoDelay", "centerDotRadius", "centerDotOpacity", "centerDotPulseDur", "edgeDotMargin", "edgeDotRadius", "edgeDotOpacity", "edgeDotPulseDur", "edgeDotDelay"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 400,
+  "height": 200,
+  "colors": ["#2862b7", "#2862b7"],
+  "backgroundColor": "transparent",
+  "reverse": false,
+  "bgMargin": 23,
+  "bgOpacity": 0.1,
+  "bgPulseDur": 8,
+  "outerBorderMargin": 4,
+  "outerBorderEndMargin": 22,
+  "outerBorderWidth": 3,
+  "outerBorderOpacity": 0.8,
+  "outerBorderPulseDur": 5,
+  "innerBorder1Margin": 10,
+  "innerBorder1EndMargin": 16,
+  "innerBorder1Width": 1,
+  "innerBorder1Opacity": 0.7,
+  "innerBorder1PulseDur": 6,
+  "innerBorder1Delay": 1,
+  "innerBorder2Margin": 16,
+  "innerBorder2EndMargin": 10,
+  "innerBorder2Width": 1,
+  "innerBorder2Opacity": 0.6,
+  "innerBorder2PulseDur": 7,
+  "innerBorder2Delay": 2,
+  "innerBorder3Margin": 22,
+  "innerBorder3EndMargin": 4,
+  "innerBorder3Width": 1,
+  "innerBorder3Opacity": 0.5,
+  "innerBorder3PulseDur": 6,
+  "innerBorder3Delay": 3,
+  "cornerDecoMargin": 8,
+  "cornerDecoSize": 6,
+  "cornerDecoOpacity": 0.6,
+  "cornerDecoPulseDur": 4,
+  "cornerDecoDelay": 1,
+  "centerDotRadius": 1.5,
+  "centerDotOpacity": 0.7,
+  "centerDotPulseDur": 3,
+  "edgeDotMargin": 8,
+  "edgeDotRadius": 1,
+  "edgeDotOpacity": 0.5,
+  "edgeDotPulseDur": 5,
+  "edgeDotDelay": 1.25
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

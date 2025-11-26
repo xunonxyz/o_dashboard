@@ -1,0 +1,33 @@
+.container-fluid,
+.container {
+  min-height: 3rem;
+}
+.container-fluid .row,
+.container .row {
+  min-height: 2.5rem;
+}
+.container-fluid .row:not(:first-child),
+.container .row:not(:first-child) {
+  margin-top: 4px;
+}
+
+.card {
+  min-height: 80px;
+  margin: 10px;
+  padding: 5px;
+  position: relative;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: #fff;
+  background-clip: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0.25rem;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  border-radius: 15px;
+  box-shadow: 0px 4px 30px rgba(95, 94, 231, 0.0705882353);
+}
+.card .ylhc_chart {
+  height: 100%;
+  flex: 1 1 auto;
+}/*# sourceMappingURL=ylhc_common.css.map */

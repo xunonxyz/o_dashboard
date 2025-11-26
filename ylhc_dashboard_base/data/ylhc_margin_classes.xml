@@ -1,0 +1,692 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Margin Category -->
+        <record id="ylhc_dashboard_base.margin_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Margin</field>
+            <field name="code">margin</field>
+            <field name="icon">fa-arrows-alt</field>
+            <field name="color">#16a085</field>
+            <field name="sequence">90</field>
+        </record>
+
+        <!-- All Margin Classes -->
+        <record id="ylhc_dashboard_base.m_0" model="ylhc_dashboard.classes">
+            <field name="name">.m-0</field>
+            <field name="description">Remove all margin (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div class="m-0" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.m_1" model="ylhc_dashboard.classes">
+            <field name="name">.m-1</field>
+            <field name="description">Small margin (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 5px;">
+                    <div class="m-1" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.m_2" model="ylhc_dashboard.classes">
+            <field name="name">.m-2</field>
+            <field name="description">Medium margin (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="m-2" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.m_3" model="ylhc_dashboard.classes">
+            <field name="name">.m-3</field>
+            <field name="description">Large margin (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="m-3" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.m_4" model="ylhc_dashboard.classes">
+            <field name="name">.m-4</field>
+            <field name="description">Extra large margin (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 30px;">
+                    <div class="m-4" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.m_5" model="ylhc_dashboard.classes">
+            <field name="name">.m-5</field>
+            <field name="description">Extra extra large margin (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 60px;">
+                    <div class="m-5" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.m_auto" model="ylhc_dashboard.classes">
+            <field name="name">.m-auto</field>
+            <field name="description">Auto margin (center element)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="width: 100%; background: #ecf0f1;">
+                    <div class="m-auto" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin: 0 auto;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <!-- Margin Top Classes -->
+        <record id="ylhc_dashboard_base.mt_0" model="ylhc_dashboard.classes">
+            <field name="name">.mt-0</field>
+            <field name="description">Remove top margin (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                    <div class="mt-0" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mt_1" model="ylhc_dashboard.classes">
+            <field name="name">.mt-1</field>
+            <field name="description">Small top margin (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                    <div class="mt-1" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-top: 5px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mt_2" model="ylhc_dashboard.classes">
+            <field name="name">.mt-2</field>
+            <field name="description">Medium top margin (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                    <div class="mt-2" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-top: 10px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mt_3" model="ylhc_dashboard.classes">
+            <field name="name">.mt-3</field>
+            <field name="description">Large top margin (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                    <div class="mt-3" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-top: 20px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mt_4" model="ylhc_dashboard.classes">
+            <field name="name">.mt-4</field>
+            <field name="description">Extra large top margin (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                    <div class="mt-4" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-top: 30px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mt_5" model="ylhc_dashboard.classes">
+            <field name="name">.mt-5</field>
+            <field name="description">Extra extra large top margin (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                    <div class="mt-5" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-top: 60px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mt_auto" model="ylhc_dashboard.classes">
+            <field name="name">.mt-auto</field>
+            <field name="description">Auto top margin</field>
+            <field name="preview_code"><![CDATA[
+                <div style="height: 100px; background: #ecf0f1; display: flex; flex-direction: column;">
+                    <div class="mt-auto" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-top: auto;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <!-- Margin Bottom Classes -->
+        <record id="ylhc_dashboard_base.mb_0" model="ylhc_dashboard.classes">
+            <field name="name">.mb-0</field>
+            <field name="description">Remove bottom margin (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="mb-0" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mb_1" model="ylhc_dashboard.classes">
+            <field name="name">.mb-1</field>
+            <field name="description">Small bottom margin (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="mb-1" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-bottom: 5px;"></div>
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mb_2" model="ylhc_dashboard.classes">
+            <field name="name">.mb-2</field>
+            <field name="description">Medium bottom margin (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="mb-2" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-bottom: 10px;"></div>
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mb_3" model="ylhc_dashboard.classes">
+            <field name="name">.mb-3</field>
+            <field name="description">Large bottom margin (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="mb-3" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-bottom: 20px;"></div>
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mb_4" model="ylhc_dashboard.classes">
+            <field name="name">.mb-4</field>
+            <field name="description">Extra large bottom margin (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="mb-4" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-bottom: 30px;"></div>
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mb_5" model="ylhc_dashboard.classes">
+            <field name="name">.mb-5</field>
+            <field name="description">Extra extra large bottom margin (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="mb-5" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-bottom: 60px;"></div>
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mb_auto" model="ylhc_dashboard.classes">
+            <field name="name">.mb-auto</field>
+            <field name="description">Auto bottom margin</field>
+            <field name="preview_code"><![CDATA[
+                <div style="height: 100px; background: #ecf0f1; display: flex; flex-direction: column;">
+                    <div class="mb-auto" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-bottom: auto;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <!-- Margin Left Classes -->
+        <record id="ylhc_dashboard_base.ms_0" model="ylhc_dashboard.classes">
+            <field name="name">.ms-0</field>
+            <field name="description">Remove left margin (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="ms-0" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ms_1" model="ylhc_dashboard.classes">
+            <field name="name">.ms-1</field>
+            <field name="description">Small left margin (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="ms-1" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-left: 5px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ms_2" model="ylhc_dashboard.classes">
+            <field name="name">.ms-2</field>
+            <field name="description">Medium left margin (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="ms-2" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-left: 10px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ms_3" model="ylhc_dashboard.classes">
+            <field name="name">.ms-3</field>
+            <field name="description">Large left margin (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="ms-3" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-left: 20px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ms_4" model="ylhc_dashboard.classes">
+            <field name="name">.ms-4</field>
+            <field name="description">Extra large left margin (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="ms-4" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-left: 30px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ms_5" model="ylhc_dashboard.classes">
+            <field name="name">.ms-5</field>
+            <field name="description">Extra extra large left margin (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="ms-5" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-left: 60px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.ms_auto" model="ylhc_dashboard.classes">
+            <field name="name">.ms-auto</field>
+            <field name="description">Auto left margin</field>
+            <field name="preview_code"><![CDATA[
+                <div style="width: 100%; background: #ecf0f1;">
+                    <div class="ms-auto" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-left: auto;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <!-- Margin Right Classes -->
+        <record id="ylhc_dashboard_base.me_0" model="ylhc_dashboard.classes">
+            <field name="name">.me-0</field>
+            <field name="description">Remove right margin (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; text-align: right;">
+                    <div class="me-0" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; display: inline-block;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.me_1" model="ylhc_dashboard.classes">
+            <field name="name">.me-1</field>
+            <field name="description">Small right margin (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; text-align: right;">
+                    <div class="me-1" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; display: inline-block; margin-right: 5px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.me_2" model="ylhc_dashboard.classes">
+            <field name="name">.me-2</field>
+            <field name="description">Medium right margin (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; text-align: right;">
+                    <div class="me-2" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; display: inline-block; margin-right: 10px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.me_3" model="ylhc_dashboard.classes">
+            <field name="name">.me-3</field>
+            <field name="description">Large right margin (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; text-align: right;">
+                    <div class="me-3" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; display: inline-block; margin-right: 20px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.me_4" model="ylhc_dashboard.classes">
+            <field name="name">.me-4</field>
+            <field name="description">Extra large right margin (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; text-align: right;">
+                    <div class="me-4" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; display: inline-block; margin-right: 30px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.me_5" model="ylhc_dashboard.classes">
+            <field name="name">.me-5</field>
+            <field name="description">Extra extra large right margin (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; text-align: right;">
+                    <div class="me-5" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; display: inline-block; margin-right: 60px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.me_auto" model="ylhc_dashboard.classes">
+            <field name="name">.me-auto</field>
+            <field name="description">Auto right margin</field>
+            <field name="preview_code"><![CDATA[
+                <div style="width: 100%; background: #ecf0f1;">
+                    <div class="me-auto" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-right: auto;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <!-- Horizontal Margin Classes (Left + Right) -->
+        <record id="ylhc_dashboard_base.mx_0" model="ylhc_dashboard.classes">
+            <field name="name">.mx-0</field>
+            <field name="description">Remove horizontal margin (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="mx-0" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mx_1" model="ylhc_dashboard.classes">
+            <field name="name">.mx-1</field>
+            <field name="description">Small horizontal margin (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 0 5px;">
+                    <div class="mx-1" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mx_2" model="ylhc_dashboard.classes">
+            <field name="name">.mx-2</field>
+            <field name="description">Medium horizontal margin (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 0 10px;">
+                    <div class="mx-2" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mx_3" model="ylhc_dashboard.classes">
+            <field name="name">.mx-3</field>
+            <field name="description">Large horizontal margin (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 0 20px;">
+                    <div class="mx-3" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mx_4" model="ylhc_dashboard.classes">
+            <field name="name">.mx-4</field>
+            <field name="description">Extra large horizontal margin (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 0 30px;">
+                    <div class="mx-4" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mx_5" model="ylhc_dashboard.classes">
+            <field name="name">.mx-5</field>
+            <field name="description">Extra extra large horizontal margin (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 0 60px;">
+                    <div class="mx-5" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mx_auto" model="ylhc_dashboard.classes">
+            <field name="name">.mx-auto</field>
+            <field name="description">Auto horizontal margin (center horizontally)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="width: 100%; background: #ecf0f1;">
+                    <div class="mx-auto" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin: 0 auto;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <!-- Vertical Margin Classes (Top + Bottom) -->
+        <record id="ylhc_dashboard_base.my_0" model="ylhc_dashboard.classes">
+            <field name="name">.my-0</field>
+            <field name="description">Remove vertical margin (0rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div class="my-0" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.my_1" model="ylhc_dashboard.classes">
+            <field name="name">.my-1</field>
+            <field name="description">Small vertical margin (0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 5px 0;">
+                    <div class="my-1" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.my_2" model="ylhc_dashboard.classes">
+            <field name="name">.my-2</field>
+            <field name="description">Medium vertical margin (0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px 0;">
+                    <div class="my-2" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.my_3" model="ylhc_dashboard.classes">
+            <field name="name">.my-3</field>
+            <field name="description">Large vertical margin (1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px 0;">
+                    <div class="my-3" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.my_4" model="ylhc_dashboard.classes">
+            <field name="name">.my-4</field>
+            <field name="description">Extra large vertical margin (1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 30px 0;">
+                    <div class="my-4" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.my_5" model="ylhc_dashboard.classes">
+            <field name="name">.my-5</field>
+            <field name="description">Extra extra large vertical margin (3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 60px 0;">
+                    <div class="my-5" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.my_auto" model="ylhc_dashboard.classes">
+            <field name="name">.my-auto</field>
+            <field name="description">Auto vertical margin</field>
+            <field name="preview_code"><![CDATA[
+                <div style="height: 100px; background: #ecf0f1; display: flex; align-items: center;">
+                    <div class="my-auto" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin: auto 0;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <!-- Negative Margin Classes -->
+        <record id="ylhc_dashboard_base.m_n1" model="ylhc_dashboard.classes">
+            <field name="name">.m-n1</field>
+            <field name="description">Negative small margin (-0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 5px;">
+                    <div style="background: #e74c3c; padding: 10px;">
+                        <div class="m-n1" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin: -5px;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.m_n2" model="ylhc_dashboard.classes">
+            <field name="name">.m-n2</field>
+            <field name="description">Negative medium margin (-0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div style="background: #e74c3c; padding: 15px;">
+                        <div class="m-n2" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin: -10px;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.m_n3" model="ylhc_dashboard.classes">
+            <field name="name">.m-n3</field>
+            <field name="description">Negative large margin (-1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div style="background: #e74c3c; padding: 30px;">
+                        <div class="m-n3" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin: -20px;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.m_n4" model="ylhc_dashboard.classes">
+            <field name="name">.m-n4</field>
+            <field name="description">Negative extra large margin (-1.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 30px;">
+                    <div style="background: #e74c3c; padding: 45px;">
+                        <div class="m-n4" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin: -30px;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.m_n5" model="ylhc_dashboard.classes">
+            <field name="name">.m-n5</field>
+            <field name="description">Negative extra extra large margin (-3rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 60px;">
+                    <div style="background: #e74c3c; padding: 90px;">
+                        <div class="m-n5" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin: -60px;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <!-- Negative Top Margin -->
+        <record id="ylhc_dashboard_base.mt_n1" model="ylhc_dashboard.classes">
+            <field name="name">.mt-n1</field>
+            <field name="description">Negative small top margin (-0.25rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                    <div style="background: #f1c40f; padding-top: 5px;">
+                        <div class="mt-n1" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-top: -5px;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mt_n2" model="ylhc_dashboard.classes">
+            <field name="name">.mt-n2</field>
+            <field name="description">Negative medium top margin (-0.5rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                    <div style="background: #f1c40f; padding-top: 10px;">
+                        <div class="mt-n2" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-top: -10px;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.mt_n3" model="ylhc_dashboard.classes">
+            <field name="name">.mt-n3</field>
+            <field name="description">Negative large top margin (-1rem)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1;">
+                    <div style="height: 20px; background: #e74c3c;"></div>
+                    <div style="background: #f1c40f; padding-top: 20px;">
+                        <div class="mt-n3" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin-top: -20px;"></div>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+        <!-- Additional useful margin utility classes -->
+        <record id="ylhc_dashboard_base.margin_center" model="ylhc_dashboard.classes">
+            <field name="name">margin-center</field>
+            <field name="description">Center element with auto margins</field>
+            <field name="preview_code"><![CDATA[
+                <div style="width: 100%; background: #ecf0f1;">
+                    <div class="margin-center" style="width: 50px; height: 50px; background: #16a085; border: 1px solid #000; margin: 0 auto;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.margin_class_category"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- standard -->
+        <record id="ylhc_dashboard_base.result_type_standard" model="ylhc_dashboard.result_type">
+            <field name="name">Standard</field>
+            <field name="system">True</field>
+            <field name="code">standard</field>
+        </record>
+
+        <!-- custom -->
+        <record id="ylhc_dashboard_base.result_type_custom" model="ylhc_dashboard.result_type">
+            <field name="name">Custom</field>
+            <field name="system">True</field>
+            <field name="code">custom</field>
+        </record>
+
+    </data>
+</odoo>

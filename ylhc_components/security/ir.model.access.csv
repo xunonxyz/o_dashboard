@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ylhc_components_ylhc_components,ylhc_components.ylhc_components,model_ylhc_components_ylhc_components,base.group_user,1,1,1,1

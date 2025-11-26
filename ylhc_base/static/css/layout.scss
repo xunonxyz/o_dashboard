@@ -1,0 +1,105 @@
+// =============================================================================
+// 容器感知的 Bootstrap 网格系统（完整修正版）
+// - 保留 xs: 0 用于语义清晰
+// - xs 列直接定义（无 @container）
+// - sm+ 使用 @container + #{}
+// - 完全兼容 Bootstrap 5 类名
+// =============================================================================
+
+$cbg-columns: 12 !default;
+$cbg-gutter: 1.5rem !default; // 24px, same as Bootstrap 5
+
+// 完整断点（含 xs: 0）
+$cbg-breakpoints: (
+  xs:  0,
+  sm:  576px,
+  md:  768px,
+  lg:  992px,
+  xl:  1200px,
+  xxl: 1400px
+) !default;
+
+// 确保盒模型一致（可选，推荐全局设置）
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.gjs-frame-wrapper {
+  // 🔑 启用容器查询
+  container-type: inline-size;
+
+  // 行容器
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: ($cbg-gutter / -2);
+    margin-left: ($cbg-gutter / -2);
+  }
+
+  // 所有列的基础样式
+  [class^="col"],
+  [class*=" col"] {
+    padding-right: ($cbg-gutter / 2);
+    padding-left: ($cbg-gutter / 2);
+    flex: 0 0 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    > * {
+      height: 100%;
+    }
+  }
+
+  // =============
+  // xs 断点（始终生效，无媒体/容器查询）
+  // =============
+  @for $i from 1 through $cbg-columns {
+    .col-#{$i} {
+      flex: 0 0 percentage($i / $cbg-columns);
+      max-width: percentage($i / $cbg-columns);
+    }
+  }
+
+  .col {
+    flex: 1 0 0%;
+  }
+
+  .col-auto {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: none;
+  }
+
+  // =============
+  // 响应式断点（sm, md, lg, xl, xxl）
+  // =============
+  @each $bp-name, $bp-width in $cbg-breakpoints {
+    // 跳过 xs，因为它不需要容器查询
+    @if $bp-name != xs {
+      // ✅ 关键：使用 #{}
+      @container (min-width: #{$bp-width}) {
+        // 固定宽度列
+        @for $i from 1 through $cbg-columns {
+          .col-#{$bp-name}-#{$i} {
+            flex: 0 0 percentage($i / $cbg-columns);
+            max-width: percentage($i / $cbg-columns);
+          }
+        }
+
+        // 自动伸缩列
+        .col-#{$bp-name} {
+          flex: 1 0 0%;
+        }
+
+        // 内容宽度列
+        .col-#{$bp-name}-auto {
+          flex: 0 0 auto;
+          width: auto;
+          max-width: none;
+        }
+      }
+    }
+  }
+}

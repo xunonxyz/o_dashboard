@@ -1,0 +1,1459 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ylhc_data_source
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-10-27 16:54+0000\n"
+"PO-Revision-Date: 2025-10-27 16:54+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid ""
+"# Your Python code here\n"
+"# Must set 'result' variable\n"
+"result = []"
+msgstr ""
+"# 在此编写您的 Python 代码\n"
+"# 必须设置 'result' 变量\n"
+"result = []"
+"# 在此编写您的 Python 代码\n"
+"# 必须设置 'result' 变量\n"
+"result = []"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "0 = No limit"
+msgstr "0 = 无限制"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<code>env</code>: Odoo environment"
+msgstr "<code>env</code>：Odoo 环境"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<code>json</code>: JSON module"
+msgstr "<code>json</code>：JSON 模块"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<code>models</code>: Access to all models"
+msgstr "<code>models</code>：访问所有模型"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<code>self</code>: Current data collection record"
+msgstr "<code>self</code>：当前数据收集记录"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid ""
+"<code>time</code>, <code>datetime</code>, <code>dateutil</code>: Date/time "
+"utilities"
+msgstr ""
+"<code>time</code>、<code>datetime</code>、<code>dateutil</code>：日期/时间"
+"工具"
+"<code>time</code>、<code>datetime</code>、<code>dateutil</code>：日期/时间"
+"工具"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<strong>API Key:</strong> API key in header (default: Authorization)"
+msgstr "<strong>API 密钥：</strong>请求头中的 API 密钥（默认：Authorization）"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<strong>Authentication Types:</strong>"
+msgstr "<strong>认证类型：</strong>"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<strong>Available variables:</strong>"
+msgstr "<strong>可用变量：</strong>"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<strong>Basic Auth:</strong> Username and password"
+msgstr "<strong>基本认证：</strong>用户名和密码"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<strong>Bearer Token:</strong> JWT or OAuth token"
+msgstr "<strong>Bearer 令牌：</strong>JWT 或 OAuth 令牌"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<strong>Custom Header:</strong> Custom header name and value"
+msgstr "<strong>自定义请求头：</strong>自定义请求头名称和值"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<strong>External Database:</strong> Query will be executed on"
+msgstr "<strong>外部数据库：</strong>查询将在其上执行"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "<strong>None:</strong> No authentication required"
+msgstr "<strong>无：</strong>不需要认证"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid ""
+"<strong>Security Notice:</strong> Only SELECT queries are allowed. \n"
+"                                        Ensure your query does not expose sensitive data."
+msgstr ""
+"<strong>安全提示：</strong>仅允许 SELECT 查询。\n"
+"                                        确保您的查询不会暴露敏感数据。"
+"<strong>安全提示：</strong>仅允许 SELECT 查询。\n"
+"                                        确保您的查询不会暴露敏感数据。"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_auth_type__api_key
+msgid "API Key"
+msgstr "API 密钥"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "API Key required"
+msgstr "需要 API 密钥"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "Active"
+msgstr "活跃"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__affect_by_global
+msgid "Affect By Global"
+msgstr "受全局影响"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__aggregation_domain_ids
+msgid "Aggregation Domain Ids"
+msgstr "聚合域 ID"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__alias
+msgid "Alias"
+msgstr "别名"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "Archived"
+msgstr "已归档"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__type__array
+msgid "Array"
+msgstr "数组"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_header_name
+msgid "Auth Header Name"
+msgstr "认证请求头名称"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_header_value
+msgid "Auth Header Value"
+msgstr "认证请求头值"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_type
+msgid "Authentication Type"
+msgstr "认证类型"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Authentication failed: %s"
+msgstr "认证失败：%s"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__column_arggregation__avg
+msgid "Average"
+msgstr "平均值"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_auth_type__basic
+msgid "Basic Auth"
+msgstr "基本认证"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_auth_type__bearer
+msgid "Bearer Token"
+msgstr "Bearer 令牌"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_token
+msgid "Bearer token or API key value"
+msgstr "Bearer 令牌或 API 密钥值"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__type__binary
+msgid "Binary"
+msgstr "二进制"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__type__boolean
+msgid "Boolean"
+msgstr "布尔值"
+
+#. module: ylhc_data_source
+#: model:res.groups,comment:ylhc_data_source.group_data_source_manager
+msgid "Can create, edit and delete data_sources"
+msgstr "可以创建、编辑和删除数据源"
+
+#. module: ylhc_data_source
+#: model:res.groups,comment:ylhc_data_source.group_data_source_user
+msgid "Can view and use data_sources"
+msgstr "可以查看和使用数据源"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__category
+msgid "Category (X axis)"
+msgstr "类别（X 轴）"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__category_field
+msgid "Category Field"
+msgstr "类别字段"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__type__char
+msgid "Char"
+msgstr "字符"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "Code Source"
+msgstr "代码源"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__column_agregation
+msgid "Column Aggregation"
+msgstr "列聚合"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__column_arggregation
+msgid "Column Arggregation"
+msgstr "列聚合"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__compare_with_last_period
+msgid "Compare With Last Period"
+msgstr "与上期比较"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Connection Test Failed"
+msgstr "连接测试失败"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Connection Test Successful"
+msgstr "连接测试成功"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__context
+msgid "Context"
+msgstr "上下文"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__column_arggregation__count
+msgid "Count"
+msgstr "计数"
+
+#. module: ylhc_data_source
+#: model_terms:ir.actions.act_window,help:ylhc_data_source.action_ylhc_data_source
+msgid "Create your first data_source"
+msgstr "创建您的第一个数据源"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__create_uid
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__create_uid
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__create_uid
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__create_uid
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__create_uid
+msgid "Created by"
+msgstr "创建者"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__create_date
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__create_date
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__create_date
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__create_date
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__create_date
+msgid "Created on"
+msgstr "创建于"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_auth_type__custom
+msgid "Custom Header"
+msgstr "自定义请求头"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_header_name
+msgid "Custom authentication header name (e.g., X-API-Key)"
+msgstr "自定义认证请求头名称（例如：X-API-Key）"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_header_value
+msgid "Custom authentication header value"
+msgstr "自定义认证请求头值"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Custom header name and value required"
+msgstr "需要自定义请求头名称和值"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_method__delete
+msgid "DELETE"
+msgstr "删除"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__data_source_type_id
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__data_source_id
+#: model:ir.module.category,name:ylhc_data_source.module_category_ylhc_data_source
+msgid "Data Source"
+msgstr "数据源"
+
+#. module: ylhc_data_source
+#: model:res.groups,name:ylhc_data_source.group_data_source_manager
+msgid "Data Source Manager"
+msgstr "数据源管理员"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__data_source_id
+msgid "Data Source Mixin"
+msgstr "数据源混入"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__data_source_name
+msgid "Data Source Name"
+msgstr "数据源名称"
+
+#. module: ylhc_data_source
+#: model:res.groups,name:ylhc_data_source.group_data_source_user
+msgid "Data Source User"
+msgstr "数据源用户"
+
+#. module: ylhc_data_source
+#: model:ir.actions.act_window,name:ylhc_data_source.action_ylhc_data_source
+#: model:ir.ui.menu,name:ylhc_data_source.menu_ylhc_data_source_root
+msgid "Data Sources"
+msgstr "数据源"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__data_source_id
+msgid "Data source mixin"
+msgstr "数据源混入"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__database_connection_id
+msgid "Database Connection"
+msgstr "数据库连接"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__type__date
+msgid "Date"
+msgstr "日期"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__date_range_name
+msgid "Date Range Name"
+msgstr "日期范围名称"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__type__datetime
+msgid "Datetime"
+msgstr "日期时间"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__datetime_range
+msgid "Datetime Range"
+msgstr "日期时间范围"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__default_code
+msgid "Default Code"
+msgstr "默认代码"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__default_json
+msgid "Default JSON"
+msgstr "默认 JSON"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__default_sql
+msgid "Default SQL"
+msgstr "默认 SQL"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__description
+msgid "Description"
+msgstr "描述"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "Description of this data_source..."
+msgstr "此数据源的描述..."
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__json_data_format__dimensions_datas
+msgid "Dimensions & Datas"
+msgstr "维度 & 数据"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__display_name
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__display_name
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__display_name
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__display_name
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__display_name
+msgid "Display Name"
+msgstr "显示名称"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__domain
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "Domain"
+msgstr "域"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Drill Field %s not found"
+msgstr "钻取字段 %s 未找到"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_response_type
+msgid "Expected response type"
+msgstr "期望的响应类型"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "External SQL query failed: %s"
+msgstr "外部 SQL 查询失败：%s"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__database_connection_id
+msgid ""
+"External database connection for SQL queries (leave empty to use Odoo "
+"database)"
+msgstr ""
+"用于 SQL 查询的外部数据库连接（留空以使用 Odoo "
+"数据库）"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__fake_field
+msgid "Fake Field"
+msgstr "假字段"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__field_id
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__field_id
+msgid "Field"
+msgstr "字段"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_field_info.py:0
+#: code:addons/ylhc_data_source/models/ylhc_order_by_info.py:0
+msgid "Field %s not found"
+msgstr "字段 %s 未找到"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__field_description
+msgid "Field Description"
+msgstr "字段描述"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__field_name
+msgid "Field Name"
+msgstr "字段名称"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__fields_as_category
+msgid "Field Name As X axis (Category)"
+msgstr "字段名称作为 X 轴（类别）"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__type
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__field_type
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__type
+msgid "Field Type"
+msgstr "字段类型"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "Fields"
+msgstr "字段"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__type__float
+msgid "Float"
+msgstr "浮点数"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__full_name
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__full_name
+msgid "Full Name"
+msgstr "全名"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_method__get
+msgid "GET"
+msgstr "获取"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__get_last_period
+msgid "Get Last Period"
+msgstr "获取上期"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__aggregation
+msgid "Group Aggregation"
+msgstr "分组聚合"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__group_by_info_ids
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__group_by
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "Group By"
+msgstr "分组依据"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_body
+msgid "HTTP Body"
+msgstr "HTTP 请求体"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "HTTP Configuration"
+msgstr "HTTP 配置"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_headers
+msgid "HTTP Headers"
+msgstr "HTTP 请求头"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_method
+msgid "HTTP Method"
+msgstr "HTTP 方法"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_params
+msgid "HTTP Parameters"
+msgstr "HTTP 参数"
+
+#. module: ylhc_data_source
+#: model_terms:ir.actions.act_window,help:ylhc_data_source.action_ylhc_data_source
+msgid "HTTP Request - Fetch data from HTTP APIs (with authentication support)"
+msgstr "HTTP 请求 - 从 HTTP API 获取数据（支持认证）"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "HTTP Source"
+msgstr "HTTP 源"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_timeout
+msgid "HTTP Timeout (seconds)"
+msgstr "HTTP 超时（秒）"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_url
+msgid "HTTP URL"
+msgstr "HTTP 网址"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "HTTP URL not specified"
+msgstr "未指定 HTTP 网址"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_type
+msgid "HTTP authentication method"
+msgstr "HTTP 认证方法"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_body
+msgid "HTTP request body (JSON or text)"
+msgstr "HTTP 请求体（JSON 或文本）"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "HTTP request failed: %s"
+msgstr "HTTP 请求失败：%s"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_headers
+msgid "HTTP request headers (JSON object)"
+msgstr "HTTP 请求头（JSON 对象）"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_method
+msgid "HTTP request method"
+msgstr "HTTP 请求方法"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_params
+msgid "HTTP request parameters (JSON object)"
+msgstr "HTTP 请求参数（JSON 对象）"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "HTTP request timeout"
+msgstr "HTTP 请求超时"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__has_group_by
+msgid "Has Group By"
+msgstr "有分组依据"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__has_time_field
+msgid "Has Time Fields"
+msgstr "有时间字段"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__hidden
+msgid "Hide"
+msgstr "隐藏"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__id
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__id
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__id
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__id
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__is_inner_data_source
+msgid "Inner Data Source"
+msgstr "内部数据源"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__type__integer
+msgid "Integer"
+msgstr "整数"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Invalid HTTP headers: %s"
+msgstr "无效的 HTTP 请求头：%s"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Invalid HTTP parameters: %s"
+msgstr "无效的 HTTP 参数：%s"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__category
+msgid "Is Category"
+msgstr "是类别"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_response_type__json
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "JSON"
+msgstr "JSON"
+
+#. module: ylhc_data_source
+#: model_terms:ir.actions.act_window,help:ylhc_data_source.action_ylhc_data_source
+msgid "JSON Data - Use static JSON data"
+msgstr "JSON 数据 - 使用静态 JSON 数据"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "JSON Source"
+msgstr "JSON 源"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "JSON data not specified"
+msgstr "未指定 JSON 数据"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_response_path
+msgid "JSON path to extract data from response (e.g., data.items)"
+msgstr "从响应中提取数据的 JSON 路径（例如：data.items）"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__json_data
+msgid "Json Data"
+msgstr "JSON 数据"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__json_data_format
+msgid "Json Data Format"
+msgstr "JSON 数据格式"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_field_info__aggregation
+msgid "Just when there has group by field"
+msgstr "仅当有分组字段时"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__json_data_format__key_val
+msgid "Key & Val"
+msgstr "键 & 值"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__last_result
+msgid "Last Result"
+msgstr "最后结果"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__write_uid
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__write_uid
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__write_uid
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__write_uid
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__write_uid
+msgid "Last Updated by"
+msgstr "最后更新者"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__write_date
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__write_date
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__write_date
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__write_date
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__write_date
+msgid "Last Updated on"
+msgstr "最后更新于"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "Leave empty to use Odoo database"
+msgstr "留空以使用 Odoo 数据库"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__limit
+msgid "Limit"
+msgstr "限制"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Link Action Field %s not found"
+msgstr "链接操作字段 %s 未找到"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Link To Config %s not found"
+msgstr "链接到配置 %s 未找到"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__column_arggregation__max
+msgid "Max"
+msgstr "最大值"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__measure
+msgid "Measure"
+msgstr "度量"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_field_info.py:0
+msgid "Measure and Category can not be both True"
+msgstr "度量和类别不能同时为真"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__measure
+msgid "Measure(Y axis)"
+msgstr "度量（Y 轴）"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__method
+msgid "Method"
+msgstr "方法"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__column_arggregation__min
+msgid "Min"
+msgstr "最小值"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__model_id
+msgid "Model"
+msgstr "模型"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+#: code:addons/ylhc_data_source/models/ylhc_field_info.py:0
+#: code:addons/ylhc_data_source/models/ylhc_order_by_info.py:0
+msgid "Model %s not found"
+msgstr "模型 %s 未找到"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__model_field_ids
+msgid "Model Fields"
+msgstr "模型字段"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__model_name
+msgid "Model Name"
+msgstr "模型名称"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "Model Source"
+msgstr "模型源"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Model not specified"
+msgstr "未指定模型"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__multi_group_by
+msgid "Multi Group By"
+msgstr "多分组依据"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__name
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__name
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__field_name
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "Name"
+msgstr "名称"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_auth_type__none
+msgid "No Authentication"
+msgstr "无认证"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "Non-Internal"
+msgstr "非内部"
+
+#. module: ylhc_data_source
+#: model_terms:ir.actions.act_window,help:ylhc_data_source.action_ylhc_data_source
+msgid "Odoo Models - Query data from any Odoo model"
+msgstr "Odoo 模型 - 从任何 Odoo 模型查询数据"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Only SELECT queries are allowed"
+msgstr "仅允许 SELECT 查询"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__order_by_info_ids
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "Order By"
+msgstr "排序依据"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_order_by_info.py:0
+msgid "Order Type %s not found"
+msgstr "排序类型 %s 未找到"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__type__other
+msgid "Other"
+msgstr "其他"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_method__patch
+msgid "PATCH"
+msgstr "补丁"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_method__post
+msgid "POST"
+msgstr "发送"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_method__put
+msgid "PUT"
+msgstr "更新"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__parameter_ids
+msgid "Parameters"
+msgstr "参数"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_password
+msgid "Password"
+msgstr "密码"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_password
+msgid "Password for Basic Auth"
+msgstr "基本认证的密码"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source_base.py:0
+msgid "Please set model fields, group by, order by or limit!"
+msgstr "请设置模型字段、分组、排序或限制！"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__previous_end_time
+msgid "Previous End Time"
+msgstr "上一结束时间"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__previous_start_time
+msgid "Previous Start Time"
+msgstr "上一开始时间"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "Python"
+msgstr "Python"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__python_code
+msgid "Python Code"
+msgstr "Python 代码"
+
+#. module: ylhc_data_source
+#: model_terms:ir.actions.act_window,help:ylhc_data_source.action_ylhc_data_source
+msgid "Python Code - Execute custom Python code"
+msgstr "Python 代码 - 执行自定义 Python 代码"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Python code must set a \"result\" variable"
+msgstr "Python 代码必须设置 \"result\" 变量"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Python code not specified"
+msgstr "未指定 Python 代码"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__range_end_time
+msgid "Range End Time"
+msgstr "范围结束时间"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__range_start_time
+msgid "Range Start Time"
+msgstr "范围开始时间"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__data_source_field_ids
+msgid "Raw Fields"
+msgstr "原始字段"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__relative_to
+msgid "Relative To"
+msgstr "相对于"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "Request Body"
+msgstr "请求体"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "Request Headers"
+msgstr "请求头"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "Request Parameters"
+msgstr "请求参数"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_timeout
+msgid "Request timeout in seconds"
+msgstr "请求超时（秒）"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__res_id
+msgid "Res Id"
+msgstr "资源 ID"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_response_path
+msgid "Response Data Path"
+msgstr "响应数据路径"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_response_type
+msgid "Response Type"
+msgstr "响应类型"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__result_type_id
+msgid "Result Type"
+msgstr "结果类型"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__result_type_name
+msgid "Result Type Name"
+msgstr "结果类型名称"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "SELECT * FROM table_name WHERE condition"
+msgstr "SELECT * FROM table_name WHERE condition"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "SQL"
+msgstr "SQL"
+
+#. module: ylhc_data_source
+#: model_terms:ir.actions.act_window,help:ylhc_data_source.action_ylhc_data_source
+msgid "SQL Queries - Execute custom SQL queries (supports external databases)"
+msgstr "SQL 查询 - 执行自定义 SQL 查询（支持外部数据库）"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "SQL Source"
+msgstr "SQL 源"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "SQL query not specified"
+msgstr "未指定 SQL 查询"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__search_info
+msgid "Search Info"
+msgstr "搜索信息"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__search_key
+msgid "Search Key"
+msgstr "搜索键"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "Search data_sources"
+msgstr "搜索数据源"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__sequence
+msgid "Sequence"
+msgstr "顺序"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__series_type_id
+msgid "Series Type"
+msgstr "系列类型"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__series_type_name
+msgid "Series Type Name"
+msgstr "系列类型名称"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__show_category
+msgid "Show Category"
+msgstr "显示类别"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__show_compare_with_last_period
+msgid "Show Compare With Last Period"
+msgstr "显示与上期比较"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__show_get_last_period
+msgid "Show Get Last Period"
+msgstr "显示获取上期"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__show_group_by
+msgid "Show Group By"
+msgstr "显示分组依据"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__show_measure
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__show_measure
+msgid "Show Measure"
+msgstr "显示度量"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__show_time
+msgid "Show Time"
+msgstr "显示时间"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_search
+msgid "Source Type"
+msgstr "源类型"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__data_source_type_name
+msgid "Source Type Name"
+msgstr "源类型名称"
+
+#. module: ylhc_data_source
+#: model:ir.ui.menu,name:ylhc_data_source.menu_ylhc_data_source
+msgid "Sources"
+msgstr "源"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__sql
+msgid "Sql"
+msgstr "SQL"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source_base.py:0
+msgid "Sql Error: %s"
+msgstr "SQL 错误：%s"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__start_time
+msgid "Start Time"
+msgstr "开始时间"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Successfully collected %d records from data source."
+msgstr "已成功从数据源收集 %d 条记录。"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source_field__column_arggregation__sum
+msgid "Sum"
+msgstr "求和"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__supported_series_type_ids
+msgid "Supported Series Types"
+msgstr "支持的系列类型"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_response_type__text
+msgid "Text"
+msgstr "文本"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__fields_as_category
+msgid "This field is used to indicate whether the field is a category or not"
+msgstr "此字段用于指示该字段是否为类别"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__search_info
+msgid "This field is used to store search info"
+msgstr "此字段用于存储搜索信息"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__fake_field
+msgid "This field is used to trigger onchange event"
+msgstr "此字段用于触发 onchange 事件"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_token
+msgid "Token"
+msgstr "令牌"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Token required for Bearer authentication"
+msgstr "Bearer 认证需要令牌"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_url
+msgid "URL for HTTP request"
+msgstr "HTTP 请求的网址"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Unsupported HTTP method: %s"
+msgstr "不支持的 HTTP 方法：%s"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__use_external_db
+msgid "Use External Database"
+msgstr "使用外部数据库"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__sql
+msgid "User can use custom sql to get datas"
+msgstr "用户可以使用自定义 SQL 获取数据"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_username
+msgid "Username"
+msgstr "用户名"
+
+#. module: ylhc_data_source
+#. odoo-python
+#: code:addons/ylhc_data_source/models/ylhc_data_source.py:0
+msgid "Username and password required for Basic Auth"
+msgstr "基本认证需要用户名和密码"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__http_auth_username
+msgid "Username for Basic Auth"
+msgstr "基本认证的用户名"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_data_source__use_external_db
+msgid "Whether to use external database connection"
+msgstr "是否使用外部数据库连接"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_data_source__http_response_type__xml
+msgid "XML"
+msgstr "XML"
+
+#. module: ylhc_data_source
+#: model:ir.model,name:ylhc_data_source.model_ylhc_dashboard_order_by_info
+msgid "Ylhc Dashboard Chart Order By Info"
+msgstr "个性化仪表板帼图表排序信息"
+
+#. module: ylhc_data_source
+#: model:ir.model,name:ylhc_data_source.model_ylhc_dashboard_data_source
+msgid "Ylhc Dashboard Data Source"
+msgstr "Ylhc 仪表板数据源"
+
+#. module: ylhc_data_source
+#: model:ir.model,name:ylhc_data_source.model_ylhc_dashboard_data_source_base
+msgid "Ylhc Dashboard Data Source Base"
+msgstr "个性化仪表板数据源基础"
+
+#. module: ylhc_data_source
+#: model:ir.model,name:ylhc_data_source.model_ylhc_dashboard_field_info
+msgid "Ylhc Dashboard Field Info"
+msgstr "个性化仪表板字段信息"
+
+#. module: ylhc_data_source
+#: model:ir.model,name:ylhc_data_source.model_ylhc_dashboard_data_source_field
+msgid "Ylhc Raw Field Info"
+msgstr "个性化原始字段信息"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "Your code must set a <code>result</code> variable containing the data."
+msgstr "您的代码必须设置一个包含数据的 <code>result</code> 变量。"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "[{'name': 'John', 'age': 30}, {'name': 'Mike', 'age': 25}]"
+msgstr "[{'name': 'John', 'age': 30}, {'name': 'Mike', 'age': 25}]"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source__active
+msgid "active"
+msgstr "活跃"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_order_by_info__order_type__asc
+msgid "asc"
+msgstr "升序"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__data_source_id
+msgid "data source mixin"
+msgstr "数据源混入"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "data.items"
+msgstr "data.items"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "data_source"
+msgstr "data_source"
+
+#. module: ylhc_data_source
+#: model:ir.module.category,description:ylhc_data_source.module_category_ylhc_data_source
+msgid "data_source Management for Dashboard"
+msgstr "仪表板的 data_source 管理"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_tree
+msgid "data_sources"
+msgstr "数据源"
+
+#. module: ylhc_data_source
+#: model_terms:ir.actions.act_window,help:ylhc_data_source.action_ylhc_data_source
+msgid "data_sources allow you to gather data from multiple sources:"
+msgstr "数据源允许您从多个来源收集数据："
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_group_by_info__granularity__day
+msgid "day"
+msgstr "天"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_order_by_info__order_type__desc
+msgid "desc"
+msgstr "降序"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__field_description
+msgid "description"
+msgstr "描述"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__end_time
+msgid "end time"
+msgstr "结束时间"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__field_id
+msgid "field"
+msgstr "字段"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__field_description
+msgid "field description"
+msgstr "字段描述"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__field_name
+msgid "field name"
+msgstr "字段名称"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__field_type
+msgid "field type"
+msgstr "字段类型"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__full_name
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__full_name
+msgid "full name"
+msgstr "全名"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__granularity
+msgid "granularity"
+msgstr "粒度"
+
+#. module: ylhc_data_source
+#: model:ir.model,name:ylhc_data_source.model_ylhc_dashboard_group_by_info
+msgid "group by info"
+msgstr "分组信息"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_group_by_info__granularity__hour
+msgid "hour"
+msgstr "小时"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "https://api.example.com/data"
+msgstr "https://api.example.com/data"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_group_by_info__granularity__minute
+msgid "minute"
+msgstr "分钟"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_group_by_info__granularity__month
+msgid "month"
+msgstr "月"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__order_type
+msgid "order type"
+msgstr "排序类型"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_group_by_info__granularity__second
+msgid "second"
+msgstr "秒"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_data_source_field__sequence
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__sequence
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__sequence
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_order_by_info__sequence
+msgid "sequence"
+msgstr "顺序"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__show_category
+msgid "show category"
+msgstr "显示类别"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_group_by_info__show_granularity
+msgid "show granularity"
+msgstr "显示粒度"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__title
+msgid "title"
+msgstr "标题"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,field_description:ylhc_data_source.field_ylhc_dashboard_field_info__field_type
+msgid "type"
+msgstr "类型"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_field_info__field_type
+msgid "use for front compute"
+msgstr "用于前端计算"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields,help:ylhc_data_source.field_ylhc_dashboard_field_info__search_key
+msgid "use for search key in search view"
+msgstr "在搜索视图中用作搜索键"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_group_by_info__granularity__week
+msgid "week"
+msgstr "周"
+
+#. module: ylhc_data_source
+#: model:ir.model.fields.selection,name:ylhc_data_source.selection__ylhc_dashboard_group_by_info__granularity__year
+msgid "year"
+msgstr "年"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "{\"Content-Type\": \"application/json\"}"
+msgstr "{\"Content-Type\": \"application/json\"}"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "{\"page\": 1, \"limit\": 100}"
+msgstr "{\"page\": 1, \"limit\": 100}"
+
+#. module: ylhc_data_source
+#: model_terms:ir.ui.view,arch_db:ylhc_data_source.view_ylhc_data_source_form
+msgid "{\"query\": \"search term\"}"
+msgstr "{\"query\": \"search term\"}"

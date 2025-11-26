@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="color_picker_template" xml:space="preserve">
+
+    <!-- color_picker template -->
+    <t t-name="ylhc_dashboard.color_picker">
+        <div class="ylhc-color-picker">
+            <input class="color-picker-input" t-ref="root" />
+        </div>
+    </t>
+
+</templates>

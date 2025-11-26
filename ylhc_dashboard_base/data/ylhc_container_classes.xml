@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Container Category -->
+        <record id="ylhc_dashboard_base.container_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Container</field>
+            <field name="code">container</field>
+            <field name="icon">fa-square</field>
+            <field name="color">#2c3e50</field>
+            <field name="sequence">110</field>
+        </record>
+
+        <!-- Container Classes -->
+        <record id="ylhc_dashboard_base.container" model="ylhc_dashboard.classes">
+            <field name="name">.container</field>
+            <field name="description">响应式容器，最大宽度适应屏幕尺寸</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="container" style="background: #2c3e50; height: 60px; margin: 0 auto; padding: 10px; color: white; text-align: center;">
+                        Container
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.container_fluid" model="ylhc_dashboard.classes">
+            <field name="name">.container-fluid</field>
+            <field name="description">流体容器，100%宽度</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="container-fluid" style="background: #2c3e50; height: 60px; width: 100%; padding: 10px; color: white; text-align: center;">
+                        Container Fluid
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.container_sm" model="ylhc_dashboard.classes">
+            <field name="name">.container-sm</field>
+            <field name="description">小屏容器，最大宽度540px</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="container-sm" style="background: #2c3e50; height: 60px; max-width: 540px; margin: 0 auto; padding: 10px; color: white; text-align: center;">
+                        Container SM
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.container_md" model="ylhc_dashboard.classes">
+            <field name="name">.container-md</field>
+            <field name="description">中等屏容器，最大宽度720px</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="container-md" style="background: #2c3e50; height: 60px; max-width: 720px; margin: 0 auto; padding: 10px; color: white; text-align: center;">
+                        Container MD
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.container_lg" model="ylhc_dashboard.classes">
+            <field name="name">.container-lg</field>
+            <field name="description">大屏容器，最大宽度960px</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="container-lg" style="background: #2c3e50; height: 60px; max-width: 960px; margin: 0 auto; padding: 10px; color: white; text-align: center;">
+                        Container LG
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.container_xl" model="ylhc_dashboard.classes">
+            <field name="name">.container-xl</field>
+            <field name="description">超大屏容器，最大宽度1140px</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="container-xl" style="background: #2c3e50; height: 60px; max-width: 1140px; margin: 0 auto; padding: 10px; color: white; text-align: center;">
+                        Container XL
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.container_xxl" model="ylhc_dashboard.classes">
+            <field name="name">.container-xxl</field>
+            <field name="description">超超大屏容器，最大宽度1320px</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="container-xxl" style="background: #2c3e50; height: 60px; max-width: 1320px; margin: 0 auto; padding: 10px; color: white; text-align: center;">
+                        Container XXL
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <!-- Wrapper Classes -->
+        <record id="ylhc_dashboard_base.wrapper" model="ylhc_dashboard.classes">
+            <field name="name">.wrapper</field>
+            <field name="description">通用包装器容器</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="wrapper" style="background: #34495e; height: 60px; padding: 10px; color: white; text-align: center;">
+                        Wrapper
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.content_wrapper" model="ylhc_dashboard.classes">
+            <field name="name">.content-wrapper</field>
+            <field name="description">内容包装器容器</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="content-wrapper" style="background: #34495e; height: 60px; padding: 15px; color: white; text-align: center;">
+                        Content Wrapper
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.section_wrapper" model="ylhc_dashboard.classes">
+            <field name="name">.section-wrapper</field>
+            <field name="description">区块包装器容器</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="section-wrapper" style="background: #34495e; height: 60px; padding: 20px; color: white; text-align: center;">
+                        Section Wrapper
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <!-- Box Classes -->
+        <record id="ylhc_dashboard_base.box" model="ylhc_dashboard.classes">
+            <field name="name">.box</field>
+            <field name="description">基础盒子容器</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="box" style="background: #95a5a6; height: 60px; padding: 10px; color: white; text-align: center; border-radius: 4px;">
+                        Box
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.box_shadow" model="ylhc_dashboard.classes">
+            <field name="name">.box-shadow</field>
+            <field name="description">带阴影的盒子容器</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="box-shadow" style="background: #95a5a6; height: 60px; padding: 10px; color: white; text-align: center; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                        Box Shadow
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.card_container" model="ylhc_dashboard.classes">
+            <field name="name">.card-container</field>
+            <field name="description">卡片容器</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="card-container" style="background: white; height: 80px; padding: 15px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); text-align: center; line-height: 50px;">
+                        Card Container
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <!-- Panel Classes -->
+        <record id="ylhc_dashboard_base.panel" model="ylhc_dashboard.classes">
+            <field name="name">.panel</field>
+            <field name="description">面板容器</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="panel" style="background: #bdc3c7; height: 60px; padding: 10px; color: #2c3e50; text-align: center; border: 1px solid #95a5a6;">
+                        Panel
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.panel_header" model="ylhc_dashboard.classes">
+            <field name="name">.panel-header</field>
+            <field name="description">面板头部容器</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="panel-header" style="background: #7f8c8d; height: 40px; padding: 8px 15px; color: white; text-align: center; border-bottom: 1px solid #95a5a6;">
+                        Panel Header
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.panel_body" model="ylhc_dashboard.classes">
+            <field name="name">.panel-body</field>
+            <field name="description">面板主体容器</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="panel-body" style="background: white; height: 60px; padding: 15px; color: #2c3e50; text-align: center; border: 1px solid #95a5a6;">
+                        Panel Body
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.panel_footer" model="ylhc_dashboard.classes">
+            <field name="name">.panel-footer</field>
+            <field name="description">面板底部容器</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 10px;">
+                    <div class="panel-footer" style="background: #ecf0f1; height: 40px; padding: 8px 15px; color: #7f8c8d; text-align: center; border-top: 1px solid #95a5a6;">
+                        Panel Footer
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.container_class_category"/>
+        </record>
+
+    </data>
+</odoo>

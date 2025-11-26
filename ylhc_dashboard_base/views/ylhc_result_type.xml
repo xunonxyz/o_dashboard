@@ -1,0 +1,36 @@
+
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="ylhc_dashboard_base.result_type_list">
+            <field name="name">Result Type list </field>
+            <field name="model">ylhc_dashboard.result_type</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name" string="name"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard_base.result_type_form">
+            <field name="name">Result Type form </field>
+            <field name="model">ylhc_dashboard.result_type</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" string="Name"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ylhc_dashboard_base.result_type_act_window">
+            <field name="name">Result Type</field>
+            <field name="res_model">ylhc_dashboard.result_type</field>
+            <field name="view_mode">list,form</field>
+        </record>
+        
+    </data>
+</odoo>

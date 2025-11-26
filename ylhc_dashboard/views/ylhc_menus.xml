@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Menu items -->
+        <menuitem name="Dashboard"
+                  id="ylhc_dashboard.root_menu"
+                  sequence="0"
+                  groups="ylhc_dashboard.manager"
+                  web_icon="ylhc_dashboard,static/description/icon.png"/>
+
+        <menuitem name="Dashboard Manage"
+                  id="ylhc_dashboard.dashboard_menu"
+                  parent="ylhc_dashboard.root_menu"
+                  sequence="0"
+                  action="ylhc_dashboard.dashboard_act_window"/>    
+
+        <!-- data source  -->
+        <menuitem id="menu_dashboard_data_source_root"
+                  name="Data Sources"
+                  parent="ylhc_dashboard.root_menu"
+                  sequence="10"
+                  groups="ylhc_data_source.group_data_source_user"/>
+        
+                <menuitem id="menu_dashboard_data_source"
+                        name="Sources"
+                        parent="menu_dashboard_data_source_root"
+                        action="ylhc_data_source.action_ylhc_data_source"
+                        sequence="10"/>
+
+        <menuitem name="Dashboard Resource"
+                  id="ylhc_dashboard.dashboard_resource_menu"
+                  parent="ylhc_dashboard.root_menu"
+                  sequence="1"/>
+
+            <menuitem name="Blocks" 
+                id="ylhc_dashboard.block_template_menu"
+                sequence="2"
+                parent="ylhc_dashboard.dashboard_resource_menu" 
+                action="ylhc_dashboard_base.block_act_window"/> 
+
+            <menuitem 
+                name="Assets" 
+                id="ylhc_dashboard.assets_menu" 
+                sequence="3"
+                parent="ylhc_dashboard.dashboard_resource_menu" 
+                action="ylhc_dashboard_base.assets_act_window"/>
+
+                <menuitem name="Assets Type" 
+                    id="ylhc_dashboard.assets_type_menu" 
+                    parent="ylhc_dashboard.dashboard_resource_menu" 
+                    action="ylhc_dashboard_base.assets_type_act_window"/>  
+
+                <!-- Menu Item -->
+                <menuitem id="menu_ylhc_html_block_category"
+                    name="HTML Block Categories"
+                    parent="ylhc_dashboard.dashboard_resource_menu"
+                    action="ylhc_dashboard_base.action_ylhc_html_block_category"
+                    sequence="20"/>
+
+                <!-- Menu Item -->
+                <menuitem 
+                    id="menu_ylhc_html_block"
+                    name="HTML Blocks"
+                    parent="ylhc_dashboard.dashboard_resource_menu"
+                    action="ylhc_dashboard_base.action_ylhc_html_block"
+                    sequence="50"/>
+
+                <!-- class -->
+                <menuitem id="menu_ylhc_class"
+                        name="Style Classes"
+                        parent="ylhc_dashboard.dashboard_resource_menu"
+                        action="ylhc_dashboard_base.classes_act_window"
+                        sequence="60"/>
+
+    </data>
+</odoo>

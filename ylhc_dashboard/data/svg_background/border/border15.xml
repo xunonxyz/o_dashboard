@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 16 - BorderBox2 Style (Simplified) -->
+        <record id="svg_background_border_16" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 16</field>
+            <field name="sequence">160</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg" 
+     style="${reverse ? 'transform: rotate(180deg);' : ''}">
+    <defs>
+        <!-- 简洁边框效果 -->
+        <filter id="simple-border-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="${glowIntensity}" result="coloredBlur"/>
+            <feFlood flood-color="${colors[0]}" flood-opacity="${glowOpacity}" result="glowColor"/>
+            <feComposite in="glowColor" in2="coloredBlur" operator="in" result="softGlow"/>
+            <feMerge>
+                <feMergeNode in="softGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- 角点效果 -->
+        <filter id="dot-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="${dotGlowIntensity}" result="blur"/>
+            <feFlood flood-color="${colors[0]}" flood-opacity="${dotGlowOpacity}" result="dotColor"/>
+            <feComposite in="dotColor" in2="blur" operator="in" result="glowedDot"/>
+            <feMerge>
+                <feMergeNode in="glowedDot"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- 背景区域（可选） -->
+    <polygon 
+        fill="${backgroundColor}" 
+        points="${bgInset},${bgInset} ${width - bgInset},${bgInset} ${width - bgInset},${height - bgInset} ${bgInset},${height - bgInset}"
+        opacity="${bgOpacity}"
+    >
+        <animate attributeName="opacity" values="${bgOpacity};${bgOpacity * bgFadeScale};${bgOpacity}" dur="${bgAnimDur}s" repeatCount="indefinite"/>
+    </polygon>
+
+    <!-- 外层边框 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="${outerStrokeWidth}"
+        fill="none"
+        stroke-linejoin="round"
+        points="${outerInset},${outerInset} ${width - outerInset},${outerInset} ${width - outerInset},${height - outerInset} ${outerInset},${height - outerInset} ${outerInset},${outerInset}"
+        filter="url(#simple-border-glow)"
+        opacity="${outerBorderOpacity}"
+    >
+        <animate attributeName="opacity" values="${outerBorderOpacity};${outerBorderOpacity * outerFadeScale};${outerBorderOpacity}" dur="${outerAnimDur}s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 内层边框 -->
+    <polyline 
+        stroke="${colors[1]}" 
+        stroke-width="${innerStrokeWidth}"
+        fill="none"
+        stroke-linejoin="round"
+        points="${innerInset},${innerInset} ${width - innerInset},${innerInset} ${width - innerInset},${height - innerInset} ${innerInset},${height - innerInset} ${innerInset},${innerInset}"
+        filter="url(#simple-border-glow)"
+        opacity="${innerBorderOpacity}"
+    >
+        <animate attributeName="opacity" values="${innerBorderOpacity};${innerBorderOpacity * innerFadeScale};${innerBorderOpacity}" dur="${innerAnimDur}s" begin="${innerAnimDelay}s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 四个角的圆点装饰 -->
+    <!-- 左上角 -->
+    <circle 
+        fill="${colors[0]}" 
+        cx="${dotDistance}" 
+        cy="${dotDistance}" 
+        r="${dotRadius}"
+        filter="url(#dot-glow)"
+        opacity="${dotOpacity}"
+    >
+        <animate attributeName="r" values="${dotRadius};${dotRadius * dotPulseScale};${dotRadius}" dur="${dotAnimDur}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="${dotOpacity};${dotOpacity * dotFadeScale};${dotOpacity}" dur="${dotAnimDur}s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 右上角 -->
+    <circle 
+        fill="${colors[0]}" 
+        cx="${width - dotDistance}" 
+        cy="${dotDistance}" 
+        r="${dotRadius}"
+        filter="url(#dot-glow)"
+        opacity="${dotOpacity}"
+    >
+        <animate attributeName="r" values="${dotRadius};${dotRadius * dotPulseScale};${dotRadius}" dur="${dotAnimDur}s" begin="${dotAnimDelay}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="${dotOpacity};${dotOpacity * dotFadeScale};${dotOpacity}" dur="${dotAnimDur}s" begin="${dotAnimDelay}s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 右下角 -->    
+    <circle 
+        fill="${colors[0]}" 
+        cx="${width - dotDistance}" 
+        cy="${height - dotDistance}" 
+        r="${dotRadius}"
+        filter="url(#dot-glow)"
+        opacity="${dotOpacity}"
+    >
+        <animate attributeName="r" values="${dotRadius};${dotRadius * dotPulseScale};${dotRadius}" dur="${dotAnimDur}s" begin="${dotAnimDelay * 2}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="${dotOpacity};${dotOpacity * dotFadeScale};${dotOpacity}" dur="${dotAnimDur}s" begin="${dotAnimDelay * 2}s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 左下角 -->
+    <circle 
+        fill="${colors[0]}" 
+        cx="${dotDistance}" 
+        cy="${height - dotDistance}" 
+        r="${dotRadius}"
+        filter="url(#dot-glow)"
+        opacity="${dotOpacity}"
+    >
+        <animate attributeName="r" values="${dotRadius};${dotRadius * dotPulseScale};${dotRadius}" dur="${dotAnimDur}s" begin="${dotAnimDelay * 3}s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="${dotOpacity};${dotOpacity * dotFadeScale};${dotOpacity}" dur="${dotAnimDur}s" begin="${dotAnimDelay * 3}s" repeatCount="indefinite"/>
+    </circle>
+</svg>
+]]>
+</field>
+            <field name="description">BorderBox2 style simplified version with clean dual borders and corner dots</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 400,
+      "minimum": 200,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 200,
+      "minimum": 150,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for borders and decorations",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["#fff", "rgba(255, 255, 255, 0.6)"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the background area",
+      "format": "color",
+      "default": "transparent"
+    },
+    "reverse": {
+      "type": "boolean",
+      "title": "Reverse Direction",
+      "description": "Whether to rotate the border 180 degrees",
+      "default": false
+    },
+    "bgInset": {
+      "type": "integer",
+      "title": "Background Inset",
+      "description": "Inset distance for background area",
+      "default": 7,
+      "minimum": 4,
+      "maximum": 15
+    },
+    "bgOpacity": {
+      "type": "number",
+      "title": "Background Opacity",
+      "description": "Opacity of background area",
+      "default": 0.1,
+      "minimum": 0,
+      "maximum": 1
+    },
+    "bgFadeScale": {
+      "type": "number",
+      "title": "Background Fade Scale",
+      "description": "Fade scale for background animation",
+      "default": 0.7,
+      "minimum": 0.3,
+      "maximum": 1
+    },
+    "bgAnimDur": {
+      "type": "number",
+      "title": "Background Animation Duration",
+      "description": "Duration of background animation in seconds",
+      "default": 8,
+      "minimum": 4,
+      "maximum": 15
+    },
+    "outerInset": {
+      "type": "integer",
+      "title": "Outer Border Inset",
+      "description": "Inset distance for outer border",
+      "default": 2,
+      "minimum": 1,
+      "maximum": 8
+    },
+    "outerStrokeWidth": {
+      "type": "integer",
+      "title": "Outer Border Width",
+      "description": "Width of outer border stroke",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 4
+    },
+    "outerBorderOpacity": {
+      "type": "number",
+      "title": "Outer Border Opacity",
+      "description": "Opacity of outer border",
+      "default": 1,
+      "minimum": 0.5,
+      "maximum": 1
+    },
+    "outerFadeScale": {
+      "type": "number",
+      "title": "Outer Border Fade Scale",
+      "description": "Fade scale for outer border animation",
+      "default": 0.6,
+      "minimum": 0.3,
+      "maximum": 1
+    },
+    "outerAnimDur": {
+      "type": "number",
+      "title": "Outer Border Animation Duration",
+      "description": "Duration of outer border animation in seconds",
+      "default": 6,
+      "minimum": 3,
+      "maximum": 12
+    },
+    "innerInset": {
+      "type": "integer",
+      "title": "Inner Border Inset",
+      "description": "Inset distance for inner border",
+      "default": 6,
+      "minimum": 3,
+      "maximum": 12
+    },
+    "innerStrokeWidth": {
+      "type": "integer",
+      "title": "Inner Border Width",
+      "description": "Width of inner border stroke",
+      "default": 1,
+      "minimum": 1,
+      "maximum": 3
+    },
+    "innerBorderOpacity": {
+      "type": "number",
+      "title": "Inner Border Opacity",
+      "description": "Opacity of inner border",
+      "default": 0.8,
+      "minimum": 0.4,
+      "maximum": 1
+    },
+    "innerFadeScale": {
+      "type": "number",
+      "title": "Inner Border Fade Scale",
+      "description": "Fade scale for inner border animation",
+      "default": 0.4,
+      "minimum": 0.2,
+      "maximum": 0.8
+    },
+    "innerAnimDur": {
+      "type": "number",
+      "title": "Inner Border Animation Duration",
+      "description": "Duration of inner border animation in seconds",
+      "default": 7,
+      "minimum": 3,
+      "maximum": 12
+    },
+    "innerAnimDelay": {
+      "type": "number",
+      "title": "Inner Border Animation Delay",
+      "description": "Animation delay for inner border in seconds",
+      "default": 1.5,
+      "minimum": 0,
+      "maximum": 5
+    },
+    "dotDistance": {
+      "type": "integer",
+      "title": "Dot Distance",
+      "description": "Distance of corner dots from edges",
+      "default": 11,
+      "minimum": 6,
+      "maximum": 20
+    },
+    "dotRadius": {
+      "type": "number",
+      "title": "Dot Radius",
+      "description": "Radius of corner dots",
+      "default": 1,
+      "minimum": 0.5,
+      "maximum": 3
+    },
+    "dotOpacity": {
+      "type": "number",
+      "title": "Dot Opacity",
+      "description": "Opacity of corner dots",
+      "default": 0.9,
+      "minimum": 0.4,
+      "maximum": 1
+    },
+    "dotPulseScale": {
+      "type": "number",
+      "title": "Dot Pulse Scale",
+      "description": "Scale factor for dot pulse animation",
+      "default": 1.8,
+      "minimum": 1.2,
+      "maximum": 3
+    },
+    "dotFadeScale": {
+      "type": "number",
+      "title": "Dot Fade Scale",
+      "description": "Fade scale for dot animation",
+      "default": 0.3,
+      "minimum": 0.1,
+      "maximum": 0.7
+    },
+    "dotAnimDur": {
+      "type": "number",
+      "title": "Dot Animation Duration",
+      "description": "Duration of dot animation in seconds",
+      "default": 4,
+      "minimum": 2,
+      "maximum": 8
+    },
+    "dotAnimDelay": {
+      "type": "number",
+      "title": "Dot Animation Delay",
+      "description": "Animation delay step for dots in seconds",
+      "default": 1,
+      "minimum": 0.5,
+      "maximum": 3
+    },
+    "glowIntensity": {
+      "type": "number",
+      "title": "Glow Intensity",
+      "description": "Intensity of border glow effect",
+      "default": 0.8,
+      "minimum": 0.2,
+      "maximum": 2
+    },
+    "glowOpacity": {
+      "type": "number",
+      "title": "Glow Opacity",
+      "description": "Opacity of border glow effect",
+      "default": 0.2,
+      "minimum": 0.1,
+      "maximum": 0.5
+    },
+    "dotGlowIntensity": {
+      "type": "number",
+      "title": "Dot Glow Intensity",
+      "description": "Intensity of dot glow effect",
+      "default": 0.6,
+      "minimum": 0.2,
+      "maximum": 1.5
+    },
+    "dotGlowOpacity": {
+      "type": "number",
+      "title": "Dot Glow Opacity",
+      "description": "Opacity of dot glow effect",
+      "default": 0.3,
+      "minimum": 0.1,
+      "maximum": 0.6
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "reverse", "bgInset", "bgOpacity", "bgFadeScale", "bgAnimDur", "outerInset", "outerStrokeWidth", "outerBorderOpacity", "outerFadeScale", "outerAnimDur", "innerInset", "innerStrokeWidth", "innerBorderOpacity", "innerFadeScale", "innerAnimDur", "innerAnimDelay", "dotDistance", "dotRadius", "dotOpacity", "dotPulseScale", "dotFadeScale", "dotAnimDur", "dotAnimDelay", "glowIntensity", "glowOpacity", "dotGlowIntensity", "dotGlowOpacity"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 400,
+  "height": 200,
+  "colors": ["#fff", "rgba(255, 255, 255, 0.6)"],
+  "backgroundColor": "transparent",
+  "reverse": false,
+  "bgInset": 7,
+  "bgOpacity": 0.1,
+  "bgFadeScale": 0.7,
+  "bgAnimDur": 8,
+  "outerInset": 2,
+  "outerStrokeWidth": 1,
+  "outerBorderOpacity": 1,
+  "outerFadeScale": 0.6,
+  "outerAnimDur": 6,
+  "innerInset": 6,
+  "innerStrokeWidth": 1,
+  "innerBorderOpacity": 0.8,
+  "innerFadeScale": 0.4,
+  "innerAnimDur": 7,
+  "innerAnimDelay": 1.5,
+  "dotDistance": 11,
+  "dotRadius": 1,
+  "dotOpacity": 0.9,
+  "dotPulseScale": 1.8,
+  "dotFadeScale": 0.3,
+  "dotAnimDur": 4,
+  "dotAnimDelay": 1,
+  "glowIntensity": 0.8,
+  "glowOpacity": 0.2,
+  "dotGlowIntensity": 0.6,
+  "dotGlowOpacity": 0.3
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

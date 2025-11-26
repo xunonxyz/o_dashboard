@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+
+    <record id="ylhc_dashboard.block_none" model="ylhc_dashboard.block">
+      <field name="name">Template none</field>
+    </record>
+    
+  </data>
+</odoo>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- percentage template -->
+        <record id="ylhc_dashboard.percentage_style_1" model="ylhc_dashboard.block">
+            <field name="name">Percentage style 1</field>
+            <field name="category_id" ref="ylhc_dashboard_base.block_category_percentage"/>
+            <field name="multi_data_source">0</field>
+            <field name="template">
+                <![CDATA[
+<h3 class="percent">0%</h3>
+]]>
+            </field>
+            <!-- demo template -->
+            <field name="demo_template">
+                <![CDATA[
+<h3 class="percent">50%</h3>
+]]>
+</field>
+			
+            <!-- styles -->
+            <field name="styles">
+                <![CDATA[
+]]>
+            </field>
+            <!-- scripts -->
+            <field name="scripts">
+                <![CDATA[
+let data_source = this.get_data_source();
+if (!data_source) {
+    return;
+}
+this.render_template();
+let params = this.get_scripts_params();
+let va1 = data_source.get_first_aggregate_column_value('sum')
+let data_source2 = data_source.filter_by_states(params['states'])
+let va2 = data_source2.get_first_aggregate_column_value('sum')
+let percentage = 0;
+if (va2 != 0) {
+    percentage = va2 / va1 * 100;
+}
+let percent_selector = params['percent_selector'] || '.percent';
+this.$el.find(percent_selector).text(percentage.toFixed(2) + '%');
+]]>
+            </field>
+            <field name="scripts_params_schema">
+<![CDATA[
+{
+    'type': 'object',
+    "properties": {
+        "states": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "percent_selector": {
+            "type": "string",
+            "default": ".percent"
+        }
+    },
+}
+]]>
+            </field>
+            <field name="scripts_params">
+<![CDATA[
+{
+    "states": [],
+    "percent_selector": ".percent"
+}
+]]>
+            </field>
+            <field name="help">
+                <![CDATA[
+                <p>Percentage block is used to show the percentage of two measures.</p>
+                <p>For example, if you want to show the percentage of the number of customers and the number of orders, you can use this block.</p>
+                <p>This block needs two data sources, and the first data source is the numerator, and the second data source is the denominator.</p>
+                <p>For example, if you have 100 customers and 50 customers have placed orders, the percentage will be 50%.</p>
+]]>
+            </field>
+        </record>
+
+    </data>
+</odoo>

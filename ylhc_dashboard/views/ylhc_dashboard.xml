@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="ylhc_dashboard.export_dashboard_act_url" model="ir.actions.act_url">
+            <field name="name">Export Dashboard</field>
+            <field name="target">new</field>
+            <field name="url">/ylhc_dashboard/export_dashboard</field>
+        </record>
+
+        <record id="ylhc_dashboard.dashboard_list" model="ir.ui.view">
+            <field name="name">Dashboard</field>
+            <field name="model">ylhc_dashboard.dashboard</field>
+            <field name="arch" type="xml">
+                <list create="0">
+
+                    <header>
+
+                        <button type="object"
+                            name="select_template"
+                            string="New"
+                            display="always"
+                            class="btn btn-primary" />
+
+                    </header>
+
+                    <field name="name"/>
+                    <field name="description"/>
+
+                    <button type="object" 
+                        name="edit_dashboard"
+                        string="Edit Board"
+                        class="btn btn-primary"
+                        icon="fa-edit"/>
+
+                    <button type="object"
+                        name="view_dashboard"
+                        string="View Board"
+                        class="btn btn-info"
+                        icon="fa-eye"/>
+
+                    <!-- full screen -->
+                    <button type="object"
+                        name="view_dashboard_full_screen"
+                        string="Full Screen"
+                        class="btn btn-info"
+                        icon="fa-expand"/>
+
+                    <button type="object"
+                        name="bind_menu_wizard"
+                        string="Bind Menu"
+                        class="btn btn-success"
+                        icon="fa-link"/>
+                        
+                </list>
+            </field>
+        </record>
+
+        <record id="ylhc_dashboard.dashboard_kanban" model="ir.ui.view">
+            <field name="name">Dashboard Kanban</field>
+            <field name="model">ylhc_dashboard.dashboard</field>
+            <field name="arch" type="xml">
+                <kanban create="0">
+
+                    <header>
+
+                        <button type="object"
+                            name="select_template"
+                            string="New"
+                            display="always"
+                            class="btn btn-primary" />
+
+                    </header>
+
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="preview"/>
+                    
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card d-flex flex-column position-relative">
+                                <!-- Kanban Menu - More Actions (Top Right) -->
+                                <div class="position-absolute" style="top: 10px; right: 0px; z-index: 10;">
+                                    <div class="dropdown">
+                                        <a href="#" class="btn btn-text text-muted" role="button" data-bs-toggle="dropdown" style="text-decoration: none; color: #666;">
+                                            <span class="fa fa-ellipsis-v" title="More actions"/>
+                                        </a>
+                                        <div class="dropdown-menu dropdown-menu-end" role="menu">
+                                            <a role="menuitem" type="edit" class="dropdown-item">
+                                                <i class="fa fa-pencil"/> Edit Record
+                                            </a>
+                                            <a role="menuitem" type="delete" class="dropdown-item">
+                                                <i class="fa fa-trash"/> Delete
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Card Header - Preview Image (Top) -->
+                                <div class="flex-shrink-0" style="margin:5px 15px;">
+                                    <t t-if="record.preview.raw_value">
+                                        <field name="preview" widget="image" class="w-100" options="{'img_class': 'object-fit-cover w-100'}" style="max-height: 150px; border-radius: 8px;"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div class="bg-primary d-flex align-items-center justify-content-center" style="height: 120px; border-radius: 8px;">
+                                            <i class="fa fa-tachometer fa-3x text-white" title="Dashboard"/>
+                                        </div>
+                                    </t>
+                                </div>
+                                
+                                <!-- Card Content - Bottom Section -->
+                                <div class="flex-grow-1 d-flex flex-column" style="padding: 0px 10px 10px 10px;">
+
+                                    <!-- Title -->
+                                    <div class="o_kanban_record_title mb-1" style="margin-left: 10px;">
+                                        <field name="name"/>
+                                    </div>
+                                    
+                                    <!-- Main Action Buttons - 2 rows, 3 buttons per row -->
+                                    <div class="mt-auto" style="margin: 0 10px 10px 10px;">
+                                        <!-- First Row -->
+                                        <div class="d-flex mb-2">
+                                            <button type="object" 
+                                                name="edit_dashboard"
+                                                class="btn btn-primary btn-sm flex-fill me-1"
+                                                style="border-radius: 6px;"
+                                                title="Edit Board">
+                                                <i class="fa fa-edit"/> Edit
+                                            </button>
+                                            <button type="object"
+                                                name="view_dashboard"
+                                                class="btn btn-info btn-sm flex-fill me-1"
+                                                style="border-radius: 6px;"
+                                                title="View Board">
+                                                <i class="fa fa-eye"/> View
+                                            </button>
+                                            <button type="object"
+                                                name="view_dashboard_full_screen"
+                                                class="btn btn-info btn-sm flex-fill"
+                                                style="border-radius: 6px;"
+                                                title="Full Screen">
+                                                <i class="fa fa-expand"/> Full
+                                            </button>
+                                        </div>
+                                        
+                                        <!-- Second Row -->
+                                        <div class="d-flex">
+                                            <button type="object"
+                                                name="bind_menu_wizard"
+                                                class="btn btn-success btn-sm flex-fill me-1"
+                                                style="border-radius: 6px;"
+                                                title="Bind Menu">
+                                                <i class="fa fa-link"/> Bind
+                                            </button>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                    
+                    <!-- Kanban Header -->
+                    <div class="o_kanban_view">
+                        <div class="o_control_panel">
+                            <div class="o_control_panel_main">
+                                <div class="o_control_panel_actions">
+                                    <button type="object"
+                                        name="select_template"
+                                        string="New"
+                                        class="btn btn-primary">
+                                        <i class="fa fa-plus"/> New Dashboard
+                                    </button>
+                                    
+                                    <button type="object"
+                                        name="get_import_action"
+                                        string="Import"
+                                        class="btn btn-primary ms-2">
+                                        <i class="fa fa-upload"/> Import Dashboard
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="ylhc_dashboard.dashboard_form" model="ir.ui.view">
+            <field name="name">Dashboard</field>
+            <field name="model">ylhc_dashboard.dashboard</field>
+            <field name="arch" type="xml">
+                <form string="Board Config">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button type="object" 
+                                name="action_view_configs"
+                                class="oe_stat_button" 
+                                icon="fa-cog"
+                                invisible="config_count == 0">
+                                <field name="config_count" widget="statinfo" string="Configs"/>
+                            </button>
+                        </div>
+                        <group>
+                            <field name="name"/>
+                            <field name="default_range"/>
+                            <field name="position_mode"/>
+                            <field name="config_count" invisible="1"/>
+                            <field name="preview" widget="image" class="oe_avatar" options="{'size_class': 'o_image_128_max'}"/>
+                            <field name="use_template" invisible="1" force_save="1" widget="boolean_toggle" readonly="1"/>
+                            <field name="inited" invisible="1"/>
+                            <field name="template_id" readonly="1" required="use_template == True" 
+                                widget="preview_many2one" 
+                                options="{'no_open': True, 'no_create_edit': True, 'no_quick_create': True, 'option_template': 'ylhc_dashboard.preview_url_auto_complete', 'extra_fields': 'preview_url'}"
+                                invisible="inited == True or use_template == False"/>
+                            <field name="binded_menu_count" invisible="1"/>
+                            <field name="binded_menu_ids" widget="many2many_tags" readonly="1" invisible="binded_menu_count == 0"/>
+                            <field name="description"/>
+                        </group>
+
+                        <!-- notebook -->
+                        <notebook>
+                        
+                            <!-- dashboard html  -->
+                            <page string="Dashboard HTML">
+                                <field name="dashboard_html" nolabel="1" widget="ace"/>
+                            </page>
+
+                            <!-- dashboard css -->
+                            <page string="Dashboard CSS">
+                                <field name="dashboard_css" nolabel="1" widget="ace"/>
+                            </page>
+
+                            <!-- dashboard css -->
+                            <page string="Custom CSS">
+                                <field name="custom_css" nolabel="1" widget="ace"/>
+                            </page>
+
+                            <!-- system_variables -->
+                            <page string="System Variables">
+                                <field name="system_variables" />
+                            </page>
+
+                            <!-- dashboard js -->
+                            <page string="Dashboard JS">
+                                <field name="dashboard_js" nolabel="1" widget="ace"/>
+                            </page>
+
+                            <page string="Js Files" invisible="use_template == False">
+                                <field name="js_file_ids" nolabel="1" widget="many2many_binary"/>
+                            </page>
+
+                            <!-- style files -->
+                            <page string="Style Files" invisible="use_template == False">
+                                <field name="style_file_ids" nolabel="1" widget="many2many_binary"/>
+                            </page>
+
+                            <!-- image files -->
+                            <page string="Image Files" invisible="use_template == False">
+                                <field name="image_file_ids" nolabel="1" widget="many2many_binary"/>
+                            </page>
+
+                            <!-- binded menu ids -->
+                            <page string="Binded Menus" invisible="inited == True">
+                                <field name="binded_menu_ids" />
+                            </page>
+                            
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- add a footer to the form -->
+        <record id="ylhc_dashboard.ylhc_dashboard_pop_form" model="ir.ui.view">
+            <field name="name">Dashboard Form Footer</field>
+            <field name="model">ylhc_dashboard.dashboard</field>
+            <field name="inherit_id" ref="ylhc_dashboard.dashboard_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <footer>
+                        <button type="object"
+                            name="edit_dashboard"
+                            string="Save"
+                            class="btn btn-primary"/>
+                        <button type="object"
+                            name="select_template"
+                            string="Back"
+                            context="{'skip_save': True}"
+                            class="btn btn-secondary"/>
+                        <button
+                            name="Cancel"
+                            string="Cancel"
+                            special="cancel"
+                            class="btn btn-secondary"/>
+                    </footer>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="ylhc_dashboard.dashboard_act_window" model="ir.actions.act_window">
+            <field name="name">Dashboard</field>
+            <field name="res_model">ylhc_dashboard.dashboard</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="view_ids" eval="[
+                (5, 0, 0),
+                (0, 0, {'view_mode': 'kanban', 'view_id': ref('ylhc_dashboard.dashboard_kanban')}),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('ylhc_dashboard.dashboard_list')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('ylhc_dashboard.dashboard_form')})
+            ]"/>
+        </record>
+                  
+    </data>
+</odoo>

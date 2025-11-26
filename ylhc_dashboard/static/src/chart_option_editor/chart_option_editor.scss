@@ -1,0 +1,72 @@
+.o_field_chart_option_editor {
+
+    .form_trait {
+        background-color: #444444;
+        .card {
+            padding: 0px;
+        }
+    }
+
+    .json-editor-btntype-toggle {
+        background-color: transparent !important;
+        border: none !important;
+        color: #fff;
+    }
+
+    table {
+        th, tr, td {
+            border: none !important;
+        }
+    }
+
+    .je-object__container .card-title {
+        display: flex !important;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .form-group label {
+        width: 160px;
+    }
+
+    [data-schemaid="root"] {
+        > h3:first-child {
+            display: none !important;
+        }
+    }
+
+    [data-schemapath^="root"] {
+        .btn-group {
+            display: none !important;
+        }
+    }
+
+    [data-schemapath^="root.color"] {
+        
+        // .btn-group {
+        //     display: block !important;
+        //     min-width: 96px;
+        //     text-align: center;
+        // }
+
+        td {
+            .btn-group {
+                text-align: left;
+            }
+        }
+    }
+
+    select {
+        option {
+            background-color: #000000;
+            color: #ffffff;
+            &:checked {
+                background-color: #666666;
+            }
+        }
+    }
+}
+
+.gjs-field-option_trait .o_form_view .o_form_sheet_bg {
+    overflow-x: hidden !important;
+}

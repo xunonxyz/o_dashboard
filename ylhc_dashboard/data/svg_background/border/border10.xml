@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 11 - BorderBox6 Style -->
+        <record id="svg_background_border_11" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 11</field>
+            <field name="sequence">110</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- 电路板效果滤镜 -->
+        <filter id="circuitFilter" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="1" result="softGlow"/>
+            <feFlood flood-color="${colors[1]}" flood-opacity="0.3" result="glowColor"/>
+            <feComposite in="glowColor" in2="softGlow" operator="in" result="coloredGlow"/>
+            <feMerge>
+                <feMergeNode in="coloredGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+
+        <!-- 圆点脉冲效果 -->
+        <filter id="dotPulseFilter" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="2" result="blur"/>
+            <feFlood flood-color="${colors[1]}" flood-opacity="0.6" result="dotGlow"/>
+            <feComposite in="dotGlow" in2="blur" operator="in" result="glowEffect"/>
+            <feMerge>
+                <feMergeNode in="glowEffect"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- 背景区域 -->
+    <polygon 
+        fill="${backgroundColor}" 
+        points="9,7 ${width - 9},7 ${width - 9},${height - 7} 9,${height - 7}"
+        filter="url(#circuitFilter)"
+    />
+
+    <!-- 四个角的圆点装饰 -->
+    <circle fill="${colors[1]}" cx="5" cy="5" r="2" filter="url(#dotPulseFilter)" opacity="0.8">
+        <animate attributeName="r" values="2;3;2" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.4;0.8" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle fill="${colors[1]}" cx="${width - 5}" cy="5" r="2" filter="url(#dotPulseFilter)" opacity="0.6">
+        <animate attributeName="r" values="2;3;2" dur="3s" begin="0.75s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" begin="0.75s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle fill="${colors[1]}" cx="${width - 5}" cy="${height - 5}" r="2" filter="url(#dotPulseFilter)" opacity="0.8">
+        <animate attributeName="r" values="2;3;2" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.4;0.8" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle fill="${colors[1]}" cx="5" cy="${height - 5}" r="2" filter="url(#dotPulseFilter)" opacity="0.6">
+        <animate attributeName="r" values="2;3;2" dur="3s" begin="2.25s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="3s" begin="2.25s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 上下横线 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="10,4 ${width - 10},4"
+        opacity="0.7"
+    >
+        <animate attributeName="opacity" values="0.7;0.4;0.7" dur="4s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="10,${height - 4} ${width - 10},${height - 4}"
+        opacity="0.5"
+    >
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="4s" begin="2s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 左右长竖线 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="5,${longLineStart} 5,${height - longLineStart}"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.3;0.6" dur="5s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${width - 5},${longLineStart} ${width - 5},${height - longLineStart}"
+        opacity="0.4"
+    >
+        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="5s" begin="2.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 左上角装饰线条 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="3,10 3,${shortLineLength1}"
+        opacity="0.8"
+    >
+        <animate attributeName="opacity" values="0.8;0.5;0.8" dur="2s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="7,30 7,${longLineLength1}"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 右上角装饰线条 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${width - 3},10 ${width - 3},${shortLineLength1}"
+        opacity="0.7"
+    >
+        <animate attributeName="opacity" values="0.7;0.4;0.7" dur="2s" begin="1s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${width - 7},30 ${width - 7},${longLineLength1}"
+        opacity="0.5"
+    >
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2s" begin="1.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 左下角装饰线条 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="3,${height - 10} 3,${height - shortLineLength1}"
+        opacity="0.6"
+    >
+        <animate attributeName="opacity" values="0.6;0.3;0.6" dur="2s" begin="1s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="7,${height - 30} 7,${height - longLineLength1}"
+        opacity="0.8"
+    >
+        <animate attributeName="opacity" values="0.8;0.5;0.8" dur="2s" begin="1.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 右下角装饰线条 -->
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${width - 3},${height - 10} ${width - 3},${height - shortLineLength1}"
+        opacity="0.5"
+    >
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="2s" repeatCount="indefinite"/>
+    </polyline>
+    
+    <polyline 
+        stroke="${colors[0]}" 
+        stroke-width="1"
+        fill="none"
+        points="${width - 7},${height - 30} ${width - 7},${height - longLineLength1}"
+        opacity="0.7"
+    >
+        <animate attributeName="opacity" values="0.7;0.4;0.7" dur="2s" begin="0.5s" repeatCount="indefinite"/>
+    </polyline>
+
+    <!-- 额外的电路板装饰元素 -->
+    <!-- 上边缘装饰点 -->
+    <circle fill="${colors[1]}" cx="${width * 0.25}" cy="4" r="1" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.9;0.6" dur="6s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle fill="${colors[1]}" cx="${width * 0.75}" cy="4" r="1" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="6s" begin="3s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 下边缘装饰点 -->
+    <circle fill="${colors[1]}" cx="${width * 0.25}" cy="${height - 4}" r="1" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.8;0.5" dur="6s" begin="2s" repeatCount="indefinite"/>
+    </circle>
+    
+    <circle fill="${colors[1]}" cx="${width * 0.75}" cy="${height - 4}" r="1" opacity="0.7">
+        <animate attributeName="opacity" values="0.7;0.3;0.7" dur="6s" begin="4s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- 左右边缘装饰线段 -->
+    <line x1="5" y1="${height * 0.3}" x2="5" y2="${height * 0.3 + 15}" stroke="${colors[1]}" stroke-width="2" opacity="0.4">
+        <animate attributeName="opacity" values="0.4;0.7;0.4" dur="3s" repeatCount="indefinite"/>
+    </line>
+    
+    <line x1="${width - 5}" y1="${height * 0.7}" x2="${width - 5}" y2="${height * 0.7 + 15}" stroke="${colors[1]}" stroke-width="2" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.3;0.6" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    </line>
+
+    <!-- 中心连接线装饰 -->
+    <line x1="${width * 0.4}" y1="${height * 0.5}" x2="${width * 0.6}" y2="${height * 0.5}" stroke="${colors[0]}" stroke-width="1" opacity="0.3">
+        <animate attributeName="opacity" values="0.3;0.6;0.3" dur="8s" repeatCount="indefinite"/>
+    </line>
+    
+    <circle fill="${colors[1]}" cx="${width * 0.5}" cy="${height * 0.5}" r="1" opacity="0.4">
+        <animate attributeName="r" values="1;2;1" dur="8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.4;0.1;0.4" dur="8s" repeatCount="indefinite"/>
+    </circle>
+</svg>
+]]>
+</field>
+            <field name="description">BorderBox6 style with circuit board decorations, corner dots and animated line segments</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 400,
+      "minimum": 150,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 200,
+      "minimum": 150,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for circuit board lines and dots",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["rgba(255, 255, 255, 0.35)", "gray"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the background polygon",
+      "format": "color",
+      "default": "transparent"
+    },
+    "longLineStart": {
+      "type": "integer",
+      "title": "Long Line Start Position",
+      "description": "Y position where the long vertical lines start from top/bottom",
+      "default": 70,
+      "minimum": 30,
+      "maximum": 100
+    },
+    "shortLineLength1": {
+      "type": "integer",
+      "title": "Short Line Length",
+      "description": "Length of the shorter corner decoration lines",
+      "default": 50,
+      "minimum": 30,
+      "maximum": 80
+    },
+    "longLineLength1": {
+      "type": "integer",
+      "title": "Long Line Length",
+      "description": "Length of the longer corner decoration lines", 
+      "default": 80,
+      "minimum": 50,
+      "maximum": 120
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "longLineStart", "shortLineLength1", "longLineLength1"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 400,
+  "height": 200,
+  "colors": ["rgba(255, 255, 255, 0.35)", "gray"],
+  "backgroundColor": "transparent",
+  "longLineStart": 70,
+  "shortLineLength1": 50,
+  "longLineLength1": 80
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

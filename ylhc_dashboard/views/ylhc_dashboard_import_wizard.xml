@@ -1,0 +1,32 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.import_wizard_form">
+            <field name="name">Import Wizard form </field>
+            <field name="model">ylhc_dashboard.import_wizard</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="file_name" string="file_name" force_save="1" invisible="1"/>
+                            <field name="file" string="file" filename="file_name"/>
+                            <field name="name" string="name"/>
+                        </group>
+
+                        <footer>
+                            <button class="btn btn-primary" type="object" name="import_dashboard" string="save" />
+                            <button class="btn btn-secondary" special="cancel" string="cancel" />
+                        </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ylhc_dashboard.import_wizard_act_window">
+            <field name="name">Import Wizard</field>
+            <field name="res_model">ylhc_dashboard.import_wizard</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

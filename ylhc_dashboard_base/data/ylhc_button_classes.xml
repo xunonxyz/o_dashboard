@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Button Category -->
+        <record id="ylhc_dashboard_base.button_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Button</field>
+            <field name="code">button</field>
+            <field name="icon">fa-hand-pointer-o</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">120</field>
+        </record>
+
+        <!-- Basic Button Classes -->
+        <record id="ylhc_dashboard_base.btn" model="ylhc_dashboard.classes">
+            <field name="name">.btn</field>
+            <field name="description">基础按钮样式，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn" style="padding: 8px 16px; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer;">
+                        基础按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_primary" model="ylhc_dashboard.classes">
+            <field name="name">.btn-primary</field>
+            <field name="description">主要按钮，蓝色背景，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-primary" style="padding: 8px 16px; border: none; background: #3498db; color: white; border-radius: 6px; cursor: pointer;">
+                        主要按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_secondary" model="ylhc_dashboard.classes">
+            <field name="name">.btn-secondary</field>
+            <field name="description">次要按钮，灰色背景，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-secondary" style="padding: 8px 16px; border: none; background: #95a5a6; color: white; border-radius: 6px; cursor: pointer;">
+                        次要按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_success" model="ylhc_dashboard.classes">
+            <field name="name">.btn-success</field>
+            <field name="description">成功按钮，绿色背景，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-success" style="padding: 8px 16px; border: none; background: #27ae60; color: white; border-radius: 6px; cursor: pointer;">
+                        成功按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_danger" model="ylhc_dashboard.classes">
+            <field name="name">.btn-danger</field>
+            <field name="description">危险按钮，红色背景，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-danger" style="padding: 8px 16px; border: none; background: #e74c3c; color: white; border-radius: 6px; cursor: pointer;">
+                        危险按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_warning" model="ylhc_dashboard.classes">
+            <field name="name">.btn-warning</field>
+            <field name="description">警告按钮，橙色背景，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-warning" style="padding: 8px 16px; border: none; background: #f39c12; color: white; border-radius: 6px; cursor: pointer;">
+                        警告按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_info" model="ylhc_dashboard.classes">
+            <field name="name">.btn-info</field>
+            <field name="description">信息按钮，青色背景，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-info" style="padding: 8px 16px; border: none; background: #17a2b8; color: white; border-radius: 6px; cursor: pointer;">
+                        信息按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <!-- Outline Button Classes -->
+        <record id="ylhc_dashboard_base.btn_outline_primary" model="ylhc_dashboard.classes">
+            <field name="name">.btn-outline-primary</field>
+            <field name="description">主要边框按钮，蓝色边框，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-outline-primary" style="padding: 8px 16px; border: 1px solid #3498db; background: transparent; color: #3498db; border-radius: 6px; cursor: pointer;">
+                        边框按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_outline_secondary" model="ylhc_dashboard.classes">
+            <field name="name">.btn-outline-secondary</field>
+            <field name="description">次要边框按钮，灰色边框，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-outline-secondary" style="padding: 8px 16px; border: 1px solid #95a5a6; background: transparent; color: #95a5a6; border-radius: 6px; cursor: pointer;">
+                        边框按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_outline_success" model="ylhc_dashboard.classes">
+            <field name="name">.btn-outline-success</field>
+            <field name="description">成功边框按钮，绿色边框，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-outline-success" style="padding: 8px 16px; border: 1px solid #27ae60; background: transparent; color: #27ae60; border-radius: 6px; cursor: pointer;">
+                        成功边框
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_outline_danger" model="ylhc_dashboard.classes">
+            <field name="name">.btn-outline-danger</field>
+            <field name="description">危险边框按钮，红色边框，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-outline-danger" style="padding: 8px 16px; border: 1px solid #e74c3c; background: transparent; color: #e74c3c; border-radius: 6px; cursor: pointer;">
+                        危险边框
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <!-- Button Sizes -->
+        <record id="ylhc_dashboard_base.btn_sm" model="ylhc_dashboard.classes">
+            <field name="name">.btn-sm</field>
+            <field name="description">小尺寸按钮，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-sm" style="padding: 4px 8px; font-size: 12px; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer;">
+                        小按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_lg" model="ylhc_dashboard.classes">
+            <field name="name">.btn-lg</field>
+            <field name="description">大尺寸按钮，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-lg" style="padding: 12px 24px; font-size: 16px; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer;">
+                        大按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_block" model="ylhc_dashboard.classes">
+            <field name="name">.btn-block</field>
+            <field name="description">块级按钮，占满容器宽度，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-block" style="width: 100%; padding: 8px 16px; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer;">
+                        块级按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <!-- Special Button Classes -->
+        <record id="ylhc_dashboard_base.btn_link" model="ylhc_dashboard.classes">
+            <field name="name">.btn-link</field>
+            <field name="description">链接样式按钮，无边框背景</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-link" style="padding: 8px 16px; border: none; background: transparent; color: #3498db; text-decoration: underline; cursor: pointer;">
+                        链接按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_transparent" model="ylhc_dashboard.classes">
+            <field name="name">.btn-transparent</field>
+            <field name="description">透明按钮，悬停时显示，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-transparent" style="padding: 8px 16px; border: 1px solid transparent; background: transparent; color: #7f8c8d; border-radius: 6px; cursor: pointer; opacity: 0.7;">
+                        透明按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_delete" model="ylhc_dashboard.classes">
+            <field name="name">.btn-delete</field>
+            <field name="description">删除按钮，默认透明悬停显示，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-delete" style="padding: 6px 8px; border: none; background: rgba(231, 76, 60, 0.1); color: #e74c3c; border-radius: 6px; cursor: pointer; opacity: 0.8;">
+                        ×
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <!-- Button Groups -->
+        <record id="ylhc_dashboard_base.btn_group" model="ylhc_dashboard.classes">
+            <field name="name">.btn-group</field>
+            <field name="description">按钮组容器，统一间距排列</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="btn-group" style="display: flex; gap: 8px;">
+                        <button style="padding: 8px 16px; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer;">按钮1</button>
+                        <button style="padding: 8px 16px; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer;">按钮2</button>
+                        <button style="padding: 8px 16px; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer;">按钮3</button>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_group_vertical" model="ylhc_dashboard.classes">
+            <field name="name">.btn-group-vertical</field>
+            <field name="description">垂直按钮组容器，统一间距排列</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="btn-group-vertical" style="display: flex; flex-direction: column; gap: 8px; width: 120px;">
+                        <button style="padding: 8px 16px; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer;">按钮1</button>
+                        <button style="padding: 8px 16px; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer;">按钮2</button>
+                        <button style="padding: 8px 16px; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer;">按钮3</button>
+                    </div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <!-- Button States -->
+        <record id="ylhc_dashboard_base.btn_disabled" model="ylhc_dashboard.classes">
+            <field name="name">.btn-disabled</field>
+            <field name="description">禁用状态按钮，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-disabled" style="padding: 8px 16px; border: 1px solid #bdc3c7; background: #ecf0f1; color: #95a5a6; border-radius: 6px; cursor: not-allowed; opacity: 0.6;">
+                        禁用按钮
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_loading" model="ylhc_dashboard.classes">
+            <field name="name">.btn-loading</field>
+            <field name="description">加载状态按钮，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-loading" style="padding: 8px 16px; border: 1px solid #3498db; background: #3498db; color: white; border-radius: 6px; cursor: wait; opacity: 0.8;">
+                        加载中...
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <!-- Icon Button Classes -->
+        <record id="ylhc_dashboard_base.btn_icon" model="ylhc_dashboard.classes">
+            <field name="name">.btn-icon</field>
+            <field name="description">图标按钮，正方形，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-icon" style="width: 32px; height: 32px; padding: 0; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                        <i style="font-size: 14px;">⚙</i>
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_icon_sm" model="ylhc_dashboard.classes">
+            <field name="name">.btn-icon-sm</field>
+            <field name="description">小图标按钮，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-icon-sm" style="width: 24px; height: 24px; padding: 0; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                        <i style="font-size: 12px;">×</i>
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.btn_icon_lg" model="ylhc_dashboard.classes">
+            <field name="name">.btn-icon-lg</field>
+            <field name="description">大图标按钮，6px圆角</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <button class="btn-icon-lg" style="width: 48px; height: 48px; padding: 0; border: 1px solid #bdc3c7; background: #fff; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                        <i style="font-size: 18px;">+</i>
+                    </button>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.button_class_category"/>
+        </record>
+
+    </data>
+</odoo>

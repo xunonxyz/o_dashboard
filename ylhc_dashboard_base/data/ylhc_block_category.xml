@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Parent Categories -->
+        
+        <!-- Chart Category -->
+        <record id="ylhc_dashboard_base.block_category_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Chart</field>
+            <field name="code">chart</field>
+            <field name="icon">fa-bar-chart</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">10</field>
+        </record>
+        
+        <!-- List Category -->
+        <record id="ylhc_dashboard_base.block_category_list" model="ylhc_dashboard.block_category">
+            <field name="name">List</field>
+            <field name="code">list</field>
+            <field name="icon">fa-list</field>
+            <field name="color">#2ecc71</field>
+            <field name="sequence">20</field>
+        </record>
+        
+        <!-- Custom Category -->
+        <record id="ylhc_dashboard_base.block_category_custom" model="ylhc_dashboard.block_category">
+            <field name="name">Custom</field>
+            <field name="code">custom</field>
+            <field name="icon">fa-code</field>
+            <field name="color">#9b59b6</field>
+            <field name="sequence">30</field>
+        </record>
+        
+        <!-- Statistics Category -->
+        <record id="ylhc_dashboard_base.block_category_statistics" model="ylhc_dashboard.block_category">
+            <field name="name">Statistics</field>
+            <field name="code">statistics</field>
+            <field name="icon">fa-calculator</field>
+            <field name="color">#e74c3c</field>
+            <field name="sequence">40</field>
+        </record>
+        
+        <!-- Table Category -->
+        <record id="ylhc_dashboard_base.block_category_table" model="ylhc_dashboard.block_category">
+            <field name="name">Table</field>
+            <field name="code">table</field>
+            <field name="icon">fa-table</field>
+            <field name="color">#f39c12</field>
+            <field name="sequence">50</field>
+        </record>
+        
+        <!-- Block Category -->
+        <record id="ylhc_dashboard_base.block_category_block" model="ylhc_dashboard.block_category">
+            <field name="name">Block</field>
+            <field name="code">block</field>
+            <field name="icon">fa-th</field>
+            <field name="color">#34495e</field>
+            <field name="sequence">60</field>
+        </record>
+        
+        <!-- Child Categories -->
+        
+        <!-- Chart Sub-categories -->
+        <record id="ylhc_dashboard_base.block_category_bar_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Bar Chart</field>
+            <field name="code">bar_chart</field>
+            <field name="icon">fa-bar-chart</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">11</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_line_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Line Chart</field>
+            <field name="code">line_chart</field>
+            <field name="icon">fa-line-chart</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">12</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_pie_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Pie Chart</field>
+            <field name="code">pie_chart</field>
+            <field name="icon">fa-pie-chart</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">13</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_scatter_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Scatter Chart</field>
+            <field name="code">scatter_chart</field>
+            <field name="icon">fa-circle-o</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">14</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_candlestick_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Candlestick Chart</field>
+            <field name="code">candlestick_chart</field>
+            <field name="icon">fa-bar-chart</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">15</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_funnel_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Funnel Chart</field>
+            <field name="code">funnel_chart</field>
+            <field name="icon">fa-filter</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">16</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_gauge_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Gauge Chart</field>
+            <field name="code">gauge_chart</field>
+            <field name="icon">fa-tachometer</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">17</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_sankey_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Sankey Chart</field>
+            <field name="code">sankey_chart</field>
+            <field name="icon">fa-share-alt</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">18</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_sunburst_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Sunburst Chart</field>
+            <field name="code">sunburst_chart</field>
+            <field name="icon">fa-sun-o</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">19</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.block_category_radar_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Radar Chart</field>
+            <field name="code">radar_chart</field>
+            <field name="icon">fa-dot-circle-o</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">20</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.block_category_custom_chart" model="ylhc_dashboard.block_category">
+            <field name="name">Custom Chart</field>
+            <field name="code">custom_chart</field>
+            <field name="icon">fa-bar-chart</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">21</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_map" model="ylhc_dashboard.block_category">
+            <field name="name">Map</field>
+            <field name="code">map</field>
+            <field name="icon">fa-map</field>
+            <field name="color">#3498db</field>
+            <field name="sequence">22</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_chart"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.block_category_script" model="ylhc_dashboard.block_category">
+            <field name="name">Script</field>
+            <field name="code">script</field>
+            <field name="icon">fa-code</field>
+            <field name="color">#9b59b6</field>
+            <field name="sequence">31</field>
+        </record>
+        
+        <!-- List Sub-categories -->
+        <record id="ylhc_dashboard_base.block_category_custom_list" model="ylhc_dashboard.block_category">
+            <field name="name">Custom List</field>
+            <field name="code">custom_list</field>
+            <field name="icon">fa-list-ul</field>
+            <field name="color">#2ecc71</field>
+            <field name="sequence">21</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_list"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_qweb_list" model="ylhc_dashboard.block_category">
+            <field name="name">QWeb List</field>
+            <field name="code">qweb_list</field>
+            <field name="icon">fa-list-ol</field>
+            <field name="color">#2ecc71</field>
+            <field name="sequence">22</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_list"/>
+        </record>
+        
+        <!-- Custom Sub-categories -->
+        <record id="ylhc_dashboard_base.block_category_custom_script" model="ylhc_dashboard.block_category">
+            <field name="name">Custom Script</field>
+            <field name="code">custom_script</field>
+            <field name="icon">fa-code</field>
+            <field name="color">#9b59b6</field>
+            <field name="sequence">31</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_custom"/>
+        </record>
+        
+        <!-- Statistics Sub-categories -->
+        <record id="ylhc_dashboard_base.block_category_counter" model="ylhc_dashboard.block_category">
+            <field name="name">Counter</field>
+            <field name="code">counter</field>
+            <field name="icon">fa-plus</field>
+            <field name="color">#e74c3c</field>
+            <field name="sequence">41</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_statistics"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_field_statistics" model="ylhc_dashboard.block_category">
+            <field name="name">Field Statistics</field>
+            <field name="code">field_statistics</field>
+            <field name="icon">fa-bar-chart</field>
+            <field name="color">#e74c3c</field>
+            <field name="sequence">42</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_statistics"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_percentage" model="ylhc_dashboard.block_category">
+            <field name="name">Percentage</field>
+            <field name="code">percentage</field>
+            <field name="icon">fa-percent</field>
+            <field name="color">#e74c3c</field>
+            <field name="sequence">43</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_statistics"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_progress_bar" model="ylhc_dashboard.block_category">
+            <field name="name">Progress Bar</field>
+            <field name="code">progress_bar</field>
+            <field name="icon">fa-tasks</field>
+            <field name="color">#e74c3c</field>
+            <field name="sequence">44</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_statistics"/>
+        </record>
+        
+        <record id="ylhc_dashboard_base.block_category_statistics_card" model="ylhc_dashboard.block_category">
+            <field name="name">Statistics Card</field>
+            <field name="code">statistics_card</field>
+            <field name="icon">fa-credit-card</field>
+            <field name="color">#e74c3c</field>
+            <field name="sequence">45</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_statistics"/>
+        </record>
+        
+        <!-- Table Sub-categories -->
+        <record id="ylhc_dashboard_base.block_category_tabulator" model="ylhc_dashboard.block_category">
+            <field name="name">Tabulator</field>
+            <field name="code">tabulator</field>
+            <field name="icon">fa-table</field>
+            <field name="color">#f39c12</field>
+            <field name="sequence">51</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_table"/>
+        </record>
+
+        <!-- Table Scroll Table -->
+        <record id="ylhc_dashboard_base.block_category_scroll_table" model="ylhc_dashboard.block_category">
+            <field name="name">Scroll Table</field>
+            <field name="code">scroll_table</field>
+            <field name="icon">fa-table</field>
+            <field name="color">#f39c12</field>
+            <field name="sequence">52</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_table"/>
+        </record>
+        
+        <!-- Block Sub-categories -->
+        <record id="ylhc_dashboard_base.block_category_qweb_block" model="ylhc_dashboard.block_category">
+            <field name="name">QWeb Block</field>
+            <field name="code">qweb_block</field>
+            <field name="icon">fa-th</field>
+            <field name="color">#34495e</field>
+            <field name="sequence">61</field>
+            <field name="parent_id" ref="ylhc_dashboard_base.block_category_block"/>
+        </record>
+
+    </data>
+</odoo> 

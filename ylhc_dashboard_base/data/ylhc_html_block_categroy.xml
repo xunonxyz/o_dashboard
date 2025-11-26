@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- Main Categories -->
+        
+        <!-- Layout Components -->
+        <record id="category_layout" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Layout Components</field>
+            <field name="description">Container, grid, flexbox and other layout components</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Navigation Components -->
+        <record id="category_navigation" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Navigation Components</field>
+            <field name="description">Navigation bars, menus, breadcrumbs and tabs</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <!-- Content Components -->
+        <record id="category_content" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Content Components</field>
+            <field name="description">Typography, cards, tables and content display components</field>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- Form Components -->
+        <record id="category_form" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Form Components</field>
+            <field name="description">Input fields, buttons, checkboxes and form elements</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <!-- Media Components -->
+        <record id="category_media" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Media Components</field>
+            <field name="description">Images, videos, galleries and media players</field>
+            <field name="sequence">50</field>
+        </record>
+
+        <!-- Data Visualization -->
+        <record id="category_data_viz" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Data Visualization</field>
+            <field name="description">Charts, graphs, statistics and data display components</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- Interactive Components -->
+        <record id="category_interactive" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Interactive Components</field>
+            <field name="description">Modals, tooltips, popovers and interactive elements</field>
+            <field name="sequence">70</field>
+        </record>
+
+        <!-- Animation &amp; Effects -->
+        <record id="category_animation" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Animation &amp; Effects</field>
+            <field name="description">Animated elements, transitions and visual effects</field>
+            <field name="sequence">80</field>
+        </record>
+
+        <!-- Text Effects -->
+        <record id="category_text_effects" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Text Effects</field>
+            <field name="description">Modern text effects including glitch, holographic, fire, and liquid effects</field>
+            <field name="sequence">85</field>
+        </record>
+
+        <!-- Utility Components -->
+        <record id="category_utility" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Utility Components</field>
+            <field name="description">Badges, alerts, progress bars and utility components</field>
+            <field name="sequence">90</field>
+        </record>
+
+        <!-- Dashboard Components -->
+        <record id="category_dashboard" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Dashboard Components</field>
+            <field name="description">Dashboard widgets, KPI cards and metric displays</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- Statistics Components -->
+        <record id="category_statistics" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Statistics Components</field>
+            <field name="description">Statistical displays, counters, KPI indicators and metric cards</field>
+            <field name="sequence">110</field>
+        </record>
+
+        <!-- Table Components -->
+        <record id="category_table" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Table Components</field>
+            <field name="description">Data tables, comparison tables, pricing tables and structured data displays</field>
+            <field name="sequence">120</field>
+        </record>
+
+        <!-- Marquee Components -->
+        <record id="category_marquee" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Marquee Components</field>
+            <field name="description">Scrolling text, horizontal marquee, vertical marquee and news tickers</field>
+            <field name="sequence">130</field>
+        </record>
+
+        <!-- Custom Components -->
+        <record id="category_custom" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Custom Components</field>
+            <field name="description">User-created custom components</field>
+            <field name="sequence">999</field>
+        </record>
+
+        <!-- Sub Categories for Layout -->
+        <record id="subcategory_layout_container" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Containers</field>
+            <field name="description">Fixed, fluid and responsive containers</field>
+            <field name="parent_id" ref="category_layout"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="subcategory_layout_grid" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Grid Systems</field>
+            <field name="description">Grid layouts and column systems</field>
+            <field name="parent_id" ref="category_layout"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="subcategory_layout_flex" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Flexbox Layouts</field>
+            <field name="description">Flexible box layouts</field>
+            <field name="parent_id" ref="category_layout"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- Sub Categories for Content -->
+        <record id="subcategory_content_cards" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Cards</field>
+            <field name="description">Card components with various styles</field>
+            <field name="parent_id" ref="category_content"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="subcategory_content_tables" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Tables</field>
+            <field name="description">Data tables and table components</field>
+            <field name="parent_id" ref="category_content"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="subcategory_content_typography" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Typography</field>
+            <field name="description">Headings, paragraphs and text styles</field>
+            <field name="parent_id" ref="category_content"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- Sub Categories for Text Effects -->
+        <record id="subcategory_text_glitch" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Glitch Effects</field>
+            <field name="description">Glitch and cyberpunk style text effects</field>
+            <field name="parent_id" ref="category_text_effects"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="subcategory_text_holographic" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Holographic Effects</field>
+            <field name="description">Holographic projection style text effects</field>
+            <field name="parent_id" ref="category_text_effects"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="subcategory_text_fire" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Fire Effects</field>
+            <field name="description">Fire and flame style text effects</field>
+            <field name="parent_id" ref="category_text_effects"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="subcategory_text_liquid" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Liquid Effects</field>
+            <field name="description">Liquid flow style text effects</field>
+            <field name="parent_id" ref="category_text_effects"/>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="subcategory_text_gradient" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Gradient Effects</field>
+            <field name="description">Gradient and color transition text effects</field>
+            <field name="parent_id" ref="category_text_effects"/>
+            <field name="sequence">50</field>
+        </record>
+
+        <!-- Sub Categories for Statistics -->
+        <record id="subcategory_statistics_counters" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Counters</field>
+            <field name="description">Animated counters and number displays</field>
+            <field name="parent_id" ref="category_statistics"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="subcategory_statistics_kpi" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">KPI Cards</field>
+            <field name="description">Key performance indicator cards and metric displays</field>
+            <field name="parent_id" ref="category_statistics"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="subcategory_statistics_progress" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Progress Indicators</field>
+            <field name="description">Progress bars, circular progress and completion indicators</field>
+            <field name="parent_id" ref="category_statistics"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- Sub Categories for Table -->
+        <record id="subcategory_table_data" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Data Tables</field>
+            <field name="description">Standard data tables with sorting and filtering</field>
+            <field name="parent_id" ref="category_table"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="subcategory_table_pricing" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Pricing Tables</field>
+            <field name="description">Pricing comparison and plan selection tables</field>
+            <field name="parent_id" ref="category_table"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="subcategory_table_comparison" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Comparison Tables</field>
+            <field name="description">Feature comparison and product comparison tables</field>
+            <field name="parent_id" ref="category_table"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- Sub Categories for Marquee -->
+        <record id="subcategory_marquee_horizontal" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Horizontal Marquee</field>
+            <field name="description">Left-to-right or right-to-left scrolling text</field>
+            <field name="parent_id" ref="category_marquee"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="subcategory_marquee_vertical" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">Vertical Marquee</field>
+            <field name="description">Top-to-bottom or bottom-to-top scrolling text</field>
+            <field name="parent_id" ref="category_marquee"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="subcategory_marquee_news" model="ylhc_dashboard_base.html_block_category">
+            <field name="name">News Tickers</field>
+            <field name="description">News ticker and announcement scrolling displays</field>
+            <field name="parent_id" ref="category_marquee"/>
+            <field name="sequence">30</field>
+        </record>
+
+    </data>
+</odoo>

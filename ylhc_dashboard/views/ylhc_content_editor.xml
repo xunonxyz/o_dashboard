@@ -1,0 +1,53 @@
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.content_editor_list">
+            <field name="name">Content Editor list </field>
+            <field name="model">ylhc_dashboard.content_editor</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="content" string="content"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.content_editor_form">
+            <field name="name">Content Editor</field>
+            <field name="model">ylhc_dashboard.content_editor</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="content" string="content" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.svg_editor_form">
+            <field name="name">Content Editor</field>
+            <field name="model">ylhc_dashboard.content_editor</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="d-flex flex-column align-items-center justify-content-center card p-2">
+                            <widget name='template_widget' options="{'template': 'ylhc_dashboard.preview_svg', 'name': 'content'}"/>
+                        </div>
+                        <div class="d-flex flex-column align-items-center justify-content-center my-3">
+                            <field name="content" string="content" />
+                        </div>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ylhc_dashboard.content_editor_act_window">
+            <field name="name">Content Editor</field>
+            <field name="res_model">ylhc_dashboard.content_editor</field>
+            <field name="view_mode">list,form</field>
+            <field name="target">new</field>
+        </record>
+        
+    </data>
+</odoo>

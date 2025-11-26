@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- HTML Block List View -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.ylhc_html_block_list">
+            <field name="name">HTML Block List</field>
+            <field name="model">ylhc_dashboard_base.html_block</field>
+            <field name="arch" type="xml">
+                <list string="HTML Blocks" default_order="name">
+                    <field name="name"/>
+                    <field name="category_id"/>
+                    <field name="description"/>
+                    <field name="active"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- HTML Block Form View -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.ylhc_html_block_form">
+            <field name="name">HTML Block Form</field>
+            <field name="model">ylhc_dashboard_base.html_block</field>
+            <field name="arch" type="xml">
+                <form string="HTML Block">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name" class="oe_edit_only"/>
+                            <h1><field name="name" placeholder="HTML Block Name"/></h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="category_id"/>
+                                <field name="active"/>
+                            </group>
+                            <group>
+                                <field name="description" placeholder="Description of the HTML block..."/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="HTML Content" name="html_content">
+                                <field name="html_content" 
+                                       widget="ace" 
+                                       options="{'mode': 'html'}"
+                                       nolabel="1" 
+                                       placeholder="Enter HTML content..."/>
+                            </page>
+
+                            <page string="SCSS Styles" name="scss_styles">
+                                <field name="scss_content" 
+                                       widget="ace" 
+                                       options="{'mode': 'scss'}"
+                                       nolabel="1" 
+                                       placeholder="Enter SCSS styles..."/>
+                            </page>
+
+                            <page string="Compiled CSS" name="compiled_css">
+                                <field name="css_content" 
+                                       widget="ace" 
+                                       options="{'mode': 'css'}"
+                                       nolabel="1" 
+                                       readonly="1"/>
+                            </page>
+
+                            <page string="Preview" name="preview">
+                                <div class="p-3">
+                                    <field name="preview_html" invisible="1"/>
+                                    <widget name="template_widget" options="{'template': 'ylhc_dashboard_base.preview_html'}"/>
+                                </div>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- HTML Block Kanban View -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.ylhc_html_block_kanban">
+            <field name="name">HTML Block Kanban</field>
+            <field name="model">ylhc_dashboard_base.html_block</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_small_column">
+                    <field name="name"/>
+                    <field name="category_id"/>
+                    <field name="description"/>
+                    <field name="active"/>
+                    <field name="preview_html"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                            <div class="text-muted" t-if="record.description.raw_value">
+                                                <field name="description"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body mt-3">
+                                        <div class="border rounded p-2" style="min-height: 100px; max-height: 200px; overflow: auto;">
+                                            <widget name="template_widget" 
+                                                options="{'template': 'ylhc_dashboard_base.preview_html'}"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- HTML Block Search View -->
+        <record model="ir.ui.view" id="ylhc_dashboard_base.ylhc_html_block_search">
+            <field name="name">HTML Block Search</field>
+            <field name="model">ylhc_dashboard_base.html_block</field>
+            <field name="arch" type="xml">
+                <search string="HTML Blocks">
+                    <field name="name" string="Name"/>
+                    <field name="category_id"/>
+                    <field name="description"/>
+                    
+                    <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Inactive" name="inactive" domain="[('active', '=', False)]"/>
+                    <separator/>
+                    <filter string="Has SCSS" name="has_scss" domain="[('scss_content', '!=', False)]"/>
+                    <filter string="No SCSS" name="no_scss" domain="[('scss_content', '=', False)]"/>
+                    <separator/>
+                    <group expand="0" string="Group By">
+                        <filter string="Category" name="group_by_category" context="{'group_by': 'category_id'}"/>
+                    </group>
+                    
+                    <searchpanel>
+                        <field name="category_id" icon="fa-folder" enable_counters="1" expand="1"/>
+                    </searchpanel>
+                </search>
+            </field>
+        </record>
+
+        <!-- HTML Block Action -->
+        <record model="ir.actions.act_window" id="ylhc_dashboard_base.action_ylhc_html_block">
+            <field name="name">HTML Blocks</field>
+            <field name="res_model">ylhc_dashboard_base.html_block</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first HTML block!
+                </p>
+                <p>
+                    HTML blocks allow you to create reusable HTML components with custom SCSS styling.
+                    Build rich content blocks for your dashboards with complete control over structure and appearance.
+                </p>
+                <p>
+                    <strong>Features:</strong><br/>
+                    • Rich HTML content editor<br/>
+                    • SCSS styling with automatic compilation<br/>
+                    • Scoped CSS to prevent style pollution<br/>
+                    • Real-time preview of your blocks
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

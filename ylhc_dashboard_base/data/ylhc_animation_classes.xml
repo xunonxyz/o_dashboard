@@ -1,0 +1,506 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Animate.css Animation Classes Configuration
+    
+    This file defines animation classes for the YLHC Dashboard system,
+    integrating Animate.css animations with preview capabilities.
+    
+    Each animation class includes:
+    - name: Complete class combination (animate__animated + specific animation)
+    - description: Human-readable description of the animation effect
+    - preview_code: HTML preview code with inline styles
+    - category_id: Reference to the Animation category
+    
+    Author: YLHC Dashboard Team
+    Version: 1.0
+    Last Updated: 2025
+-->
+<odoo>
+    <data>
+
+        <!-- ====================================== -->
+        <!-- Animation Category Definition          -->
+        <!-- ====================================== -->
+        
+        <record id="ylhc_dashboard_base.animation_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Animation</field>
+            <field name="code">animation</field>
+            <field name="icon">fa-magic</field>
+            <field name="color">#e74c3c</field>
+            <field name="sequence">100</field>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Attention Seeking Animations          -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.animate_bounce" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__bounce</field>
+            <field name="description">Bounce animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__bounce" 
+                     style="width: 50px; height: 50px; background: #3498db; 
+                            border-radius: 50%; margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_flash" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__flash</field>
+            <field name="description">Flash animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__flash" 
+                     style="width: 50px; height: 50px; background: #e74c3c; 
+                            border-radius: 8px; margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_pulse" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__pulse</field>
+            <field name="description">Pulse animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__pulse" 
+                     style="width: 50px; height: 50px; background: #9b59b6; 
+                            border-radius: 50%; margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_rubberBand" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__rubberBand</field>
+            <field name="description">Rubber band animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__rubberBand" 
+                     style="width: 60px; height: 30px; background: #f39c12; 
+                            border-radius: 15px; margin: 15px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_shakeX" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__shakeX</field>
+            <field name="description">Shake X animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__shakeX" 
+                     style="width: 50px; height: 50px; background: #e67e22; 
+                            border-radius: 8px; margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_swing" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__swing</field>
+            <field name="description">Swing animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__swing" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #2ecc71; 
+                            border-radius: 50%; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_tada" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__tada</field>
+            <field name="description">Tada animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__tada" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #f1c40f; 
+                            border-radius: 10px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_wobble" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__wobble</field>
+            <field name="description">Wobble animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__wobble" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #8e44ad; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_heartBeat" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__heartBeat</field>
+            <field name="description">Heart beat animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__heartBeat" 
+                     style="width: 50px; height: 45px; background: #e74c3c; margin: 12px auto; 
+                            position: relative; transform: rotate(-45deg);">
+                    <div style="width: 26px; height: 40px; background: #e74c3c; 
+                                border-radius: 25px 25px 0 0; position: absolute; 
+                                left: 25px; top: -15px; transform: rotate(45deg); 
+                                transform-origin: 0 100%;"></div>
+                    <div style="width: 26px; height: 40px; background: #e74c3c; 
+                                border-radius: 25px 25px 0 0; position: absolute; 
+                                left: 0; top: -15px; transform: rotate(-45deg); 
+                                transform-origin: 100% 100%;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Fading Entrances                     -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.animate_fadeIn" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__fadeIn</field>
+            <field name="description">Fade in animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__fadeIn" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #3498db; 
+                            border-radius: 50%; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_fadeInDown" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__fadeInDown</field>
+            <field name="description">Fade in down animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__fadeInDown" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #e74c3c; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_fadeInLeft" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__fadeInLeft</field>
+            <field name="description">Fade in left animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__fadeInLeft" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #2ecc71; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_fadeInRight" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__fadeInRight</field>
+            <field name="description">Fade in right animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__fadeInRight" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #f39c12; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_fadeInUp" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__fadeInUp</field>
+            <field name="description">Fade in up animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__fadeInUp" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #9b59b6; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Zoom Animations                        -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.animate_zoomIn" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__zoomIn</field>
+            <field name="description">Zoom in animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__zoomIn" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #9b59b6; 
+                            border-radius: 50%; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_zoomOut" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__zoomOut</field>
+            <field name="description">Zoom out animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__zoomOut" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #34495e; 
+                            border-radius: 50%; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Slide Animations                       -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.animate_slideInDown" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__slideInDown</field>
+            <field name="description">Slide in down animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__slideInDown" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #2ecc71; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_slideInLeft" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__slideInLeft</field>
+            <field name="description">Slide in left animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__slideInLeft" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #1abc9c; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_slideInRight" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__slideInRight</field>
+            <field name="description">Slide in right animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__slideInRight" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #e67e22; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_slideInUp" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__slideInUp</field>
+            <field name="description">Slide in up animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__slideInUp" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #16a085; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Bounce Animations                      -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.animate_bounceIn" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__bounceIn</field>
+            <field name="description">Bounce in animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__bounceIn" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #3498db; 
+                            border-radius: 50%; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_bounceOut" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__bounceOut</field>
+            <field name="description">Bounce out animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__bounceOut" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #c0392b; 
+                            border-radius: 50%; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Rotation Animations                    -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.animate_rotateIn" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__rotateIn</field>
+            <field name="description">Rotate in animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__rotateIn" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #1abc9c; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_rotateOut" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__rotateOut</field>
+            <field name="description">Rotate out animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__rotateOut" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #95a5a6; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Flip Animations                        -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.animate_flip" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__flip</field>
+            <field name="description">Flip animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__flip" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #e67e22; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_flipInX" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__flipInX</field>
+            <field name="description">Flip in X animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__flipInX" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #34495e; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_flipInY" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__flipInY</field>
+            <field name="description">Flip in Y animation effect</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__flipInY" 
+                     style="width: 50px; 
+                            height: 50px; 
+                            background: #8e44ad; 
+                            border-radius: 8px; 
+                            margin: 10px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <!-- ====================================== -->
+        <!-- Animation Control Classes              -->
+        <!-- ====================================== -->
+
+        <record id="ylhc_dashboard_base.animate_slow" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__slow</field>
+            <field name="description">Slow animation (2s)</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__pulse animate__slow" 
+                     style="width: 40px; 
+                            height: 40px; 
+                            background: #95a5a6; 
+                            border-radius: 50%; 
+                            margin: 15px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_fast" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__fast</field>
+            <field name="description">Fast animation (800ms)</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__pulse animate__fast" 
+                     style="width: 40px; 
+                            height: 40px; 
+                            background: #16a085; 
+                            border-radius: 50%; 
+                            margin: 15px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.animate_infinite" model="ylhc_dashboard.classes">
+            <field name="name">animate__animated animate__infinite</field>
+            <field name="description">Infinite animation repeat</field>
+            <field name="preview_code"><![CDATA[
+                <div class="animate__animated animate__pulse animate__infinite" 
+                     style="width: 40px; 
+                            height: 40px; 
+                            background: #c0392b; 
+                            border-radius: 50%; 
+                            margin: 15px auto;">
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.animation_class_category"/>
+        </record>
+
+    </data>
+</odoo>

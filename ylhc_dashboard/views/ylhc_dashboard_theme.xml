@@ -1,0 +1,115 @@
+<odoo>
+    <data>
+        <record model="ir.ui.view" id="ylhc_dashboard.theme_list">
+            <field name="name">theme for dashboard list </field>
+            <field name="model">ylhc_dashboard.theme</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name" string="name"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.theme_form">
+            <field name="name">theme for dashboard form </field>
+            <field name="model">ylhc_dashboard.theme</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" string="name"/>
+                            <field name="background" string="background"/>
+                            <field name="title_color" string="title_color"/>
+                            <field name="sub_title_color" string="sub title color"/>
+                            <field name="label_color" string="label_color"/>
+                        </group>
+
+                        <group string="Axis Settings">
+                            <field name="axis_label_show" string="axis_label_color"/>
+                            <field name="axis_label_color" string="axis_label_color"/>
+                            <field name="axis_line_show" string="axis_line_show"/>
+                            <field name="axis_line_color" string="axis_line_color"/>
+                            <field name="axis_tick_show" string="axis_tick_show"/>
+                            <field name="axis_tick_color" string="axis_tick_color"/>
+                            <field name="axis_seperate_setting" string="axis seperate setting"/>
+                        </group>
+
+                        <group string="Split Line Settings">
+                            <field name="splitLineShow" string="split_line_show"/>
+                            <field name="split_line_color" string="split_line_color"/>
+                            <field name="split_area_show" string="split_area_show"/>
+                            <field name="split_area_color" string="split_area_color"/>
+                        </group>
+
+                        <group string="Legend Settings">
+                            <field name="legend_text_color" string="legend text color"/>
+                        </group>
+
+                        <group string="Timeline Settings">
+                            <field name="time_line_item_color" string="time line item color"/>
+                            <field name="timeline_check_color" string="timeline_check_color"/>
+                            <field name="timeline_control_color" string="timeline_control_color"/>
+                            <field name="timeline_control_border_color" string="timeline_control_border_color"/>
+                            <field name="timeline_label_color" string="timeline_label_color"/>
+                            <field name="timeline_line_width" string="timeline_line_width"/>
+                            <field name="timeline_line_color" string="timeline_line_color"/>
+                            <field name="timeline_item_color_emp" string="timeline_item_color_emp"/>
+                            <field name="timeline_item_border_width" string="time_line_item_border_width"/>
+                            <field name="timeline_control_border_width" string="timeline_control_border_width"/>
+                            <field name="timeline_check_boarder_color" string="timeline_check_boarder_color"/>
+                        </group>
+
+                        <group string="Symbol Settings">
+                            <field name="symbol" string="symbol"/>
+                            <field name="symbol_size" string="symbolSize"/>
+                            <field name="symbol_border_width" string="symbol_border_width"/>
+                        </group>
+
+                        <group string="K-line Settings">
+                            <field name="k_color_0" string="k_color_0"/>
+                            <field name="k_border_color_0" string="k_border_color_0"/>
+                            <field name="k_color" string="k_color"/>
+                            <field name="k_border_color" string="k_border_color"/>
+                            <field name="k_border_width" string="k_border_width"/>
+                        </group>
+
+                        <group string="Line Settings">
+                            <field name="line_smooth" string="line_smooth"/>
+                            <field name="line_width" string="line_width"/>
+                            <field name="graph_line_color" string="graph_line_width"/>
+                        </group>
+
+                        <group string="Toolbox Settings">
+                            <field name="toolbox_color" string="toolbox color"/>
+                            <field name="toolbox_emphasis_color" string="toolboxEmphasisColor"/>
+                            <field name="tooltip_axis_color" string="tooltipAxisColor"/>
+                            <field name="toolltip_axis_width" string="toolltip_axis_width"/>
+                        </group>
+
+                        <group string="Border Settings">
+                            <field name="border_width" string="border_width"/>
+                            <field name="border_color" string="border_color"/>
+                        </group>
+
+                        <group string="Theme Colors">
+                            <field name="theme_colors" string="theme_colors"/>
+                            <field name="visual_mapping_colors" string="visual mapping colors"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ylhc_dashboard.theme_act_window">
+            <field name="name">theme for dashboard</field>
+            <field name="res_model">ylhc_dashboard.theme</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem 
+            name="Theme" 
+            id="ylhc_dashboard.theme_menu" 
+            parent="ylhc_dashboard.root_menu" action="ylhc_dashboard.theme_act_window"/>
+              
+    </data>
+</odoo>

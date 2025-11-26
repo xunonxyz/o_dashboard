@@ -1,0 +1,13 @@
+<odoo>
+    <data>
+
+        <!-- a window to ylhcge client action -->
+        <record model="ir.actions.act_window" id="ylhc_dashboard.dashboard_actions_ylhcge">
+            <field name="name">Client Action</field>
+            <field name="res_model">ir.actions.client</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('tag','=','ylhc_dashboard')]</field>
+        </record>
+
+    </data>
+</odoo>  

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record model="ir.ui.view" id="ylhc_dashboard.order_by_info_form">
+            <field name="name">Mana Dashboard Order By Info form </field>
+            <field name="model">ylhc_dashboard.order_by_info</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="field_id" string="field"/>
+                            <field name="sequence" string="sequence"/>
+                            <field name="order_type" string="order type"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window" id="ylhc_dashboard.order_by_info_act_window">
+            <field name="name">Mana Dashboard Order By Info</field>
+            <field name="res_model">ylhc_dashboard.order_by_info</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

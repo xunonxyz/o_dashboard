@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border 2 -->
+        <record id="svg_background_border_2" model="ylhc_dashboard.svg_background">
+            <field name="name">Border 2</field>
+            <field name="sequence">20</field>
+            <field name="system">True</field>
+            <field name="category">border</field>
+            <field name="svg_template">
+<![CDATA[
+<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <filter id="glowFilter" height="150%" width="150%" x="-25%" y="-25%">
+            <feMorphology operator="dilate" radius="1" in="SourceAlpha" result="thicken" />
+            <feGaussianBlur in="thicken" stdDeviation="2" result="blurred" />
+            <feFlood flood-color="${fadeColor70}" result="glowColor">
+                <animate
+                    attributeName="flood-color"
+                    values="${fadeColor70};${fadeColor30};${fadeColor70};"
+                    dur="3s"
+                    begin="0s"
+                    repeatCount="indefinite"
+                />
+            </feFlood>
+            <feComposite in="glowColor" in2="blurred" operator="in" result="softGlowColored" />
+            <feMerge>
+                <feMergeNode in="softGlowColored"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- 主边框 -->
+    <path
+        fill="${backgroundColor}"
+        stroke-width="2"
+        stroke="${colors[0]}"
+        d="M15 5 L ${width - 15} 5 Q ${width - 5} 5, ${width - 5} 15
+           L ${width - 5} ${height - 15} Q ${width - 5} ${height - 5}, ${width - 15} ${height - 5}
+           L 15, ${height - 5} Q 5 ${height - 5} 5 ${height - 15} L 5 15
+           Q 5 5 15 5"
+    />
+
+    <!-- 左上角发光装饰 -->
+    <path
+        stroke-width="2"
+        fill="transparent"
+        stroke-linecap="round"
+        filter="url(#glowFilter)"
+        stroke="${colors[1]}"
+        d="M 20 5 L 15 5 Q 5 5 5 15 L 5 20"
+    />
+
+    <!-- 右上角发光装饰 -->
+    <path
+        stroke-width="2"
+        fill="transparent"
+        stroke-linecap="round"
+        filter="url(#glowFilter)"
+        stroke="${colors[1]}"
+        d="M ${width - 20} 5 L ${width - 15} 5 Q ${width - 5} 5 ${width - 5} 15 L ${width - 5} 20"
+    />
+
+    <!-- 右下角发光装饰 -->
+    <path
+        stroke-width="2"
+        fill="transparent"
+        stroke-linecap="round"
+        filter="url(#glowFilter)"
+        stroke="${colors[1]}"
+        d="M ${width - 20} ${height - 5} L ${width - 15} ${height - 5}
+           Q ${width - 5} ${height - 5} ${width - 5} ${height - 15}
+           L ${width - 5} ${height - 20}"
+    />
+
+    <!-- 左下角发光装饰 -->
+    <path
+        stroke-width="2"
+        fill="transparent"
+        stroke-linecap="round"
+        filter="url(#glowFilter)"
+        stroke="${colors[1]}"
+        d="M 20 ${height - 5} L 15 ${height - 5}
+           Q 5 ${height - 5} 5 ${height - 15}
+           L 5 ${height - 20}"
+    />
+</svg>
+]]>
+</field>
+            <field name="description">BorderBox12 style with rounded corners and glowing animations</field>
+            <field name="json_schema">
+<![CDATA[
+{
+  "type": "object",
+  "properties": {
+    "width": {
+      "type": "integer",
+      "title": "Width",
+      "description": "SVG width in pixels",
+      "default": 300,
+      "minimum": 50,
+      "maximum": 2000
+    },
+    "height": {
+      "type": "integer", 
+      "title": "Height",
+      "description": "SVG height in pixels",
+      "default": 200,
+      "minimum": 50,
+      "maximum": 2000
+    },
+    "colors": {
+      "type": "array",
+      "title": "Colors",
+      "description": "Array of colors for border and glow effects",
+      "items": {
+        "type": "string",
+        "format": "color"
+      },
+      "default": ["#2e6099", "#7ce7fd"],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "backgroundColor": {
+      "type": "string",
+      "title": "Background Color",
+      "description": "Fill color for the background",
+      "format": "color",
+      "default": "transparent"
+    },
+    "fadeColor70": {
+      "type": "string",
+      "title": "Fade Color 70%",
+      "description": "Glow color with 70% opacity",
+      "format": "color",
+      "default": "rgba(124, 231, 253, 0.7)"
+    },
+    "fadeColor30": {
+      "type": "string",
+      "title": "Fade Color 30%",
+      "description": "Glow color with 30% opacity",
+      "format": "color",
+      "default": "rgba(124, 231, 253, 0.3)"
+    }
+  },
+  "required": ["width", "height", "colors", "backgroundColor", "fadeColor70", "fadeColor30"]
+}
+]]></field>
+            <field name="json_config">
+<![CDATA[
+{
+  "width": 300,
+  "height": 200,
+  "colors": ["#2e6099", "#7ce7fd"],
+  "backgroundColor": "transparent",
+  "fadeColor70": "rgba(124, 231, 253, 0.7)",
+  "fadeColor30": "rgba(124, 231, 253, 0.3)"
+}
+]]></field>
+        </record>
+
+    </data>
+</odoo>

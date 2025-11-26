@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Border Radius Category -->
+        <record id="ylhc_dashboard_base.radius_class_category" model="ylhc_dashboard.classes_category">
+            <field name="name">Border Radius</field>
+            <field name="code">border_radius</field>
+            <field name="icon">fa-square</field>
+            <field name="color">#e67e22</field>
+            <field name="sequence">140</field>
+        </record>
+
+        <!-- Border Radius Classes -->
+        <record id="ylhc_dashboard_base.rounded_none" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-none</field>
+            <field name="description">无圆角 (0px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-none" style="width: 100px; height: 60px; background: #3498db; border-radius: 0px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_sm" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-sm</field>
+            <field name="description">小圆角 (2px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-sm" style="width: 100px; height: 60px; background: #3498db; border-radius: 2px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded" model="ylhc_dashboard.classes">
+            <field name="name">.rounded</field>
+            <field name="description">默认圆角 (4px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded" style="width: 100px; height: 60px; background: #3498db; border-radius: 4px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_md" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-md</field>
+            <field name="description">中等圆角 (6px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-md" style="width: 100px; height: 60px; background: #3498db; border-radius: 6px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_lg" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-lg</field>
+            <field name="description">大圆角 (8px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-lg" style="width: 100px; height: 60px; background: #3498db; border-radius: 8px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_xl" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-xl</field>
+            <field name="description">超大圆角 (12px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-xl" style="width: 100px; height: 60px; background: #3498db; border-radius: 12px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_2xl" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-2xl</field>
+            <field name="description">特大圆角 (16px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-2xl" style="width: 100px; height: 60px; background: #3498db; border-radius: 16px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_3xl" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-3xl</field>
+            <field name="description">巨大圆角 (24px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-3xl" style="width: 100px; height: 60px; background: #3498db; border-radius: 24px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_full" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-full</field>
+            <field name="description">完全圆形 (9999px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-full" style="width: 80px; height: 80px; background: #3498db; border-radius: 9999px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <!-- Corner Specific Radius Classes -->
+        <record id="ylhc_dashboard_base.rounded_t" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-t</field>
+            <field name="description">顶部圆角 (4px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-t" style="width: 100px; height: 60px; background: #3498db; border-top-left-radius: 4px; border-top-right-radius: 4px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_r" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-r</field>
+            <field name="description">右侧圆角 (4px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-r" style="width: 100px; height: 60px; background: #3498db; border-top-right-radius: 4px; border-bottom-right-radius: 4px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_b" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-b</field>
+            <field name="description">底部圆角 (4px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-b" style="width: 100px; height: 60px; background: #3498db; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_l" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-l</field>
+            <field name="description">左侧圆角 (4px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-l" style="width: 100px; height: 60px; background: #3498db; border-top-left-radius: 4px; border-bottom-left-radius: 4px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_tl" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-tl</field>
+            <field name="description">左上角圆角 (4px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-tl" style="width: 100px; height: 60px; background: #3498db; border-top-left-radius: 4px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_tr" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-tr</field>
+            <field name="description">右上角圆角 (4px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-tr" style="width: 100px; height: 60px; background: #3498db; border-top-right-radius: 4px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_br" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-br</field>
+            <field name="description">右下角圆角 (4px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-br" style="width: 100px; height: 60px; background: #3498db; border-bottom-right-radius: 4px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_bl" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-bl</field>
+            <field name="description">左下角圆角 (4px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-bl" style="width: 100px; height: 60px; background: #3498db; border-bottom-left-radius: 4px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <!-- Large Corner Specific Radius Classes -->
+        <record id="ylhc_dashboard_base.rounded_t_lg" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-t-lg</field>
+            <field name="description">顶部大圆角 (8px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-t-lg" style="width: 100px; height: 60px; background: #3498db; border-top-left-radius: 8px; border-top-right-radius: 8px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_r_lg" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-r-lg</field>
+            <field name="description">右侧大圆角 (8px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-r-lg" style="width: 100px; height: 60px; background: #3498db; border-top-right-radius: 8px; border-bottom-right-radius: 8px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_b_lg" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-b-lg</field>
+            <field name="description">底部大圆角 (8px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-b-lg" style="width: 100px; height: 60px; background: #3498db; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+        <record id="ylhc_dashboard_base.rounded_l_lg" model="ylhc_dashboard.classes">
+            <field name="name">.rounded-l-lg</field>
+            <field name="description">左侧大圆角 (8px)</field>
+            <field name="preview_code"><![CDATA[
+                <div style="background: #ecf0f1; padding: 20px;">
+                    <div class="rounded-l-lg" style="width: 100px; height: 60px; background: #3498db; border-top-left-radius: 8px; border-bottom-left-radius: 8px;"></div>
+                </div>
+            ]]></field>
+            <field name="category_id" ref="ylhc_dashboard_base.radius_class_category"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- blank template -->
+        <record id="ylhc_dashboard.blank_template_absolute" model="ylhc_dashboard.template">
+            <field name="name">Blank(Absolute)</field>
+            <field name="position_mode">absolute</field>
+            <field name="preview" type="base64" file="ylhc_dashboard/static/images/blank.png" />
+            <field name="is_blank">True</field>
+            <field name="template">
+<![CDATA[
+<div data-gjs-type="board" class="ylhc_board gjs-relative" />
+]]>
+            </field>
+            <field name="sequence">1</field>
+        </record>
+
+    </data>
+</odoo>
