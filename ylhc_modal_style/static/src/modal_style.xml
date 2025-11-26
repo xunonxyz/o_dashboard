@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<t t-name="web.Dialog" t-inherit="web.Dialog" t-inherit-mode="extension">
+    <xpath expr="//div[hasclass('modal-dialog')]" position="attributes">
+        <attribute name="t-attf-style">{{this.modal_state?.modal_style || ''}}</attribute>
+        <attribute name="t-attf-class">modal-{{this.modal_state?.size || ''}} {{this.modal_state?.extra_classes || ''}}</attribute>
+    </xpath>
+</t>
+
+<t t-name="web.ActionDialog" t-inherit="web.ActionDialog" t-inherit-mode="extension">
+    <xpath expr="//div[hasclass('modal-dialog')]" position="attributes">
+        <attribute name="t-attf-style">{{this.modal_state?.modal_style || ''}}</attribute>
+        <attribute name="t-attf-class">modal-{{this.modal_state?.size || ''}} {{this.modal_state?.extra_classes || ''}}</attribute>
+    </xpath>
+</t>
+
+<t t-name="web.FormViewDialog" t-inherit="web.FormViewDialog" t-inherit-mode="extension">
+    <xpath expr="//Dialog" position="attributes">
+        <attribute name="modal_style">this.modal_state?.modal_style || ''</attribute>
+        <attribute name="size">this.modal_state?.size || ''</attribute>
+        <attribute name="extra_classes">this.modal_state?.extra_classes || ''</attribute>
+    </xpath>
+</t>
+
+<t t-name="web.X2ManyFieldDialog" t-inherit="web.X2ManyFieldDialog" t-inherit-mode="extension">
+    <xpath expr="//Dialog" position="attributes">
+        <attribute name="modal_style">this.modal_state?.modal_style || ''</attribute>
+        <attribute name="size">this.modal_state?.size || ''</attribute>
+        <attribute name="extra_classes">this.modal_state?.extra_classes || ''</attribute>
+    </xpath>
+</t>
+
+<t t-name="web.SelectCreateDialog" t-inherit="web.SelectCreateDialog" t-inherit-mode="extension">
+    <xpath expr="//Dialog" position="attributes">
+        <attribute name="modal_style">this.modal_state?.modal_style || ''</attribute>
+        <attribute name="size">this.modal_state?.size || ''</attribute>
+        <attribute name="extra_classes">this.modal_state?.extra_classes || ''</attribute>
+    </xpath>
+</t>
+
+</templates>

@@ -1,0 +1,257 @@
+.o_field_ylhc_json_editor {
+    
+    .card {
+        padding: 0px;
+    }
+
+    .json-editor-btntype-toggle {
+        background-color: transparent !important;
+        border: none !important;
+        color: #fff;
+    }
+
+    table {
+        th, tr, td {
+            border: none !important;
+        }
+    }
+
+    .je-object__container .card-title {
+        display: flex !important;
+        align-items: center;
+        margin-bottom: 8px;
+    }
+
+    .form-group {
+        display: flex;
+        margin-bottom: 5px;
+    }
+
+    .form-group label {
+        width: 160px;
+        display: inline-block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        margin-right: 5px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    [data-schemaid="root"] {
+        > h3:first-child {
+            display: none !important;
+        }
+    }
+
+    [data-schemapath^="root"] {
+        .btn-group {
+            display: none !important;
+        }
+    }
+
+    // 为数组类型显示按钮组
+    [data-schematype="array"] {
+        .btn-group {
+            display: block !important;
+            min-width: 96px;
+            text-align: center;
+        }
+        
+        td {
+            .btn-group {
+                text-align: left;
+            }
+        }
+    }
+
+    // 颜色字段特殊处理
+    [data-schemaformat="color"] {
+        .btn-group {
+            display: block !important;
+            min-width: 96px;
+            text-align: center;
+        }
+        
+        td {
+            .btn-group {
+                text-align: left;
+            }
+        }
+    }
+
+    // 输入框样式
+    input[type="text"], 
+    input[type="number"], 
+    textarea, 
+    select {
+        width: 100%;
+        padding: 6px 12px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 14px;
+        line-height: 1.5;
+        background-color: #fff;
+        
+        &:focus {
+            border-color: #80bdff;
+            outline: 0;
+        }
+    }
+
+    // 复选框样式
+    input[type="checkbox"] {
+        margin-right: 8px;
+    }
+
+    // 选择框样式
+    select {
+        option {
+            background-color: #ffffff;
+            color: #000000;
+            
+            &:checked {
+                background-color: #007bff;
+                color: #ffffff;
+            }
+        }
+    }
+
+    // 按钮样式
+    .btn {
+        padding: 4px 8px;
+        margin: 2px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        background-color: #ffffff;
+        color: #495057;
+        font-size: 12px;
+        cursor: pointer;
+        
+        &:hover {
+            background-color: #e9ecef;
+        }
+        
+        &.btn-primary {
+            background-color: #007bff;
+            border-color: #007bff;
+            color: #ffffff;
+            
+            &:hover {
+                background-color: #0056b3;
+                border-color: #0056b3;
+            }
+        }
+        
+        &.btn-danger {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: #ffffff;
+            
+            &:hover {
+                background-color: #c82333;
+                border-color: #bd2130;
+            }
+        }
+    }
+
+    // 折叠面板样式
+    .card-header {
+        padding: 8px 15px;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 4px 4px 0 0;
+        
+        .card-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+    }
+
+    .card-body {
+        padding: 15px;
+        border: 1px solid #dee2e6;
+        border-radius: 0 0 4px 4px;
+    }
+
+    // 数组项样式
+    .array-item {
+        margin-bottom: 10px;
+        padding: 10px;
+        border: 1px solid #e9ecef;
+        border-radius: 4px;
+        background-color: #f8f9fa;
+    }
+
+    // 对象属性样式
+    .object-property {
+        margin-bottom: 15px;
+        
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    // 错误提示样式
+    .error {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    // 帮助文本样式
+    .help-block {
+        color: #6c757d;
+        font-size: 12px;
+        margin-top: 4px;
+    }
+
+    // 响应式设计
+    @media (max-width: 768px) {
+        .form-group label {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+    }
+}
+
+// 全局样式修复
+.gjs-field-option_trait .o_form_view .o_form_sheet_bg {
+    overflow-x: hidden !important;
+} 
+
+.selectize-control.single .selectize-input:after
+ {
+    width: 8px !important;
+    height: 8px !important;
+    border: none !important;
+    right: 8px !important;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8" viewBox="0 0 8 8"><path d="M 1 2 L 4 5 L 7 2" stroke="grey" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    background-repeat: no-repeat;
+    background-position: center;
+    transform: rotate(0deg) !important;
+    transition: transform 0.2s ease !important;
+}
+
+.selectize-control.single .selectize-input.dropdown-active:after {
+    transform: rotate(180deg) !important;
+}
+
+.selectize-dropdown .selected {
+    background-color: #cdcdcd !important;
+    color: #333 !important;
+}
+
+.selectize-dropdown .active {
+    background-color: #cdcdcd !important;
+    color: #333 !important;
+}
+
+.o_field_ylhc_json_editor .form-group label {
+    width: 320px;
+}

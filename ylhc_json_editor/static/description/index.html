@@ -1,0 +1,152 @@
+<section class="oe_container">
+    <div class="oe_row">
+        <h2 class="oe_slogan" style="color:#875A7B;">JSON Editor - Generic JSON Editor Widget</h2>
+        <h3 class="oe_slogan">Making JSON Data Editing Simple and Efficient</h3>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Module Overview</h2>
+            <p class="oe_mt32 text-center">
+                JSON Editor is a generic JSON editor widget specifically designed for Odoo 18, providing powerful and flexible JSON data editing capabilities.
+                This component can be easily integrated into any Odoo form view, supporting schema-based structured editing to make complex JSON data management simple and intuitive.
+            </p>
+            <p class="oe_mt32 text-center">
+                Whether you need to edit configuration files, API parameters, product attributes, or any other JSON formatted data, this component provides you with a professional-grade editing experience.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row">
+        <h2 class="oe_slogan">Core Features</h2>
+        <div class="oe_span6">
+            <div class="oe_picture">
+                <h3>🎯 Schema-Driven Editing</h3>
+                <p>Supports structured editing defined by JSON Schema, ensuring data format correctness and consistency, reducing input errors</p>
+            </div>
+        </div>
+        <div class="oe_span6">
+            <div class="oe_picture">
+                <h3>🎨 Bootstrap 4 Theme</h3>
+                <p>Perfectly integrates with Odoo interface design, providing consistent user experience with responsive layout support</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row">
+        <div class="oe_span6">
+            <div class="oe_picture">
+                <h3>🌈 Color Picker</h3>
+                <p>Built-in color selection functionality supporting multiple color formats, making color configuration simple and intuitive</p>
+            </div>
+        </div>
+        <div class="oe_span6">
+            <div class="oe_picture">
+                <h3>📁 Collapsible Sections</h3>
+                <p>Supports folding and expanding of nested objects, optimizing the editing experience for large JSON data</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row">
+        <div class="oe_span6">
+            <div class="oe_picture">
+                <h3>⚙️ Backend Configuration</h3>
+                <p>Schema can be dynamically configured from the backend, adapting to different business needs without modifying frontend code</p>
+            </div>
+        </div>
+        <div class="oe_span6">
+            <div class="oe_picture">
+                <h3>🔧 High Versatility</h3>
+                <p>Can be used in any scenario requiring JSON editing, supporting various data types and complex nested structures</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Demo Screenshot</h2>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="banner.png" alt="JSON Editor Widget Screenshot"/>
+                <div class="oe_demo_footer oe_centeralign">
+                    JSON Editor usage in Odoo form views
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Usage</h2>
+            <p class="oe_mt32">Using the JSON editor component in form views is very simple:</p>
+            <pre class="oe_code">
+&lt;field name="json_field" widget="ylhc_json_editor" options="{'schema': schema_dict}"/&gt;
+            </pre>
+            <p class="oe_mt16">Where schema_dict is the JSON Schema dictionary you define in the backend, used to define the structure and validation rules of JSON data.</p>
+            
+            <h3>Schema Example:</h3>
+            <pre class="oe_code">
+schema = {
+    "type": "object",
+    "properties": {
+        "name": {"type": "string", "title": "Name"},
+        "age": {"type": "integer", "title": "Age"},
+        "email": {"type": "string", "format": "email", "title": "Email"},
+        "color": {"type": "string", "format": "color", "title": "Color"}
+    }
+}
+            </pre>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row">
+        <div class="oe_span12">
+            <h2 class="oe_slogan">Use Cases</h2>
+            <ul class="oe_mt32">
+                <li><strong>Product Configuration Management:</strong> Manage complex product attributes and specification parameters</li>
+                <li><strong>System Settings:</strong> Edit system configuration files and parameters</li>
+                <li><strong>API Interface Configuration:</strong> Manage third-party API request parameters</li>
+                <li><strong>Report Templates:</strong> Define dynamic report formats and parameters</li>
+                <li><strong>Workflow Configuration:</strong> Set complex business process parameters</li>
+                <li><strong>Permission Management:</strong> Configure fine-grained permission control rules</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row">
+        <div class="oe_span6">
+            <h2 class="oe_slogan">Technical Requirements</h2>
+            <ul class="oe_mt32">
+                <li>Odoo 18.0 or higher</li>
+                <li>Dependencies: base, web</li>
+                <li>Browser Support: Modern browsers (Chrome, Firefox, Safari, Edge)</li>
+            </ul>
+        </div>
+        <div class="oe_span6">
+            <h2 class="oe_slogan">Technical Support</h2>
+            <ul class="oe_mt32">
+                <li>Detailed installation and configuration guidance</li>
+                <li>Custom Schema design recommendations</li>
+                <li>Integration issue solutions</li>
+                <li>Performance optimization suggestions</li>
+                <li>Custom development services</li>
+            </ul>
+        </div>
+    </div>
+</section>
